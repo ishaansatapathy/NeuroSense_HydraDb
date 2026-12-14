@@ -99,19 +99,59 @@ def _ngrams(words: list[str]):
             yield " ".join(words[i:i + n])
 
 
+@dataclass(frozen=True)
+class Doc:
+    id: str
+    text: str
+
+
+@dataclass
+class Corpus:
+    """What the engine is built from: texts plus the entity graph SelfGraph extracted from them.
+
+    docs       anything with .id and .text (benchmark chunks, a patient's reports, knowledge-base cards)
+    entities   dicts with id, name, optional type and aliases (list of strings)
+    relations  (from_id, to_id, type) triples between those entities
+    The benchmark and the product build the same FactGraph from different corpora."""
+    docs: list
+    entities: list[dict]
+    relations: list[tuple[str, str, str]]
+
+
+def benchmark_corpus() -> Corpus:
+    """GraphRAG-Bench medical: the shared chunks plus the HydraDB/SelfGraph snapshot."""
+    rows = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+    ents = []
+    for r in rows:
+        if r["kind"] == "node" and r.get("label") == "Entity":
+            e = r["props"]
+            try:
+                aliases = [a for a in json.loads(e.get("aliases") or "[]") if isinstance(a, str)]
+            except (ValueError, TypeError):
+                aliases = []
+            ents.append({"id": e["id"], "name": e.get("name") or e["id"].split(":", 1)[-1],
+                         "type": e.get("type") or "Entity", "aliases": aliases})
+    rels = [(r["from_id"], r["to_id"], r["type"]) for r in rows
+            if r["kind"] == "edge" and r["from_label"] == "Entity" and r["to_label"] == "Entity"
+            and r["props"].get("is_current", True)]
+    return Corpus(load(), ents, rels)
+
+
 class FactGraph:
     def __init__(self, damping: float = 0.5, top_triples: int = 5, unit_weight: float = 0.2, dense_top: int = 100,
-                 adj_weight: float = 0.5, window: int = 0) -> None:
+                 adj_weight: float = 0.5, window: int = 0, corpus: Corpus | None = None,
+                 cache_embeddings: bool = True, verbose: bool = True) -> None:
         self.damping, self.k_t, self.uw, self.dense_top = damping, top_triples, unit_weight, dense_top
         self.window = window
-        self.chunks = load()
+        corpus = corpus or benchmark_corpus()
+        self.chunks = corpus.docs
         self.units = split_units(self.chunks)
         self.by_chunk_pos = {(u.chunk, u.pos): u.id for u in self.units}
         self.unit_tokens = [count(u.text) for u in self.units]
-        rows = json.loads(SNAPSHOT.read_text(encoding="utf-8"))
+        embed = _embed if cache_embeddings else _embed_nocache
 
-        ents = [r["props"] for r in rows if r["kind"] == "node" and r.get("label") == "Entity"]
-        self.ent_names = [e.get("name") or e["id"].split(":", 1)[-1] for e in ents]
+        ents = corpus.entities
+        self.ent_names = [e["name"] for e in ents]
         self.ent_types = [e.get("type") or "Entity" for e in ents]
         eidx = {e["id"]: i for i, e in enumerate(ents)}
         n_e, n_u = len(ents), len(self.units)
@@ -120,11 +160,7 @@ class FactGraph:
         # name/alias -> entities, for whole-word matching in sentences and in the question
         self.lex: dict[str, list[int]] = defaultdict(list)
         for i, e in enumerate(ents):
-            names = [self.ent_names[i]]
-            try:
-                names += [a for a in json.loads(e.get("aliases") or "[]") if isinstance(a, str)]
-            except (ValueError, TypeError):
-                pass
+            names = [self.ent_names[i]] + [a for a in (e.get("aliases") or []) if isinstance(a, str)]
             for nm in names:
                 key = _norm(nm)
                 if len(key) >= 3 and len(key.split()) <= MAX_NGRAM:
@@ -145,21 +181,19 @@ class FactGraph:
             for u in us:
                 edges[(e, n_e + u)] += 1.0
 
-        rels = [r for r in rows if r["kind"] == "edge" and r["from_label"] == "Entity" and r["to_label"] == "Entity"
-                and r["props"].get("is_current", True) and r["from_id"] in eidx and r["to_id"] in eidx
-                and r["from_id"] != r["to_id"]]
         seen: dict[tuple[int, int, str], int] = {}
-        for r in rels:
-            seen.setdefault((eidx[r["from_id"]], eidx[r["to_id"]], r["type"]), len(seen))
+        for a, b, t in corpus.relations:
+            if a in eidx and b in eidx and a != b:
+                seen.setdefault((eidx[a], eidx[b], t), len(seen))
         self.triples = list(seen)
         self.triple_text = [f"{self.ent_names[a]} {t.lower().replace('_', ' ')} {self.ent_names[b]}"
                             for a, b, t in self.triples]
         for a, b, _t in self.triples:
             edges[(a, b)] += 1.0
 
-        self.ent_vecs = _embed(self.ent_names, "ent")
-        self.triple_vecs = _embed(self.triple_text, "triple")
-        self.unit_vecs = _embed([u.text for u in self.units], "unit")
+        self.ent_vecs = embed(self.ent_names, "ent")
+        self.triple_vecs = embed(self.triple_text, "triple")
+        self.unit_vecs = embed([u.text for u in self.units], "unit")
         sims = self.ent_vecs @ self.ent_vecs.T
         np.fill_diagonal(sims, 0)
         syn = 0
@@ -180,7 +214,8 @@ class FactGraph:
         deg = np.asarray(adj.sum(axis=1)).ravel()
         deg[deg == 0] = 1.0
         self.PT = (sp.diags(1.0 / deg) @ adj).T.tocsr()
-        print(f"[factgraph] {n_e} entities, {len(self.triples)} triples, {syn} synonym edges, {n_u} sentences, "
+        if verbose:
+            print(f"[factgraph] {n_e} entities, {len(self.triples)} triples, {syn} synonym edges, {n_u} sentences, "
               f"{sum(len(v) for v in mentions.values())} mentions ({hubs} hub entities without mention edges)",
               flush=True)
 
@@ -307,6 +342,29 @@ class FactGraph:
             context = "\n\n".join(f"[{p['n']}] {p['text']}" for p in passages)
         return Retrieved(context, passages, facts, time.perf_counter() - t)
 
+    def precise(self, query: str, budget: int = config.CONTEXT_TOKENS, pool: int = 60, graph: bool = True) -> Retrieved:
+        """Precision over length: the top `pool` sentences (graph+dense fusion, or dense alone for the control) are
+        re-scored by a cross-encoder that reads question and sentence together, and the best fill the budget. With
+        gold evidence as context (~130 tokens) the same model and judge reach 92, so what is left to win is how
+        exact the context is."""
+        t = time.perf_counter()
+        q = self._q(query)
+        d_order = [int(u) for u in np.argsort(-self.dense(q))[:200]]
+        facts: list[str] = []
+        if graph:
+            g_order, facts = self.rank(query)
+            fused: dict[int, float] = defaultdict(float)
+            for ranking in (g_order[:200], d_order):
+                for r, u in enumerate(ranking):
+                    fused[int(u)] += 1.0 / (60 + r + 1)
+            cands = sorted(fused, key=lambda u: -fused[u])[:pool]
+        else:
+            cands = d_order[:pool]
+        sc = sentence_reranker().scores(query, cands, [self.units[u].text for u in cands])
+        order = [u for _, u in sorted(zip(sc, cands), key=lambda p: -p[0])]
+        context, passages = self.fill(order, budget)
+        return Retrieved(context, passages, facts, time.perf_counter() - t)
+
     def vector_sent(self, query: str, budget: int = config.CONTEXT_TOKENS) -> Retrieved:
         t = time.perf_counter()
         order = list(np.argsort(-self.dense(self._q(query))))
@@ -323,6 +381,58 @@ def _embed(texts: list[str], kind: str) -> np.ndarray:
     config.CACHE.mkdir(parents=True, exist_ok=True)
     np.save(cache, vecs)
     return vecs
+
+
+def _embed_nocache(texts: list[str], kind: str) -> np.ndarray:
+    """For patient data: vectors stay in memory, nothing derived from a report is written to disk."""
+    if not texts:
+        return np.zeros((0, embedder().get_sentence_embedding_dimension()), dtype="float32")
+    return embedder().encode(texts, batch_size=64, normalize_embeddings=True, show_progress_bar=False).astype("float32")
+
+
+SENT_RERANK_MODEL = "BAAI/bge-reranker-v2-m3"
+
+
+class SentenceReranker:
+    """Cross-encoder for sentences, scores cached on disk per (model, query, sentence id) so arms share them."""
+
+    def __init__(self) -> None:
+        import sqlite3
+        import threading
+
+        import torch
+        from sentence_transformers import CrossEncoder
+
+        self.model = CrossEncoder(SENT_RERANK_MODEL, device="cuda" if torch.cuda.is_available() else "cpu",
+                                  max_length=512)
+        config.CACHE.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(config.CACHE / "rerank_sent.sqlite", check_same_thread=False, timeout=120)
+        self.db.execute("CREATE TABLE IF NOT EXISTS s (k TEXT PRIMARY KEY, v REAL)")
+        self.lock = threading.Lock()
+
+    def scores(self, query: str, ids: list[int], texts: list[str]) -> list[float]:
+        keys = [hashlib.sha1(f"{SENT_RERANK_MODEL}|{query}|u{i}".encode()).hexdigest() for i in ids]
+        with self.lock:
+            got = dict(self.db.execute(f"SELECT k, v FROM s WHERE k IN ({','.join('?' * len(keys))})", keys).fetchall())
+        todo = [j for j, k in enumerate(keys) if k not in got]
+        if todo:
+            vals = self.model.predict([(query, texts[j]) for j in todo], batch_size=32, show_progress_bar=False)
+            with self.lock:
+                self.db.executemany("INSERT OR REPLACE INTO s VALUES (?, ?)", [(keys[j], float(v)) for j, v in zip(todo, vals)])
+                self.db.commit()
+            for j, v in zip(todo, vals):
+                got[keys[j]] = float(v)
+        return [got[k] for k in keys]
+
+
+_sent_rr: SentenceReranker | None = None
+
+
+def sentence_reranker() -> SentenceReranker:
+    global _sent_rr
+    if _sent_rr is None:
+        _sent_rr = SentenceReranker()
+    return _sent_rr
 
 
 _graphs: dict[tuple, FactGraph] = {}
