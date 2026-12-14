@@ -1,0 +1,10 @@
+{
+  "patient": "demo",
+  "note": "SYNTHETIC. Invented for the demo; not a real person. Safe to publish.",
+  "age_band": "60-64", "sex": "M",
+  "reports": [
+    {"name": "MRI brain report", "day": 0, "kind": "imaging", "text": "MRI brain. Restricted diffusion in the right fronto-parietal region and right internal capsule, consistent with acute infarction in the right MCA territory. No haemorrhage. No midline shift."},
+    {"name": "Discharge summary", "day": 9, "kind": "discharge", "text": "Diagnosis: acute ischaemic stroke, right MCA territory, with left-sided weakness and left lower facial droop. Atrial fibrillation newly detected. Started on apixaban 5 mg twice daily and atorvastatin 40 mg. BP 138/84. Able to sit unsupported; walks with one-person assist. Advised physiotherapy and follow-up in neurology clinic."},
+    {"name": "Physiotherapy note", "day": 30, "kind": "clinic", "text": "Left shoulder pain on raising the arm above 80 degrees; mild inferior subluxation on palpation. Left hand: can grasp but finger extension is weak. Mild spasticity in left elbow flexors (Modified Ashworth 1+). Patient reports dizziness on standing in the morning."}
+  ]
+}
