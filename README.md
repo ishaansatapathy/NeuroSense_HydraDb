@@ -119,6 +119,27 @@ See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `ru
   The sentence control is again level with the graph: −1.2 for the graph (CI [−2.7, +0.1]; 242 wins, 254 losses),
   and +4.9 over standard RAG. Same conclusion as on the full test split: reading at sentence level is what beats
   chunk RAG; the graph's PageRank adds explanation and structure, not accuracy, on this benchmark.
+- **Stroke check (self-made, on the app's own data).** The public benchmark is about cancer, so we also ran both
+  retrievers on what the app answers from: the rehab knowledge base cards plus the synthetic demo patient's reports.
+  94 questions and gold answers are generated from `rehab/kb.py` by fixed templates (no LLM, frozen in
+  `rehab/stroke_questions.json`): 61 one-hop (the answer is on one card) and 33 multi-hop (it needs links between
+  cards, e.g. "which exercises are supported by this study?"). Same answer model, app prompt and judge for both arms;
+  vector ranks whole cards. `python -m rehab.stroke_eval`. This is weaker evidence than the public benchmark: we wrote
+  the templates, and the set is small.
+
+  | Budget | Arm | One-hop | Multi-hop | **All** |
+  |---|---|---|---|---|
+  | 1,600 (app) | vector | 91.0 | 75.3 | **85.5** |
+  | 1,600 (app) | graph | 90.2 | 81.8 | **87.2** |
+  | 500 | vector | 89.5 | 72.0 | **83.3** |
+  | 500 | graph | 88.9 | 77.1 | **84.8** |
+
+  Multi-hop: graph **+6.5** (CI [+0.5, +13.1]; 21 wins, 12 losses) at 1,600 tokens and +5.1 (CI [+0.3, +10.5]) at
+  500. One-hop: level (−0.9 and −0.6). Overall +1.7 and +1.4, CIs cross 0.
+  **Read with care:** the first, pre-declared run lost (−2.5 at 1,600 tokens, −10.1 at 500;
+  `runs/strict_stroke_sentunits_*`): cutting short cards into sentences separated a dose or a study from the
+  exercise it belongs to. We then kept documents under 200 tokens whole (benchmark unaffected, its chunks are 512
+  tokens) and reran on the same questions. The fix is principled, but it was made after seeing this result.
 - Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
   pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
 

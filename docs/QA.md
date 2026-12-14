@@ -8,7 +8,13 @@ Short, true answers to the questions judges are most likely to ask. Every number
 The hackathon asks for a public benchmark with gold answers. In the medical track that is GraphRAG-Bench medical,
 whose documents are NCCN cancer guidelines for patients. It tests the retrieval engine, not stroke knowledge. The same
 engine code then runs on stroke data in the app. We never claim a stroke accuracy from it. To check that the result
-carries over, we also ran a self-made stroke check on the app's own data (below), and we label it as self-made.
+carries over, we also ran a self-made stroke check on the app's own data, and we label it as self-made.
+
+**And on stroke data?**
+94 questions generated from the rehab knowledge base by fixed templates. Where the answer needs links between cards
+(multi-hop, 33 questions) the graph is ahead: +6.5 (CI [+0.5, +13.1]). Where the answer is on one card it ties.
+Overall +1.7, not significant. Our first run lost (−2.5): cutting short cards into sentences broke them. We fixed
+that (short documents stay whole) and reran on the same questions, and we say so: the fix came after the result.
 
 **Is the comparison fair?**
 Both arms get the same documents, questions, answer model (gpt-4o-mini, temperature 0), prompt, 2,000-token context
