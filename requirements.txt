@@ -1,0 +1,11 @@
+# Pipeline. CPU torch first on Linux: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+selfgraph[llm,kuzu,tokenizer] @ git+https://github.com/hydra-db/selfgraph.git@935488f9bc9a1b4a50607c0c171e27c86206b22a
+faiss-cpu==1.16.1
+numpy==2.5.5
+sentence-transformers==6.3.0
+openai==3.68.0
+tiktoken==0.14.0
+fastapi==0.168.0
+uvicorn==0.57.0
+python-multipart==0.0.34
+scipy==1.18.1

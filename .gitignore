@@ -1,0 +1,50 @@
+.env
+.venv/
+scratch/
+data/
+runs/cache/
+*.kuzu
+__pycache__/
+.hydradb/
+.venv-eval/
+runs/app.log
+runs/plan_case_*
+.pytest_cache/
+
+# every virtualenv (.venv, .venv-eval, .venv-gpu) and Python/tool caches
+.venv*/
+*.pyc
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+Thumbs.db
+.DS_Store
+
+# never commit report photos or scans (patient data stays out of git)
+*.jpg
+*.jpeg
+*.png
+*.heic
+*.pdf
+WhatsApp Image*
+
+# runs/: logs, generated views and big regenerable files (make eval rebuilds them)
+runs/*.log
+runs/graph_view.html
+runs/answers_*.json
+runs/graph_build_done.json
+# dev-only sweeps
+runs/retrieval_sweep_*
+runs/retrieval_fgsweep_*
+# the first 100-question pilot (official scorer, before the dev/test split), superseded by runs/*_dev / *_test
+runs/scores_*
+runs/*.sha256
+runs/costs_graph.json
+runs/costs_hybrid.json
+runs/costs_vector.json
+runs/retrieval_expand.json
+runs/retrieval_graph.json
+runs/retrieval_hybrid.json
+runs/retrieval_ppr.json
+runs/retrieval_selfgraph.json
+runs/retrieval_vector.json
