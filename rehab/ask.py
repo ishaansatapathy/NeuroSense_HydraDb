@@ -28,7 +28,9 @@ EMERGENCY = re.compile(r"\b(chest pain|can'?t speak|cannot speak|face droop\w*|s
 
 SYSTEM = (
     "You explain a stroke rehab plan to a patient, family member or therapist. Use only the numbered context. End every "
-    "sentence that states a fact with the [n] it comes from. Answer directly and briefly. If the context supports only "
+    "sentence that states a fact with the [n] it comes from, and name a thing (an exercise, a study, a finding) only if "
+    "the item you cite says so about that thing; do not combine items into a claim neither makes. Answer directly and "
+    "briefly. If the context supports only "
     "part of the answer, give that part; say that the context does not cover the question only when nothing in it is "
     "relevant. Never recommend an activity, amount or change that the context does not state: report what the context "
     "says (for example how the patient walks now) and suggest asking the therapist. Never advise on medicines or doses. "
@@ -93,9 +95,12 @@ async def ask(pid: str, question: str, reports: list[dict] | None = None, budget
         return {"refused": True, "answer": "Changes to medicines must be decided by your doctor. The app does not "
                 "advise on medicines or doses. Please ask the doctor who prescribed them.", "context": [], "latency_ms": 0}
 
-    # Hindi/Hinglish questions: one cached LLM call turns them into an English search query for the graph
-    query = llm.chat("Rewrite the question as a short English search query of medical keywords. Output only the query.",
-                     question, max_tokens=40).text.strip() or question
+    # Hindi/Hinglish questions: one cached LLM call turns them into an English search query for the graph. English
+    # questions go to the engine as asked, as on the benchmark (no extra call, no extra second).
+    lang = language(question)
+    query = question if lang == "English" else (llm.chat(
+        "Rewrite the question as a short English search query of medical keywords. Output only the query.",
+        question, max_tokens=40).text.strip() or question)
     items: list[dict] = []
     # deterministic findings first: what the rules found in the reports, with the report and its quote
     from . import kb, rules
@@ -111,7 +116,6 @@ async def ask(pid: str, question: str, reports: list[dict] | None = None, budget
     found, retriever = await _context(pid, reports or [], query, budget, len(rule_items))
     items = rule_items + found
     t_ret = time.perf_counter() - t0
-    lang = language(question)
 
     def prompt(items):
         context = "\n".join(f"[{i['n']}] ({i['from']}) {i['text']}" for i in items)
@@ -130,11 +134,13 @@ async def ask(pid: str, question: str, reports: list[dict] | None = None, budget
 
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", reply.text)}
     unknown = sorted(n for n in cited if n < 1 or n > len(items))
-    sentences = [s for s in re.split(r"(?<=[.!?])\s+", reply.text.strip()) if len(s.split()) > 3]
+    sentences = [s for s in re.split(r"(?<=[.!?।])\s+", reply.text.strip()) if len(s.split()) > 3]
+    # an uncited sentence is where a wrong combination slips in ("X is supported by Y" with no item saying so):
+    # returned by text so the UI can mark it as not backed by a source
     uncited = [s for s in sentences if not re.search(r"\[\d+\]", s)]
     return {"refused": False, "answer": reply.text, "context": items, "search_query": query, "second_pass": second_pass,
             "retriever": retriever, "language": lang.split(" (")[0],
             "citations": {"cited": sorted(cited), "unknown": unknown, "uncited_sentences": len(uncited),
-                          "ok": not unknown},
+                          "uncited": uncited, "ok": not unknown},
             "latency_ms": round(1000 * (time.perf_counter() - t0)), "retrieval_ms": round(1000 * t_ret),
             "usd": round(reply.cost_usd, 6)}

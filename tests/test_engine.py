@@ -22,6 +22,30 @@ def test_kb_cards_name_what_they_link_to():
                                       kb.LESION_SITES)))
 
 
+def test_refusal_pattern_in_three_languages():
+    from ng.answer import REFUSAL
+
+    assert REFUSAL.search("The context does not cover this question.")
+    assert REFUSAL.search("Context mein roz chalne ki koi specific salah nahi di gayi hai.")
+    assert REFUSAL.search("संदर्भ में इस बारे में कोई जानकारी नहीं है।")
+    assert not REFUSAL.search("Do not do overhead exercises because of shoulder pain [5].")
+
+
+def test_engine_end_to_end_on_the_knowledge_base():
+    """The product build (whole cards) on the KB alone: a multi-hop question finds the cards that link to the study."""
+    from ng.factgraph import Corpus
+    from rehab import graph
+    from rehab.engine import build
+
+    kbf = graph.kb_facts()
+    ents = [{"id": e["id"], "name": e["name"], "type": e["type"]} for e in kbf["entities"]]
+    rels = [(r["from_entity"], r["to_entity"], r["type"]) for r in kbf["relations"]]
+    g = build(Corpus(kb_docs(), ents, rels))
+    assert len(g.units) == len(kb_docs())                     # every card is one unit
+    got = [p["id"] for p in g.fusion("Which exercises are supported by the Big CACTUS trial?", 600, "rrf").passages]
+    assert "exercise:word-finding" in got
+
+
 def test_report_text_is_masked_before_it_reaches_the_engine():
     docs, labels = report_docs([{"name": "MRI brain", "day": 2, "text": "UHID 99812 call +91 98765 43210. Infarct."}])
     assert "98765" not in docs[0].text and "99812" not in docs[0].text

@@ -27,7 +27,9 @@ PROMPT = os.environ.get("ANSWER_PROMPT", "v1")
 
 # "the context does not cover this": the trigger for a second, wider retrieval pass (benchmark runner and rehab Ask)
 REFUSAL = re.compile(r"(context|information) (does not|doesn't)|not (mentioned|specified|provided|included) in|"
-                     r"no (specific )?information|context (mein|me|main) .{0,30}\bnahi?n?\b", re.I)
+                     r"no (specific )?information|context (mein|me|main) .{0,60}\bnahi?n?\b|"
+                     r"(संदर्भ|कॉन्टेक्स्ट) में .{0,60}(नहीं|नही)|जानकारी (नहीं|नही)", re.I)
+# the Hinglish and Devanagari parts only ever fire in the app: benchmark answers are English
 SYSTEM = PROMPTS[PROMPT]
 
 
