@@ -103,13 +103,14 @@ def _corpus(reports: list[dict], facts: dict) -> tuple[Corpus, dict]:
 
 
 async def engine(pid: str, reports: list[dict]) -> tuple[FactGraph, dict]:
-    """The patient's graph, built once and reused until the reports or the HydraDB graph change."""
-    facts = await _patient_facts(pid)
-    key = hashlib.sha1(json.dumps([reports, facts], sort_keys=True, default=str).encode()).hexdigest()
+    """The patient's graph, built once and reused until the reports change or the HydraDB graph is re-ingested or
+    erased (app.py calls forget() then), so a question costs no HydraDB round trip."""
+    key = hashlib.sha1(json.dumps(reports, sort_keys=True, default=str).encode()).hexdigest()
     async with _lock:
         hit = _engines.get(pid)
         if hit and hit[0] == key:
             return hit[1], hit[2]
+        facts = await _patient_facts(pid)
         corpus, labels = _corpus(reports, facts)
         # the benchmark's settings, unchanged
         g = await asyncio.to_thread(FactGraph, corpus=corpus, cache_embeddings=False, verbose=False)

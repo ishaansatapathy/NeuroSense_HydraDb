@@ -159,12 +159,19 @@ async def warm():
             await g.search("warm up", k=1, kinds=["entity"])
     except Exception:  # noqa: BLE001 - the app still starts; HydraDB may be down
         pass
-    try:  # build the demo patient's graph so the first question does not pay for it
-        from . import engine
+    # build the demo patient's graph in the background, so the first question does not pay for it and the server
+    # accepts requests meanwhile (a question asked before it is ready waits on the same lock)
+    import asyncio
 
-        await engine.engine("demo", _load("demo")["reports"])
-    except Exception:  # noqa: BLE001
-        pass
+    from . import engine
+
+    async def build():
+        try:
+            await engine.engine("demo", _load("demo")["reports"])
+        except Exception:  # noqa: BLE001
+            pass
+
+    app.state.warm_task = asyncio.create_task(build())
 
 
 @app.post("/api/kb/build")
