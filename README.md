@@ -14,7 +14,9 @@ hand-and-arm rehab project. Go-to-market: [docs/PITCH.md](docs/PITCH.md).
 |---|---|---|
 | SelfGraph | LLM extraction of the GraphRAG-Bench medical corpus (495 chunks → 7,474 entities, typed relations, provenance) | LLM extraction of each patient report with a clinical schema, `event_time` per report, PHI regexes masked before storage; curated rehab facts written with `insert.facts` |
 | HydraDB | System of record for the corpus graph, exported once for in-memory PPR | `rehab_kb` namespace (exercises, impairments, measurements, studies, precautions) and one `patient_<id>` namespace per patient; plans read paths live (`neighbors`), erasure is `drop_namespace` |
-| Retrieval / reasoning | Sentence-level graph: entity → sentence mention links, SelfGraph relations, synonym edges; HippoRAG-2-style Personalized PageRank picks *sentences* from anywhere in the corpus, fused with dense ranking | Deterministic rules + camera ratios + graph paths → plan with path cards |
+| Retrieval / reasoning | Sentence-level graph: entity → sentence mention links, SelfGraph relations, synonym edges; HippoRAG-2-style Personalized PageRank picks *sentences* from anywhere in the corpus, fused with dense ranking | **The same engine** (`rehab/engine.py`) built per patient from their reports + SelfGraph extraction + the KB, for cited answers; deterministic rules + camera ratios + graph paths → plan with path cards |
+
+One retriever, two corpora: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Benchmark: does the graph beat vector RAG?
 
@@ -101,6 +103,18 @@ See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `ru
 - **A stronger answer model keeps the lead.** Pilot with Gemini 4 Neon as the answer model for both arms (81 dev
   questions, same judge): standard RAG 61.2, graph 67.2, lead **+6.1** (CI [+0.3, +12.4]), against +4.7 with
   gpt-4o-mini on the same questions. A bigger model added ~3 points to each arm; the context is still the limit.
+- **Shipped answer settings (`make final`).** Chosen on dev: prompt v2 (direct, cited, partial answers allowed) and
+  one retry with twice the budget when the answer is still "the context does not say", applied to both arms. On a
+  stratified 600-question test sample (every one judged, 0 failed):
+
+  | Arm | Fact | Complex | Summarize | Creative | **All** | same questions, v1 | retried | USD |
+  |---|---|---|---|---|---|---|---|---|
+  | `vector` | 65.07 | 68.84 | 70.47 | 49.11 | **65.4** | 59.0 | 189 | 0.279 |
+  | `fusion_rrf` | 69.47 | 70.64 | 72.35 | 56.22 | **69.0** | 67.1 | 102 | 0.255 |
+
+  The graph still wins, **+3.6** (CI [+1.8, +5.6]; 199 wins, 150 losses), and is now *cheaper*: standard RAG refuses
+  more often, so it pays for nearly twice as many retries. The lead is smaller than with v1 (+8.1 on these questions)
+  because the retry gives standard RAG a 4,000-token second look, which is where most of its gain comes from.
 - Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
   pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
 
@@ -119,6 +133,12 @@ make rehab-demo     # ingest the synthetic demo patient's reports through SelfGr
 4. **Plan.** Precautions with the report quote they came from; impairments as *confirmed / borderline / unmeasured*;
    exercises with path cards (source → impairment → exercise → study) read from HydraDB; blocked exercises with reasons;
    data-quality flags (haemolysed sample, conflicting sex across reports, unreadable handwriting).
+5. **Ask.** "Why this exercise?", in English, Hindi or Hinglish. Emergency and medicine questions get fixed text
+   before any retrieval. Otherwise the benchmark engine, built over this patient's reports (identifiers masked), their
+   SelfGraph extraction and the KB, picks the context; every fact sentence cites `[n]`, unknown citations are flagged,
+   and the answer may not recommend anything the context does not state. Answers come back in the question's language.
+   On the demo patient (111 entities and relations, 168 sentences) retrieval takes 120–160 ms on a laptop CPU; the
+   patient graph is built once (~40 s with model loading, in the background at startup).
 
 What the knowledge base changes compared with the original NeuroSense catalogue (sources in `rehab/kb.py`):
 `arm_raise` overhead → shoulder flexion **capped at shoulder height** (AHA/ASA 2026 rates overhead pulleys Class 3:
