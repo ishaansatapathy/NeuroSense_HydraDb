@@ -1,0 +1,171 @@
+# NeuroSense Graph
+
+**Graph RAG on HydraDB + SelfGraph, measured fairly against vector RAG, and used for something real: turning a
+stroke survivor's reports and a webcam test into a rehab plan with the evidence path behind every exercise.**
+
+Built for *Prove It: the HydraDB Hackathon* (medical track), 13–15 Dec 2026. Part of NeuroSense, a home stroke
+hand-and-arm rehab project. Go-to-market: [docs/PITCH.md](docs/PITCH.md).
+
+> Not clinically validated, not approved. Plans are drafts for a physiotherapist to review.
+
+## Two parts, one stack
+
+| | Benchmark engine (`ng/`) | Rehab app (`rehab/`) |
+|---|---|---|
+| SelfGraph | LLM extraction of the GraphRAG-Bench medical corpus (495 chunks → 7,474 entities, typed relations, provenance) | LLM extraction of each patient report with a clinical schema, `event_time` per report, PHI regexes masked before storage; curated rehab facts written with `insert.facts` |
+| HydraDB | System of record for the corpus graph, exported once for in-memory PPR | `rehab_kb` namespace (exercises, impairments, measurements, studies, precautions) and one `patient_<id>` namespace per patient; plans read paths live (`neighbors`), erasure is `drop_namespace` |
+| Retrieval / reasoning | Sentence-level graph: entity → sentence mention links, SelfGraph relations, synonym edges; HippoRAG-2-style Personalized PageRank picks *sentences* from anywhere in the corpus, fused with dense ranking | Deterministic rules + camera ratios + graph paths → plan with path cards |
+
+## Benchmark: does the graph beat vector RAG?
+
+[GraphRAG-Bench](https://github.com/GraphRAG-Bench/GraphRAG-Benchmark) (ICLR 2026), medical subset, commit `fdbab59`:
+2,062 questions with gold answers and gold evidence over NCCN patient guidelines.
+
+**Fairness, decided before the test run:**
+
+- **Split.** The dataset has no official split, so we declared one: 15% dev / 85% test by hash of the question id
+  (`ng/data.py`). Every setting was chosen on dev; every reported number is on test.
+- **Same everything except retrieval.** Same corpus text, same answer model (gpt-4o-mini, temperature 0, seed 42),
+  same prompt, same **2,000-token context budget** for every arm.
+- **An honest control.** The graph arms read sentences, not 512-token chunks. To show the gain comes from the graph and
+  not only from cutting text smaller, `vector_sent` ranks the *same sentences* by dense similarity alone, with the same
+  grouping and budget. The graph has to beat that too.
+- **No gold labels at query time.** Question types are never used for routing.
+- **Scorer.** The benchmark's `answer_correctness` (its prompts, judge settings, weights and embedding model), run by
+  `ng/strict_eval.py`, which fixes the pinned evaluator's silent failures (GraphRAG-Bench issue #61): a judge reply in
+  ```json fences scored 0, a validation error dropped the sample from the average, a 30 s timeout cut long judgements,
+  and a judge reply listing a statement as a bare string was rejected. That last one hit exactly the answers that say
+  "the context does not say", so dropping it flattered weak arms. Every sample is scored; failures would be counted.
+- **Statistics.** Paired bootstrap 95% intervals on the same questions, with win/loss counts.
+
+**The idea.** With a 2,000-token budget, chunk retrieval reads about four 512-token passages. On dev, 30% of the
+vector baseline's answers were "the context does not say" (they scored 0.31 against 0.74 for the rest): the fact was
+in the corpus, just not in those four chunks. The graph knows which sentences mention which entities, and which
+entities are related, so it can spend the same budget on 20–40 sentences about the question's entities, taken from
+across the corpus.
+
+```
+question ──► entities named in it + relations most similar to it (seeds)
+                  │
+                  ▼
+   Personalized PageRank over   entity ─mentioned in─► sentence      (101,936 links)
+   the HydraDB/SelfGraph graph  entity ─relation────► entity         (8,193 relations)
+                                entity ─synonym─────► entity         (7,389 pairs)
+                                sentence ─next──────► sentence
+                  │
+                  ▼
+   sentence ranking ──RRF──► dense sentence ranking ──► 2,000-token context, grouped by source, numbered
+```
+
+**Arms**
+
+| Arm | Retrieval |
+|---|---|
+| `vector` | the standard baseline: bge-base-en-v1.5 + exact FAISS over 512-token chunks, top chunks up to the budget |
+| `vector_sent` | control: the same 8,793 sentences ranked by dense similarity alone |
+| `factgraph` | Personalized PageRank over the entity–sentence graph alone, plus the top matched relations as one line (dev only) |
+| `fusion_rrf` | **main graph arm:** reciprocal-rank fusion of the PageRank ranking and the dense sentence ranking |
+
+Tried on dev and dropped (numbers in `runs/`): cross-encoder reranking of chunks (`vector_rr`, `graph_rr`: it *lowered*
+answer accuracy), PPR over chunks (`hippo`), and a PPR settings sweep (no setting beat the defaults beyond noise).
+`fusion_rrf` was chosen on dev before the test run.
+
+See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `runs/graph_view.html`.
+
+**Results:** [runs/RESULTS.md](runs/RESULTS.md) (generated by `make eval`).
+
+**Test split, 1,752 questions, every one judged (0 failed):**
+
+| Arm | Fact | Complex | Summarize | Creative | **All** | USD / 1k questions | retrieval p50 |
+|---|---|---|---|---|---|---|---|
+| `vector` (standard RAG) | 62.63 | 60.70 | 67.43 | 38.91 | **60.82** | 0.28 | 19 ms |
+| `vector_sent` (control) | 67.80 | 66.83 | 74.38 | 50.64 | **67.03** | 0.33 | 20 ms |
+| `fusion_rrf` (graph) | 68.40 | 66.30 | 72.05 | 53.02 | **67.09** | 0.33 | 49 ms |
+
+- **Graph RAG beats standard vector RAG by +6.27 points** (paired bootstrap 95% CI [+5.00, +7.60]; 960 wins,
+  727 losses), on every question type: Fact +5.8, Complex +5.6, Summarize +4.6, Creative **+14.1**.
+- **It does not beat our own sentence-level control:** +0.06 overall (CI [−0.75, +0.88]), a tie. Most of the gain
+  comes from retrieving at fact level rather than in 512-token chunks; a dense index over the same sentences gets
+  there too. We report this rather than hide it. The graph is ahead on Creative (+2.4, CI crosses 0) and behind on
+  Summarize (−2.3, CI [−4.1, −0.6]).
+- **What the graph adds that the control cannot:** every chosen sentence comes with the entities and relations that
+  led to it (`python -m ng.viz`), and in the rehab app the same HydraDB graph gives safety blocking and a patient
+  timeline across reports, which similarity search cannot guarantee.
+- **Cost:** +18% prompt tokens over standard RAG (sentences fill the 2,000-token cap more fully than whole chunks;
+  the control uses the same tokens and scores the same), +30 ms retrieval on an RTX 4050 laptop.
+- On dev the graph was +1.5 over the control (not significant); the test split settled it as a tie.
+- Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
+  pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
+
+## Rehab app
+
+```bash
+make app            # http://127.0.0.1:8765  (loads the rehab KB into HydraDB first)
+make rehab-demo     # ingest the synthetic demo patient's reports through SelfGraph
+```
+
+1. **Reports.** Typed text, or a photo transcribed by the OpenAI API after an explicit consent tick; a person checks
+   the draft before saving. Each report becomes a SelfGraph source in the patient's HydraDB namespace.
+2. **Safety check.** BE-FAST questions; any yes ends the session with an emergency screen (fixed code).
+3. **Camera test, in the browser (MediaPipe).** Face: smile lift, mouth level at rest, eyebrow lift, eye closure.
+   Hand: opening and open-close speed, each side. Only numbers are sent. Tracking below 60% → results not used.
+4. **Plan.** Precautions with the report quote they came from; impairments as *confirmed / borderline / unmeasured*;
+   exercises with path cards (source → impairment → exercise → study) read from HydraDB; blocked exercises with reasons;
+   data-quality flags (haemolysed sample, conflicting sex across reports, unreadable handwriting).
+
+What the knowledge base changes compared with the original NeuroSense catalogue (sources in `rehab/kb.py`):
+`arm_raise` overhead → shoulder flexion **capped at shoulder height** (AHA/ASA 2026 rates overhead pulleys Class 3:
+Harm with a weak or painful shoulder); `wrist_circle` → wrist extension with the forearm supported; new: timed
+open-close, cup to mouth, trunk-restrained reach, table push-up, finger to nose, forearm turn (scored only
+full/partial/none), mirror practice, and four face exercises for central facial palsy. Four existing poses
+(`thumbs_up`, `peace_sign`, `shaka`, `rock_on`) have no evidence of their own and are kept only as finger
+individuation practice.
+
+**Face, honestly.** Post-stroke facial palsy is usually *central* (lower face). Evidence for facial exercise is weak:
+one RCT of 99 subacute patients (Konecny 2011) and a 2020 systematic review rating the evidence low quality.
+MediaPipe face landmarks measure symmetry; no study has validated them against House-Brackmann or eFACE, so we report
+a symmetry ratio, not a grade. If the forehead or eye closure is also weak, face exercises pause and the plan asks for
+a doctor's review (it may be a peripheral, Bell's-type palsy).
+
+## Run everything
+
+```bash
+make setup                 # pipeline venv + the benchmark evaluator's own venv
+cp .env.example .env       # OPENAI_API_KEY=...
+make hydradb-up            # HydraDB 0.5.0 in Docker, loopback 17687/18443/19090
+make graph                 # SelfGraph extraction into HydraDB (~14 min), then the snapshot
+make tune                  # dev split only
+make eval                  # test split: recall, answers, strict scores, runs/RESULTS.md
+make test
+make hydradb-down          # always a 60 s graceful stop
+```
+
+## Engineering notes (things we hit and how we handled them)
+
+- **HydraDB 0.5.0, local store, after a restart: every write fails** with `PutMode::Update not yet implemented by
+  LocalFileSystem` (hydra-db/hydradb#318, fixed on main, not yet released). `make hydradb-reset` moves the old store
+  aside and starts clean; the benchmark graph survives as `data/snapshot.json`.
+- **`Evidence` is a reserved SelfGraph entity type**; rehab studies are typed `Study`.
+- **Seeding speed.** SelfGraph's `retrieve(query)` seeds by scanning every entity over Bolt (~16 s/query on 7k
+  entities). `search(kinds=["entity"])` + `retrieve(entity_ids=...)` gives the same seeds ~20x faster; PPR on an
+  in-memory projection of the HydraDB graph takes ~0.1 s.
+- **Why chunk-level PPR only tied with vector.** Two reasons. First, it seeded from query-to-entity-name similarity, the variant HippoRAG 2's
+  ablations found weakest (`ng/hipporag.py` fixes that). Second, and bigger: at chunk level the graph can only reorder
+  the same few 512-token passages. Moving the graph down to sentences (`ng/factgraph.py`) is what changed the result.
+- **The reranker hurt.** A cross-encoder (ms-marco-MiniLM) raised evidence recall slightly but lowered answer accuracy
+  on three of four question types on dev; it was dropped.
+- **No fuzzy merging.** The fuzzy resolver merged *shave excision* into *curettage and electrodesiccation*;
+  `resolver="exact"` everywhere. A wrong merge is worse than a duplicate in medicine.
+- **Safety never depends on extraction.** Rules run on the raw report text *and* on SelfGraph's entities; the union is
+  used. A missed extraction cannot remove a precaution.
+- **Windows.** Text normalised to LF before insert; the evaluator runs with `PYTHONUTF8=1`.
+
+## Data and privacy
+
+The benchmark corpus is downloaded, not shipped (NCCN redistribution rights unconfirmed). The demo patient is
+synthetic. Real patient folders live in `data/cases/` (git-ignored) and must be de-identified with consent.
+
+## Licences
+
+Code: MIT. HydraDB: Elastic License 2.0. SelfGraph: Apache-2.0. GraphRAG-Bench: MIT; corpus from NCCN Guidelines
+for Patients, not redistributed.
