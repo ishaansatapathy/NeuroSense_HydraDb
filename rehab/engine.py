@@ -19,6 +19,7 @@ import asyncio
 import hashlib
 import json
 import re
+from collections import OrderedDict
 
 from ng.factgraph import Corpus, Doc, FactGraph
 
@@ -32,8 +33,10 @@ WHOLE_DOC_TOKENS = 200
 
 def build(corpus: Corpus) -> FactGraph:
     return FactGraph(corpus=corpus, cache_embeddings=False, verbose=False, whole_doc_tokens=WHOLE_DOC_TOKENS)
-_engines: dict[str, tuple[str, FactGraph, dict]] = {}
-_lock = asyncio.Lock()
+MAX_PATIENTS = 32
+_engines: OrderedDict[str, tuple[str, FactGraph, dict]] = OrderedDict()
+_locks: dict[str, asyncio.Lock] = {}
+_gen: dict[str, int] = {}
 
 
 def _names(keys) -> str:
@@ -111,20 +114,33 @@ def _corpus(reports: list[dict], facts: dict) -> tuple[Corpus, dict]:
 
 async def engine(pid: str, reports: list[dict]) -> tuple[FactGraph, dict]:
     """The patient's graph, built once and reused until the reports change or the HydraDB graph is re-ingested or
-    erased (app.py calls forget() then), so a question costs no HydraDB round trip."""
+    erased (app.py calls forget() then), so a question costs no HydraDB round trip. One lock per patient: a build for
+    one patient never makes another patient wait. At most MAX_PATIENTS graphs stay in memory, least recently used
+    dropped first."""
     key = hashlib.sha1(json.dumps(reports, sort_keys=True, default=str).encode()).hexdigest()
-    async with _lock:
-        hit = _engines.get(pid)
+    hit = _engines.get(pid)
+    if hit and hit[0] == key:
+        _engines.move_to_end(pid)
+        return hit[1], hit[2]
+    async with _locks.setdefault(pid, asyncio.Lock()):
+        hit = _engines.get(pid)   # someone else may have built it while we waited
         if hit and hit[0] == key:
             return hit[1], hit[2]
+        gen = _gen.get(pid, 0)
         facts = await _patient_facts(pid)
         corpus, labels = _corpus(reports, facts)
         g = await asyncio.to_thread(build, corpus)
-        _engines[pid] = (key, g, labels)
+        if _gen.get(pid, 0) == gen:   # not re-ingested or erased meanwhile: safe to keep
+            _engines[pid] = (key, g, labels)
+            _engines.move_to_end(pid)
+            while len(_engines) > MAX_PATIENTS:
+                _engines.popitem(last=False)
         return g, labels
 
 
 def forget(pid: str) -> None:
+    """After ingest or erase: drop the graph, and make any build already running for this patient discard its result."""
+    _gen[pid] = _gen.get(pid, 0) + 1
     _engines.pop(pid, None)
 
 
