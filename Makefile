@@ -8,7 +8,7 @@ comma   := ,
 empty   :=
 space   := $(empty) $(empty)
 
-.PHONY: setup hydradb-up hydradb-down hydradb-reset data graph snapshot tune retrieval answers score report eval \
+.PHONY: setup hydradb-up hydradb-down hydradb-reset data graph snapshot tune retrieval answers score report eval final \
         rehab-kb rehab-demo app test
 
 setup:                         ## pipeline env + the benchmark evaluator's own env (its pinned langchain)
@@ -55,6 +55,10 @@ report:
 	ARMS="$(ARMS)" $(PY) -m ng.report
 
 eval: retrieval answers score report   ## every number in runs/RESULTS.md
+
+final: data                    ## the shipped answer settings (prompt v2 + one retry on refusals), 600-question test sample
+	@for arm in fusion_rrf vector; do ANSWER_PROMPT=v2 ANSWER_RETRY=1 $(PY) -m ng answer --arm $$arm --split test --limit 600 || exit 1; done
+	$(PY) -m ng.score --strict fusion_rrf_v2_retry_n600_test vector_v2_retry_n600_test
 
 rehab-kb: hydradb-up           ## curated rehab knowledge base -> HydraDB namespace rehab_kb
 	$(PY) -c "import asyncio; from rehab import graph; print(asyncio.run(graph.build_kb()))"
