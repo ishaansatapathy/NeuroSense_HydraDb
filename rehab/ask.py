@@ -1,7 +1,8 @@
 """
-"Why this exercise?" questions, answered by graph RAG over two HydraDB namespaces through SelfGraph:
-the patient's own reports (patient_<id>: source passages + extracted relations) and the rehab knowledge base
-(rehab_kb: exercises, studies, precautions and the paths between them).
+"Why this exercise?" questions, answered by the same graph retriever that won the benchmark (rehab/engine.py),
+built over the patient's reports + their SelfGraph extraction in HydraDB (patient_<id>) and the rehab knowledge base
+(exercises, studies, precautions and the paths between them). If that engine cannot be built, the plain SelfGraph
+walk over both HydraDB namespaces answers instead.
 
 Guards, all deterministic:
   * medication-change and emergency questions are refused before any retrieval (fixed text, no LLM);
@@ -14,6 +15,7 @@ import re
 import time
 
 from ng import llm
+from ng.answer import REFUSAL
 
 from . import graph
 
@@ -25,10 +27,61 @@ EMERGENCY = re.compile(r"\b(chest pain|can'?t speak|cannot speak|face droop\w*|s
                        r"seizure|fit\b|vision loss)\b", re.I)
 
 SYSTEM = (
-    "You explain a stroke rehab plan to a patient, family member or therapist. Use only the numbered context. Cite the "
-    "items you use as [n]. If the context does not answer the question, say so plainly. Never advise on medicines or "
-    "doses. Use short, plain sentences. Answer in the language of the question (English, Hindi or Hinglish)."
+    "You explain a stroke rehab plan to a patient, family member or therapist. Use only the numbered context. End every "
+    "sentence that states a fact with the [n] it comes from. Answer directly and briefly. If the context supports only "
+    "part of the answer, give that part; say that the context does not cover the question only when nothing in it is "
+    "relevant. Never recommend an activity, amount or change that the context does not state: report what the context "
+    "says (for example how the patient walks now) and suggest asking the therapist. Never advise on medicines or doses. "
+    "Address the patient as 'aap' or 'you', never with gendered words. Use short, plain sentences."
 )
+
+
+async def _walk(query: str, pid: str, k: int, budget: int, start: int) -> list[dict]:
+    """Graph context from the patient's namespace and the rehab knowledge base: SelfGraph entity search seeds the
+    walk (retrieve(query) alone scans every entity, which is slow), then retrieve() expands from those entities."""
+    items: list[dict] = []
+    for ns, schema, label in ((f"patient_{pid}", graph.PATIENT_SCHEMA, "Patient record"),
+                              (graph.KB_NAMESPACE, graph.KB_SCHEMA, "Rehab knowledge base")):
+        try:
+            async with graph.open_ns(ns, schema) as g:
+                hits = await g.search(query, k=k, kinds=["entity"])
+                ids = [h.id for h in hits.hits]
+                if not ids:
+                    continue
+                r = await g.retrieve(entity_ids=ids, budget_tokens=budget // 2, numbered=True)
+        except Exception as e:  # a missing patient graph should not hide the knowledge base
+            items.append({"n": start + len(items) + 1, "from": label, "text": f"(not available: {str(e)[:80]})"})
+            continue
+        for line in (r.context or "").splitlines():
+            m = re.match(r"^(SOURCE|GRAPH) #\d+ \| (.*)$", line.strip())
+            if m:
+                items.append({"n": start + len(items) + 1, "from": label, "kind": m.group(1).lower(), "text": m.group(2)})
+    return items
+
+
+_HINGLISH = re.compile(r"\b(kya|kyu|kyun|kaise|kaisa|kaun|kab|kitna|kitne|mujhe|mera|meri|mere|hai|hain|hoga|"
+                       r"chahiye|karna|karu|karoon|karun|nahi|nahin|roz|haath|ungli|kandha|dard|theek|abhi|aur|"
+                       r"lekin|wala|wali|kar|kare|kro|kru)\b", re.I)
+
+
+def language(question: str) -> str:
+    """Which language to answer in. The model follows an explicit instruction far more reliably than 'match the
+    question', which on Hinglish input mostly came back in English."""
+    if re.search(r"[ऀ-ॿ]", question):
+        return "Hindi in Devanagari script"
+    if len(_HINGLISH.findall(question)) >= 2:
+        return "Hinglish (Hindi in Latin script, the way the question is written; keep medical terms in English)"
+    return "English"
+
+
+async def _context(pid: str, reports: list[dict], query: str, budget: int, start: int) -> tuple[list[dict], str]:
+    """The benchmark engine on this patient (rehab/engine.py); the plain HydraDB walk if it cannot be built."""
+    from . import engine
+
+    try:
+        return await engine.retrieve(pid, reports, query, budget, start), "factgraph"
+    except Exception:  # noqa: BLE001 - never leave the patient without an answer path
+        return await _walk(query, pid, k=10 if budget <= 1600 else 25, budget=budget, start=start), "walk"
 
 
 async def ask(pid: str, question: str, reports: list[dict] | None = None, budget: int = 1600) -> dict:
@@ -54,32 +107,33 @@ async def ask(pid: str, question: str, reports: list[dict] | None = None, budget
             items.append({"n": len(items) + 1, "from": "Patient record (rule)", "kind": "rule",
                           "text": f"{kb.PRECAUTIONS[f.id][0]}: {kb.PRECAUTIONS[f.id][1]} Found in {f.report}"
                                   f"{'' if f.day is None else ', day ' + str(f.day)}: \"{f.quote}\""})
-    for ns, schema, label in ((f"patient_{pid}", graph.PATIENT_SCHEMA, "Patient record"),
-                              (graph.KB_NAMESPACE, graph.KB_SCHEMA, "Rehab knowledge base")):
-        try:
-            async with graph.open_ns(ns, schema) as g:
-                # seed with SelfGraph's entity search, then walk: retrieve(query) alone scans every entity (slow)
-                hits = await g.search(query, k=10, kinds=["entity"])
-                ids = [h.id for h in hits.hits]
-                if not ids:
-                    continue
-                r = await g.retrieve(entity_ids=ids, budget_tokens=budget // 2, numbered=True)
-        except Exception as e:  # a missing patient graph should not hide the knowledge base
-            items.append({"n": len(items) + 1, "from": label, "text": f"(not available: {str(e)[:80]})"})
-            continue
-        for line in (r.context or "").splitlines():
-            m = re.match(r"^(SOURCE|GRAPH) #\d+ \| (.*)$", line.strip())
-            if m:
-                items.append({"n": len(items) + 1, "from": label, "kind": m.group(1).lower(), "text": m.group(2)})
+    rule_items = list(items)
+    found, retriever = await _context(pid, reports or [], query, budget, len(rule_items))
+    items = rule_items + found
     t_ret = time.perf_counter() - t0
-    context = "\n".join(f"[{i['n']}] ({i['from']}) {i['text']}" for i in items)
-    reply = llm.chat(SYSTEM, f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer:", max_tokens=350)
+    lang = language(question)
+
+    def prompt(items):
+        context = "\n".join(f"[{i['n']}] ({i['from']}) {i['text']}" for i in items)
+        return f"Context:\n{context}\n\nQuestion: {question}\n\nAnswer in {lang}:"
+
+    reply = llm.chat(SYSTEM, prompt(items), max_tokens=350)
+    second_pass = False
+    if REFUSAL.search(reply.text):
+        # second pass, the same rule the benchmark runner uses: retrieve again with twice the budget
+        wide, _ = await _context(pid, reports or [], query, 2 * budget, len(rule_items))
+        if len(wide) > len(found):
+            items, second_pass = rule_items + wide, True
+            first = reply
+            reply = llm.chat(SYSTEM, prompt(items), max_tokens=350)
+            reply.cost_usd += first.cost_usd
 
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", reply.text)}
     unknown = sorted(n for n in cited if n < 1 or n > len(items))
     sentences = [s for s in re.split(r"(?<=[.!?])\s+", reply.text.strip()) if len(s.split()) > 3]
     uncited = [s for s in sentences if not re.search(r"\[\d+\]", s)]
-    return {"refused": False, "answer": reply.text, "context": items, "search_query": query,
+    return {"refused": False, "answer": reply.text, "context": items, "search_query": query, "second_pass": second_pass,
+            "retriever": retriever, "language": lang.split(" (")[0],
             "citations": {"cited": sorted(cited), "unknown": unknown, "uncited_sentences": len(uncited),
                           "ok": not unknown},
             "latency_ms": round(1000 * (time.perf_counter() - t0)), "retrieval_ms": round(1000 * t_ret),

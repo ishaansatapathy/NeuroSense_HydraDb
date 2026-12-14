@@ -113,12 +113,19 @@ async def ocr(file: UploadFile = File(...)):
 
 @app.post("/api/patients/{pid}/ingest")
 async def ingest(pid: str):
+    from . import engine
+
     d = _load(pid)
-    return await graph.ingest_patient(pid, d["reports"], replace=True)
+    out = await graph.ingest_patient(pid, d["reports"], replace=True)
+    engine.forget(pid)
+    return out
 
 
 @app.delete("/api/patients/{pid}/graph")
 async def erase(pid: str):
+    from . import engine
+
+    engine.forget(pid)
     return await graph.erase_patient(pid)
 
 
@@ -151,6 +158,12 @@ async def warm():
         async with graph.open_ns(graph.KB_NAMESPACE, graph.KB_SCHEMA) as g:
             await g.search("warm up", k=1, kinds=["entity"])
     except Exception:  # noqa: BLE001 - the app still starts; HydraDB may be down
+        pass
+    try:  # build the demo patient's graph so the first question does not pay for it
+        from . import engine
+
+        await engine.engine("demo", _load("demo")["reports"])
+    except Exception:  # noqa: BLE001
         pass
 
 
