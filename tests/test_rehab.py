@@ -47,6 +47,19 @@ def test_demo_plan_blocks_shoulder_and_keeps_reasons():
     assert status["imp:hand_opening"] == "confirmed"
 
 
+def test_no_movement_is_its_own_status():
+    p = plan_sync("demo", DEMO["reports"], {"m:finger_ext": {"ratio": 0.05, "side": "left", "quality": 0.9}},
+                  use_graph=False)
+    assert {i["id"]: i["status"] for i in p["impairments"]}["imp:hand_opening"] == "no_movement"
+
+
+def test_without_movement_only_mirror_practice_stays():
+    from rehab.plan import WITHOUT_MOVEMENT
+
+    for ex in WITHOUT_MOVEMENT:
+        assert "mirror" in kb.EXERCISES[ex]["name"].lower() and kb.EXERCISES[ex]["evidence"]
+
+
 def test_peripheral_face_pauses_face_work():
     base = {"m:smile_excursion": {"ratio": 0.5, "side": "left"}, "m:brow_raise": {"ratio": 0.4, "side": "left"}}
     p = plan_sync("demo", DEMO["reports"], base, use_graph=False)

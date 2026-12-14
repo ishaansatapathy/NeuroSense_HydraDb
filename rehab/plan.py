@@ -5,7 +5,8 @@ Report + camera -> rehab plan, with a path behind every line.
      rules run over the entities SelfGraph extracted into the patient's HydraDB namespace, and the union is kept.
   2. Lesion sites -> impairment HYPOTHESES (rehab_kb: LesionSite -AFFECTS-> Impairment).
   3. Camera baseline -> each hypothesis is CONFIRMED (affected/unaffected ratio below 0.8), NOT CONFIRMED (0.9 or
-     above) or stays UNMEASURED. Thresholds are ours (inferred) and need clinical review.
+     above) or stays UNMEASURED. Below 0.1 it is NO MOVEMENT: exercises that need that movement wait for the therapist
+     and only mirror practice is shown. Thresholds are ours (inferred) and need clinical review.
   4. Exercises come from HydraDB (Exercise -TARGETS-> Impairment), with their studies (SUPPORTED_BY) and blocks
      (BLOCKED_BY). An exercise blocked by an active precaution is listed with the reason, never silently dropped.
   5. Every recommended exercise carries path cards: source (report quote or camera value) -> impairment -> exercise
@@ -23,6 +24,11 @@ from . import graph, kb, rules
 
 CONFIRM_BELOW = 0.8   # inferred
 CLEAR_ABOVE = 0.9     # inferred
+NO_MOVEMENT_BELOW = 0.1   # inferred: the affected side moves less than a tenth of the other side
+# with no measurable movement, the camera exercises are the therapist's call; mirror practice works without moving the
+# affected limb (Cochrane review of mirror therapy, ev:mirror_cochrane), so it is the one shown meanwhile
+WITHOUT_MOVEMENT = {"ex:mirror", "ex:face_mirror"}
+NO_MOVEMENT_REASON = "No measurable movement yet on the affected side: the therapist decides how to start this"
 CHRONIC_AFTER_DAYS = 180
 STRENGTH_ORDER = {"Strong": 0, "Limited": 1, "Programme": 2, "Assessment item": 3, "None": 4}
 
@@ -49,6 +55,8 @@ def _measure_status(imp: str, baseline: dict) -> tuple[str, list[dict]]:
     if not seen:
         return "unmeasured", []
     worst = min(s["ratio"] for s in seen)
+    if worst < NO_MOVEMENT_BELOW:
+        return "no_movement", seen
     if worst < CONFIRM_BELOW:
         return "confirmed", seen
     if worst >= CLEAR_ABOVE:
@@ -100,7 +108,7 @@ async def make_plan(pid: str, reports: list[dict], baseline: dict | None = None,
                                             "side": kb.LESION_SITES[s][2], "quotes": quotes[:2]})
     # the camera can raise impairments no report mentions
     for imp in kb.IMPAIRMENTS:
-        if imp not in hyp and _measure_status(imp, baseline)[0] == "confirmed":
+        if imp not in hyp and _measure_status(imp, baseline)[0] in ("confirmed", "no_movement"):
             hyp[imp] = []
     if "imp:aphasia" in hyp:
         precautions.setdefault("prec:aphasia", []).append({"report": "Lesion site", "quote": "Left hemisphere lesion"})
@@ -125,6 +133,7 @@ async def make_plan(pid: str, reports: list[dict], baseline: dict | None = None,
     if "prec:peripheral_face" in active:  # pause all face work until a doctor checks the palsy type
         for p in paths.get("imp:lower_face", []):
             p["blocked_by"] = sorted(set(p["blocked_by"]) | {"prec:peripheral_face"})
+    no_move = {i["id"] for i in impairments if i["status"] == "no_movement"}
     chosen, blocked = {}, {}
     for imp in impairments:
         for p in paths.get(imp["id"], []):
@@ -134,6 +143,10 @@ async def make_plan(pid: str, reports: list[dict], baseline: dict | None = None,
                 blocked.setdefault(ex, {"exercise": ex, "name": kb.EXERCISES[ex]["name"], "because": hits,
                                         "because_names": [kb.PRECAUTIONS[h][0] for h in hits]})
                 continue
+            if ex not in WITHOUT_MOVEMENT and set(kb.EXERCISES[ex]["targets"]) & no_move:
+                blocked.setdefault(ex, {"exercise": ex, "name": kb.EXERCISES[ex]["name"], "because": ["no_movement"],
+                                        "because_names": [NO_MOVEMENT_REASON]})
+                continue
             item = chosen.setdefault(ex, {"exercise": ex, **{k: kb.EXERCISES[ex][k] for k in
                                                               ("name", "plain", "region", "dose", "camera", "status")},
                                           "note": kb.EXERCISES[ex].get("note"), "paths": [], "rank": 9})
@@ -142,7 +155,7 @@ async def make_plan(pid: str, reports: list[dict], baseline: dict | None = None,
                       [{"kind": "report", "site": w["site_name"], **w["quotes"][0]} for w in imp["from_reports"]][:1])
             item["paths"].append({"source": source, "impairment": imp["name"], "impairment_status": imp["status"],
                                   "studies": studies})
-            rank = (0 if imp["status"] == "confirmed" else 1 if imp["status"] == "borderline" else 2)
+            rank = (0 if imp["status"] in ("confirmed", "no_movement") else 1 if imp["status"] == "borderline" else 2)
             item["rank"] = min(item["rank"], rank * 10 + STRENGTH_ORDER.get(studies[0]["strength"], 9))
     plan = sorted(chosen.values(), key=lambda x: (x["rank"], x["name"]))
 
