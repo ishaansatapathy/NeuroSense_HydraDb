@@ -84,6 +84,17 @@ EVIDENCE = {
     "ev:befast": dict(title="BE-FAST vs FAST systematic review", year=2024, design="SR", strength="Limited",
                       url="https://pure.ulster.ac.uk/en/publications/be-fast-vs-fast-in-prehospital-stroke-recognition-a-systematic-re/",
                       quote="BE-FAST sensitivity 91% vs 76% for FAST, with lower specificity."),
+    "ev:brady2016": dict(title="Cochrane review: speech and language therapy for aphasia after stroke (Brady et al.)",
+                         year=2016, design="SR/MA", strength="Strong",
+                         url="https://www.cochrane.org/evidence/CD000425_speech-and-language-therapy-aphasia-following-stroke",
+                         quote="Speech and language therapy improved functional communication compared with no therapy "
+                               "(SMD 0.28, 27 comparisons, 1620 people); higher intensity and dose helped more, though more "
+                               "people dropped out of the most intensive schedules."),
+    "ev:bigcactus2019": dict(title="Big CACTUS RCT: self-managed computerised word-finding therapy", year=2019,
+                             design="RCT", n=278, strength="Limited",
+                             url="https://evidence.nihr.ac.uk/alert/computerised-speech-and-language-therapy-can-help-people-with-aphasia-find-words-following-a-stroke",
+                             quote="Practised words were found 9.3 percentage points more often at 6 months than with "
+                                   "attention control; everyday conversation measures did not improve."),
 }
 
 MEASUREMENTS = {
@@ -201,6 +212,17 @@ EXERCISES = {
                            region="face", targets=["imp:lower_face"], dose="with each face exercise", camera="Medium",
                            measure="m:smile_excursion", evidence=["ev:face_mirror2017", "ev:facial_retraining"],
                            blocked_by=[], status="new"),
+    # ---- language (aphasia): practice alongside a speech and language therapist, not measured by the camera -------------
+    "ex:word_finding": dict(name="Picture naming practice", plain="Look at the picture and say its name. Practise the same "
+                            "set of words every day.", region="speech", targets=["imp:aphasia"],
+                            dose="daily, with words chosen by the speech therapist", camera="n/a", measure=None,
+                            evidence=["ev:bigcactus2019", "ev:brady2016"], blocked_by=[], status="new",
+                            note="Gains were on the practised words; conversation did not improve in the trial. Needs a "
+                                 "speech and language therapist to choose the words."),
+    "ex:slt_homework": dict(name="Speech therapist's home practice", plain="Do the naming, repeating and understanding "
+                            "tasks your speech therapist set.", region="speech", targets=["imp:aphasia"],
+                            dose="as set by the speech therapist; more practice helped more in trials", camera="n/a",
+                            measure=None, evidence=["ev:brady2016"], blocked_by=[], status="new"),
 }
 
 PRECAUTIONS = {

@@ -1,0 +1,566 @@
+[
+ {
+  "id": "stroke-001",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Open hand wide'?",
+  "ground_truth": "The dose for Open hand wide is 2x5, build to 4x10 (GRASP)."
+ },
+ {
+  "id": "stroke-002",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Make a fist'?",
+  "ground_truth": "The dose for Make a fist is 2x5, build to 4x10 (GRASP)."
+ },
+ {
+  "id": "stroke-003",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Thumb-finger pinch'?",
+  "ground_truth": "The dose for Thumb-finger pinch is 2x5 each finger."
+ },
+ {
+  "id": "stroke-004",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Finger counting (individuation)'?",
+  "ground_truth": "The dose for Finger counting (individuation) is 2 rounds."
+ },
+ {
+  "id": "stroke-005",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Fast open-close, 10 seconds'?",
+  "ground_truth": "The dose for Fast open-close, 10 seconds is 3 trials."
+ },
+ {
+  "id": "stroke-006",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Wrist lift, forearm on table'?",
+  "ground_truth": "The dose for Wrist lift, forearm on table is 2x5, build to 3x10."
+ },
+ {
+  "id": "stroke-007",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Palm up, palm down'?",
+  "ground_truth": "The dose for Palm up, palm down is 2x10."
+ },
+ {
+  "id": "stroke-008",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Bend and straighten elbow'?",
+  "ground_truth": "The dose for Bend and straighten elbow is 2x10."
+ },
+ {
+  "id": "stroke-009",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Arm to the front, up to shoulder height'?",
+  "ground_truth": "The dose for Arm to the front, up to shoulder height is 2x5, build to 3x10; 3 s up, 3 s down."
+ },
+ {
+  "id": "stroke-010",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Arm out to the side, up to shoulder height'?",
+  "ground_truth": "The dose for Arm out to the side, up to shoulder height is 2x5."
+ },
+ {
+  "id": "stroke-011",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Table push-up'?",
+  "ground_truth": "The dose for Table push-up is x5, build to 3x10."
+ },
+ {
+  "id": "stroke-012",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Cup to mouth'?",
+  "ground_truth": "The dose for Cup to mouth is 3 timed trials, then 2x5."
+ },
+ {
+  "id": "stroke-013",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Reach forward, back on the chair'?",
+  "ground_truth": "The dose for Reach forward, back on the chair is 3 rounds of 5."
+ },
+ {
+  "id": "stroke-014",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Finger to nose'?",
+  "ground_truth": "The dose for Finger to nose is 5 per side."
+ },
+ {
+  "id": "stroke-015",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Mirror practice'?",
+  "ground_truth": "The dose for Mirror practice is about 30 min/day in home trials."
+ },
+ {
+  "id": "stroke-016",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Gentle smile, hold 5 s'?",
+  "ground_truth": "The dose for Gentle smile, hold 5 s is 3-5 exercises, twice a day."
+ },
+ {
+  "id": "stroke-017",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Pucker lips'?",
+  "ground_truth": "The dose for Pucker lips is 5 reps, twice a day."
+ },
+ {
+  "id": "stroke-018",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Puff cheeks'?",
+  "ground_truth": "The dose for Puff cheeks is 5 reps, twice a day."
+ },
+ {
+  "id": "stroke-019",
+  "question_type": "One-hop",
+  "question": "What is the recommended dose for the exercise 'Face mirror feedback'?",
+  "ground_truth": "The dose for Face mirror feedback is with each face exercise."
+ },
+ {
+  "id": "stroke-020",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Hand open-close cycles in 10 s'?",
+  "ground_truth": "Hand open-close cycles in 10 s is measured by fingertip-to-wrist distance cycles (MediaPipe Hands), in cycles."
+ },
+ {
+  "id": "stroke-021",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Finger extension when opening'?",
+  "ground_truth": "Finger extension when opening is measured by mean fingertip-to-wrist distance at full open / hand size, in ratio."
+ },
+ {
+  "id": "stroke-022",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Thumb-index pinch'?",
+  "ground_truth": "Thumb-index pinch is measured by thumb tip to index tip distance at closest, in ratio."
+ },
+ {
+  "id": "stroke-023",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Shoulder flexion angle (side view)'?",
+  "ground_truth": "Shoulder flexion angle (side view) is measured by hip-shoulder-elbow angle (MediaPipe Pose), in deg."
+ },
+ {
+  "id": "stroke-024",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Elbow flexion range'?",
+  "ground_truth": "Elbow flexion range is measured by shoulder-elbow-wrist angle range, in deg."
+ },
+ {
+  "id": "stroke-025",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Wrist extension (side view)'?",
+  "ground_truth": "Wrist extension (side view) is measured by forearm vector vs hand vector, in deg."
+ },
+ {
+  "id": "stroke-026",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Finger-to-nose time, 5 reps'?",
+  "ground_truth": "Finger-to-nose time, 5 reps is measured by index tip to nose tip cycles, in s."
+ },
+ {
+  "id": "stroke-027",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Mouth-corner lift when smiling'?",
+  "ground_truth": "Mouth-corner lift when smiling is measured by mouth-corner displacement rest to smile, each side (Face Mesh), in ratio."
+ },
+ {
+  "id": "stroke-028",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Mouth-corner height at rest'?",
+  "ground_truth": "Mouth-corner height at rest is measured by vertical offset of mouth corners vs eye line, in ratio."
+ },
+ {
+  "id": "stroke-029",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Eyebrow lift'?",
+  "ground_truth": "Eyebrow lift is measured by brow-to-eye distance change, each side, in ratio."
+ },
+ {
+  "id": "stroke-030",
+  "question_type": "One-hop",
+  "question": "How does the app measure 'Eye closure'?",
+  "ground_truth": "Eye closure is measured by eyelid aperture at gentle closure, each side, in ratio."
+ },
+ {
+  "id": "stroke-031",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Stroke warning-sign check before every session'?",
+  "ground_truth": "For Stroke warning-sign check before every session: Ask BE-FAST questions first; any yes ends the session and shows the emergency call screen."
+ },
+ {
+  "id": "stroke-032",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Bleeding / bruising risk (blood thinner)'?",
+  "ground_truth": "For Bleeding / bruising risk (blood thinner): No resistance bands or weights; stop and report new bruising or bleeding."
+ },
+ {
+  "id": "stroke-033",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Fall risk (sedative, diuretic, dizziness or recent falls)'?",
+  "ground_truth": "For Fall risk (sedative, diuretic, dizziness or recent falls): Seated exercises only; no standing work unless a clinician enables it."
+ },
+ {
+  "id": "stroke-034",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Irregular or fast heart rhythm'?",
+  "ground_truth": "For Irregular or fast heart rhythm: Light intensity only; stop on palpitations, chest pain, breathlessness or dizziness; heart-rate limit set by the clinician."
+ },
+ {
+  "id": "stroke-035",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Severe valve disease or heart failure'?",
+  "ground_truth": "For Severe valve disease or heart failure: No weight-bearing pushes; cardiologist clearance for more."
+ },
+ {
+  "id": "stroke-036",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Fatigue risk (low sodium, thyroid, sedatives)'?",
+  "ground_truth": "For Fatigue risk (low sodium, thyroid, sedatives): Short sessions (10-15 min) with rests."
+ },
+ {
+  "id": "stroke-037",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Shoulder pain or subluxation'?",
+  "ground_truth": "For Shoulder pain or subluxation: No overhead or weight-bearing work on that arm."
+ },
+ {
+  "id": "stroke-038",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'High muscle tone (spasticity)'?",
+  "ground_truth": "For High muscle tone (spasticity): Slow holds, not fast repetitions."
+ },
+ {
+  "id": "stroke-039",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Possible one-sided neglect'?",
+  "ground_truth": "For Possible one-sided neglect: Keep targets and counters centre-right; mirror mode off until checked."
+ },
+ {
+  "id": "stroke-040",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Possible aphasia'?",
+  "ground_truth": "For Possible aphasia: Pictures and spoken instructions; short sentences."
+ },
+ {
+  "id": "stroke-041",
+  "question_type": "One-hop",
+  "question": "What does the app do for the precaution 'Forehead also weak: may not be a stroke-type palsy'?",
+  "ground_truth": "For Forehead also weak: may not be a stroke-type palsy: Face exercises paused; ask the doctor to check for a peripheral (Bell's-type) palsy."
+ },
+ {
+  "id": "stroke-042",
+  "question_type": "One-hop",
+  "question": "What did the study 'GRASP programme and its RCT (Harris et al., Stroke 2009)' find?",
+  "ground_truth": "GRASP programme and its RCT (Harris et al., Stroke 2009) found: A self-administered graded arm programme added to inpatient care improved upper-limb function."
+ },
+ {
+  "id": "stroke-043",
+  "question_type": "One-hop",
+  "question": "What did the study 'Lang et al., repetitions in usual stroke therapy' find?",
+  "ground_truth": "Lang et al., repetitions in usual stroke therapy found: Usual therapy delivered about 32 upper-limb repetitions per session."
+ },
+ {
+  "id": "stroke-044",
+  "question_type": "One-hop",
+  "question": "What did the study 'Lang et al., dose-response trial' find?",
+  "ground_truth": "Lang et al., dose-response trial found: No dose-response was found between higher repetition doses and arm outcome."
+ },
+ {
+  "id": "stroke-045",
+  "question_type": "One-hop",
+  "question": "What did the study 'AHA/ASA adult stroke rehabilitation guideline (Richards et al.)' find?",
+  "ground_truth": "AHA/ASA adult stroke rehabilitation guideline (Richards et al.) found: Overhead pulley exercise: Class 3 (Harm) with shoulder subluxation, weakness or pain. Mirror therapy with conventional therapy: Class 2a. (Read via press coverage; check the full table.)"
+ },
+ {
+  "id": "stroke-046",
+  "question_type": "One-hop",
+  "question": "What did the study 'Canadian Stroke Best Practices, shoulder pain' find?",
+  "ground_truth": "Canadian Stroke Best Practices, shoulder pain found: Overhead pulleys should not be used; protect the hemiplegic shoulder."
+ },
+ {
+  "id": "stroke-047",
+  "question_type": "One-hop",
+  "question": "What did the study 'Trunk restraint for upper-limb recovery, meta-analysis of 6 RCTs (Wee et al.)' find?",
+  "ground_truth": "Trunk restraint for upper-limb recovery, meta-analysis of 6 RCTs (Wee et al.) found: Moderate effect on Fugl-Meyer arm score in chronic stroke; no significant effect on arm function."
+ },
+ {
+  "id": "stroke-048",
+  "question_type": "One-hop",
+  "question": "What did the study 'Drinking task kinematics: three trials are reliable' find?",
+  "ground_truth": "Drinking task kinematics: three trials are reliable found: Movement time and smoothness of the drinking task are reliable from three trials."
+ },
+ {
+  "id": "stroke-049",
+  "question_type": "One-hop",
+  "question": "What did the study 'MediaPipe hand open-close timing validation (Amprimo et al.)' find?",
+  "ground_truth": "MediaPipe hand open-close timing validation (Amprimo et al.) found: Open-close timing from MediaPipe agreed with reference in healthy and Parkinson's cohorts (not stroke)."
+ },
+ {
+  "id": "stroke-050",
+  "question_type": "One-hop",
+  "question": "What did the study 'Track-UL webcam upper-limb tracking' find?",
+  "ground_truth": "Track-UL webcam upper-limb tracking found: Side-view shoulder angles agreed closely with reference (ICC 0.97-0.99); 48% of home videos usable."
+ },
+ {
+  "id": "stroke-051",
+  "question_type": "One-hop",
+  "question": "What did the study 'Forearm rotation from 2D hand landmarks (Kusunose et al.)' find?",
+  "ground_truth": "Forearm rotation from 2D hand landmarks (Kusunose et al.) found: About 5 degrees error in 20 healthy adults with the camera within 30 degrees; no stroke data."
+ },
+ {
+  "id": "stroke-052",
+  "question_type": "One-hop",
+  "question": "What did the study 'Cochrane review: mirror therapy after stroke (Thieme et al.)' find?",
+  "ground_truth": "Cochrane review: mirror therapy after stroke (Thieme et al.) found: Mirror therapy improved motor function (SMD 0.47) as an adjunct to usual care."
+ },
+ {
+  "id": "stroke-053",
+  "question_type": "One-hop",
+  "question": "What did the study 'Cochrane review: simultaneous bilateral training (Coupar et al.)' find?",
+  "ground_truth": "Cochrane review: simultaneous bilateral training (Coupar et al.) found: No effect of simultaneous bilateral training compared with usual care across 18 studies."
+ },
+ {
+  "id": "stroke-054",
+  "question_type": "One-hop",
+  "question": "What did the study 'Tele-modified CIMT RCT (Saygili et al.)' find?",
+  "ground_truth": "Tele-modified CIMT RCT (Saygili et al.) found: Therapist-led tele-mCIMT, 90 min/day, 5 days/week for 3 weeks."
+ },
+ {
+  "id": "stroke-055",
+  "question_type": "One-hop",
+  "question": "What did the study 'Fugl-Meyer Assessment, upper extremity items' find?",
+  "ground_truth": "Fugl-Meyer Assessment, upper extremity items found: Scale items (synergies, wrist, hand, coordination/speed) used here as practice movements."
+ },
+ {
+  "id": "stroke-056",
+  "question_type": "One-hop",
+  "question": "What did the study 'Orofacial exercise for central facial palsy after stroke, RCT (Konecny et al.)' find?",
+  "ground_truth": "Orofacial exercise for central facial palsy after stroke, RCT (Konecny et al.) found: Four weeks of orofacial therapy improved facial movement in subacute stroke."
+ },
+ {
+  "id": "stroke-057",
+  "question_type": "One-hop",
+  "question": "What did the study 'Tablet mirror therapy with orofacial exercise, RCT' find?",
+  "ground_truth": "Tablet mirror therapy with orofacial exercise, RCT found: Small randomised study of mirror feedback during orofacial exercise after stroke."
+ },
+ {
+  "id": "stroke-058",
+  "question_type": "One-hop",
+  "question": "What did the study 'Systematic review: rehabilitation of central facial palsy' find?",
+  "ground_truth": "Systematic review: rehabilitation of central facial palsy found: 13 studies all reported improvement, but evidence quality was low and risk of bias high."
+ },
+ {
+  "id": "stroke-059",
+  "question_type": "One-hop",
+  "question": "What did the study 'Facial neuromuscular retraining guidance (Stanford, URMC, Physiopedia)' find?",
+  "ground_truth": "Facial neuromuscular retraining guidance (Stanford, URMC, Physiopedia) found: Small, isolated, slow movements with mirror feedback; avoid forceful whole-face effort; electrical stimulation alone is not recommended."
+ },
+ {
+  "id": "stroke-060",
+  "question_type": "One-hop",
+  "question": "What did the study 'MediaPipe 478-landmark facial asymmetry measurement' find?",
+  "ground_truth": "MediaPipe 478-landmark facial asymmetry measurement found: Automated left-right asymmetry from landmarks was reproducible and robust to head rotation; not validated against House-Brackmann or eFACE."
+ },
+ {
+  "id": "stroke-061",
+  "question_type": "One-hop",
+  "question": "What did the study 'BE-FAST vs FAST systematic review' find?",
+  "ground_truth": "BE-FAST vs FAST systematic review found: BE-FAST sensitivity 91% vs 76% for FAST, with lower specificity."
+ },
+ {
+  "id": "stroke-062",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Weak hand opening (finger extension)', and which studies support them?",
+  "ground_truth": "Exercises that target weak hand opening (finger extension): Open hand wide, Fast open-close, 10 seconds and Mirror practice. They are supported by AHA/ASA adult stroke rehabilitation guideline (Richards et al.), MediaPipe hand open-close timing validation (Amprimo et al.), Fugl-Meyer Assessment, upper extremity items, GRASP programme and its RCT (Harris et al., Stroke 2009) and Cochrane review: mirror therapy after stroke (Thieme et al.)."
+ },
+ {
+  "id": "stroke-063",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Weak grasp', and which studies support them?",
+  "ground_truth": "Exercises that target weak grasp: Make a fist, Fast open-close, 10 seconds and Mirror practice. They are supported by AHA/ASA adult stroke rehabilitation guideline (Richards et al.), MediaPipe hand open-close timing validation (Amprimo et al.), Fugl-Meyer Assessment, upper extremity items, GRASP programme and its RCT (Harris et al., Stroke 2009) and Cochrane review: mirror therapy after stroke (Thieme et al.)."
+ },
+ {
+  "id": "stroke-064",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Poor finger individuation and pinch', and which studies support them?",
+  "ground_truth": "Exercises that target poor finger individuation and pinch: Thumb-finger pinch and Finger counting (individuation). They are supported by Fugl-Meyer Assessment, upper extremity items and GRASP programme and its RCT (Harris et al., Stroke 2009)."
+ },
+ {
+  "id": "stroke-065",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Weak wrist extension', and which studies support them?",
+  "ground_truth": "Exercises that target weak wrist extension: Wrist lift, forearm on table and Mirror practice. They are supported by AHA/ASA adult stroke rehabilitation guideline (Richards et al.), GRASP programme and its RCT (Harris et al., Stroke 2009) and Cochrane review: mirror therapy after stroke (Thieme et al.)."
+ },
+ {
+  "id": "stroke-066",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Limited forearm rotation', and which studies support them?",
+  "ground_truth": "Exercises that target limited forearm rotation: Palm up, palm down. They are supported by Fugl-Meyer Assessment, upper extremity items and Forearm rotation from 2D hand landmarks (Kusunose et al.)."
+ },
+ {
+  "id": "stroke-067",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Limited elbow control', and which studies support them?",
+  "ground_truth": "Exercises that target limited elbow control: Bend and straighten elbow, Table push-up and Cup to mouth. They are supported by Drinking task kinematics: three trials are reliable, Fugl-Meyer Assessment, upper extremity items and GRASP programme and its RCT (Harris et al., Stroke 2009)."
+ },
+ {
+  "id": "stroke-068",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Limited shoulder flexion', and which studies support them?",
+  "ground_truth": "Exercises that target limited shoulder flexion: Arm to the front, up to shoulder height and Arm out to the side, up to shoulder height. They are supported by AHA/ASA adult stroke rehabilitation guideline (Richards et al.), Fugl-Meyer Assessment, upper extremity items, GRASP programme and its RCT (Harris et al., Stroke 2009) and Track-UL webcam upper-limb tracking."
+ },
+ {
+  "id": "stroke-069",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Limited reaching (with trunk compensation)', and which studies support them?",
+  "ground_truth": "Exercises that target limited reaching (with trunk compensation): Cup to mouth and Reach forward, back on the chair. They are supported by Drinking task kinematics: three trials are reliable and Trunk restraint for upper-limb recovery, meta-analysis of 6 RCTs (Wee et al.)."
+ },
+ {
+  "id": "stroke-070",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Slow or inaccurate coordination', and which studies support them?",
+  "ground_truth": "Exercises that target slow or inaccurate coordination: Fast open-close, 10 seconds and Finger to nose. They are supported by MediaPipe hand open-close timing validation (Amprimo et al.) and Fugl-Meyer Assessment, upper extremity items."
+ },
+ {
+  "id": "stroke-071",
+  "question_type": "Multi-hop",
+  "question": "Which exercises target 'Lower-face weakness (central facial palsy)', and which studies support them?",
+  "ground_truth": "Exercises that target lower-face weakness (central facial palsy): Gentle smile, hold 5 s, Pucker lips, Puff cheeks and Face mirror feedback. They are supported by Systematic review: rehabilitation of central facial palsy, Tablet mirror therapy with orofacial exercise, RCT, Facial neuromuscular retraining guidance (Stanford, URMC, Physiopedia) and Orofacial exercise for central facial palsy after stroke, RCT (Konecny et al.)."
+ },
+ {
+  "id": "stroke-072",
+  "question_type": "Multi-hop",
+  "question": "Which exercises should not be done when 'Severe valve disease or heart failure' applies?",
+  "ground_truth": "When severe valve disease or heart failure applies, do not do Table push-up."
+ },
+ {
+  "id": "stroke-073",
+  "question_type": "Multi-hop",
+  "question": "Which exercises should not be done when 'Shoulder pain or subluxation' applies?",
+  "ground_truth": "When shoulder pain or subluxation applies, do not do Arm to the front, up to shoulder height, Arm out to the side, up to shoulder height, Table push-up and Reach forward, back on the chair."
+ },
+ {
+  "id": "stroke-074",
+  "question_type": "Multi-hop",
+  "question": "Which exercises should not be done when 'High muscle tone (spasticity)' applies?",
+  "ground_truth": "When high muscle tone (spasticity) applies, do not do Fast open-close, 10 seconds."
+ },
+ {
+  "id": "stroke-075",
+  "question_type": "Multi-hop",
+  "question": "Which exercises should not be done when 'Possible one-sided neglect' applies?",
+  "ground_truth": "When possible one-sided neglect applies, do not do Mirror practice."
+ },
+ {
+  "id": "stroke-076",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'GRASP programme and its RCT (Harris et al., Stroke 2009)'?",
+  "ground_truth": "GRASP programme and its RCT (Harris et al., Stroke 2009) supports Open hand wide, Make a fist, Thumb-finger pinch, Wrist lift, forearm on table, Bend and straighten elbow, Arm to the front, up to shoulder height and Table push-up."
+ },
+ {
+  "id": "stroke-077",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'AHA/ASA adult stroke rehabilitation guideline (Richards et al.)'?",
+  "ground_truth": "AHA/ASA adult stroke rehabilitation guideline (Richards et al.) supports Arm to the front, up to shoulder height, Arm out to the side, up to shoulder height and Mirror practice."
+ },
+ {
+  "id": "stroke-078",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Trunk restraint for upper-limb recovery, meta-analysis of 6 RCTs (Wee et al.)'?",
+  "ground_truth": "Trunk restraint for upper-limb recovery, meta-analysis of 6 RCTs (Wee et al.) supports Reach forward, back on the chair."
+ },
+ {
+  "id": "stroke-079",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Drinking task kinematics: three trials are reliable'?",
+  "ground_truth": "Drinking task kinematics: three trials are reliable supports Cup to mouth."
+ },
+ {
+  "id": "stroke-080",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'MediaPipe hand open-close timing validation (Amprimo et al.)'?",
+  "ground_truth": "MediaPipe hand open-close timing validation (Amprimo et al.) supports Fast open-close, 10 seconds."
+ },
+ {
+  "id": "stroke-081",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Track-UL webcam upper-limb tracking'?",
+  "ground_truth": "Track-UL webcam upper-limb tracking supports Arm to the front, up to shoulder height."
+ },
+ {
+  "id": "stroke-082",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Forearm rotation from 2D hand landmarks (Kusunose et al.)'?",
+  "ground_truth": "Forearm rotation from 2D hand landmarks (Kusunose et al.) supports Palm up, palm down."
+ },
+ {
+  "id": "stroke-083",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Cochrane review: mirror therapy after stroke (Thieme et al.)'?",
+  "ground_truth": "Cochrane review: mirror therapy after stroke (Thieme et al.) supports Mirror practice."
+ },
+ {
+  "id": "stroke-084",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Fugl-Meyer Assessment, upper extremity items'?",
+  "ground_truth": "Fugl-Meyer Assessment, upper extremity items supports Open hand wide, Make a fist, Thumb-finger pinch, Finger counting (individuation), Fast open-close, 10 seconds, Palm up, palm down, Bend and straighten elbow, Arm out to the side, up to shoulder height and Finger to nose."
+ },
+ {
+  "id": "stroke-085",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Orofacial exercise for central facial palsy after stroke, RCT (Konecny et al.)'?",
+  "ground_truth": "Orofacial exercise for central facial palsy after stroke, RCT (Konecny et al.) supports Gentle smile, hold 5 s, Pucker lips and Puff cheeks."
+ },
+ {
+  "id": "stroke-086",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Tablet mirror therapy with orofacial exercise, RCT'?",
+  "ground_truth": "Tablet mirror therapy with orofacial exercise, RCT supports Face mirror feedback."
+ },
+ {
+  "id": "stroke-087",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Systematic review: rehabilitation of central facial palsy'?",
+  "ground_truth": "Systematic review: rehabilitation of central facial palsy supports Gentle smile, hold 5 s."
+ },
+ {
+  "id": "stroke-088",
+  "question_type": "Multi-hop",
+  "question": "Which exercises are supported by 'Facial neuromuscular retraining guidance (Stanford, URMC, Physiopedia)'?",
+  "ground_truth": "Facial neuromuscular retraining guidance (Stanford, URMC, Physiopedia) supports Gentle smile, hold 5 s, Pucker lips and Face mirror feedback."
+ },
+ {
+  "id": "stroke-089",
+  "question_type": "Multi-hop",
+  "question": "What does a stroke in the 'Left middle cerebral artery territory' usually cause, and which exercises target it?",
+  "ground_truth": "A stroke in the left middle cerebral artery territory usually affects the right side and causes weak hand opening (finger extension), weak grasp, limited shoulder flexion, lower-face weakness (central facial palsy) and possible aphasia (language). Exercises that target these: Open hand wide, Make a fist, Fast open-close, 10 seconds, Arm to the front, up to shoulder height, Arm out to the side, up to shoulder height, Mirror practice, Gentle smile, hold 5 s, Pucker lips, Puff cheeks and Face mirror feedback."
+ },
+ {
+  "id": "stroke-090",
+  "question_type": "Multi-hop",
+  "question": "What does a stroke in the 'Right middle cerebral artery territory' usually cause, and which exercises target it?",
+  "ground_truth": "A stroke in the right middle cerebral artery territory usually affects the left side and causes weak hand opening (finger extension), weak grasp, limited shoulder flexion, lower-face weakness (central facial palsy) and possible one-sided neglect. Exercises that target these: Open hand wide, Make a fist, Fast open-close, 10 seconds, Arm to the front, up to shoulder height, Arm out to the side, up to shoulder height, Mirror practice, Gentle smile, hold 5 s, Pucker lips, Puff cheeks and Face mirror feedback."
+ },
+ {
+  "id": "stroke-091",
+  "question_type": "Multi-hop",
+  "question": "What does a stroke in the 'Left internal capsule / gangliocapsular' usually cause, and which exercises target it?",
+  "ground_truth": "A stroke in the left internal capsule / gangliocapsular usually affects the right side and causes weak hand opening (finger extension), weak grasp and lower-face weakness (central facial palsy). Exercises that target these: Open hand wide, Make a fist, Fast open-close, 10 seconds, Mirror practice, Gentle smile, hold 5 s, Pucker lips, Puff cheeks and Face mirror feedback."
+ },
+ {
+  "id": "stroke-092",
+  "question_type": "Multi-hop",
+  "question": "What does a stroke in the 'Right internal capsule / gangliocapsular' usually cause, and which exercises target it?",
+  "ground_truth": "A stroke in the right internal capsule / gangliocapsular usually affects the left side and causes weak hand opening (finger extension), weak grasp and lower-face weakness (central facial palsy). Exercises that target these: Open hand wide, Make a fist, Fast open-close, 10 seconds, Mirror practice, Gentle smile, hold 5 s, Pucker lips, Puff cheeks and Face mirror feedback."
+ },
+ {
+  "id": "stroke-093",
+  "question_type": "Multi-hop",
+  "question": "What does a stroke in the 'Right parietal' usually cause, and which exercises target it?",
+  "ground_truth": "A stroke in the right parietal usually affects the left side and causes possible one-sided neglect."
+ },
+ {
+  "id": "stroke-094",
+  "question_type": "Multi-hop",
+  "question": "What does a stroke in the 'Left parietal' usually cause, and which exercises target it?",
+  "ground_truth": "A stroke in the left parietal usually affects the right side and causes slow or inaccurate coordination. Exercises that target these: Fast open-close, 10 seconds and Finger to nose."
+ }
+]

@@ -125,8 +125,10 @@ async def make_plan(pid: str, reports: list[dict], baseline: dict | None = None,
         impairments.append({"id": imp, "name": kb.IMPAIRMENTS[imp][0], "status": status, "camera": seen, "from_reports": why})
 
     t_graph = time.perf_counter()
+    # impairments the camera cannot measure (aphasia) still get their practice, from the reports' lesion site
+    has_ex = {t for x in kb.EXERCISES.values() for t in x["targets"]}
     paths = await graph.kb_paths([i["id"] for i in impairments if i["status"] != "not_confirmed"
-                                  and kb.IMPAIRMENTS[i["id"]][1]]) if use_graph else {}
+                                  and (kb.IMPAIRMENTS[i["id"]][1] or i["id"] in has_ex)]) if use_graph else {}
     graph_ms = round(1000 * (time.perf_counter() - t_graph), 1)
 
     active = set(precautions)
