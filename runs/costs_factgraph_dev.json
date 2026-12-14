@@ -1,0 +1,2805 @@
+{
+ "summary": {
+  "arm": "factgraph",
+  "split": "dev",
+  "questions": 310,
+  "model": "gpt-4o-mini",
+  "usd_total": 0.1008,
+  "usd_per_question": 0.000325,
+  "tokens_in_per_question": 1885.3,
+  "latency_p50_s": 2.48,
+  "latency_p95_s": 6.858
+ },
+ "per_question": [
+  {
+   "id": "Medical-422500d5",
+   "type": "Fact Retrieval",
+   "retrieval_s": 18.3162,
+   "answer_s": 1.904,
+   "tokens_in": 1909,
+   "tokens_out": 31,
+   "cost_usd": 0.00030495
+  },
+  {
+   "id": "Medical-6b0f8bc4",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0417,
+   "answer_s": 1.798,
+   "tokens_in": 1883,
+   "tokens_out": 27,
+   "cost_usd": 0.00029864999999999997
+  },
+  {
+   "id": "Medical-8d39da2e",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0583,
+   "answer_s": 1.857,
+   "tokens_in": 1937,
+   "tokens_out": 60,
+   "cost_usd": 0.00032655
+  },
+  {
+   "id": "Medical-a8ee8ba1",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0493,
+   "answer_s": 1.371,
+   "tokens_in": 1881,
+   "tokens_out": 13,
+   "cost_usd": 0.00028995
+  },
+  {
+   "id": "Medical-9797af69",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0627,
+   "answer_s": 1.683,
+   "tokens_in": 1907,
+   "tokens_out": 49,
+   "cost_usd": 0.00031545
+  },
+  {
+   "id": "Medical-6884d3fa",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0537,
+   "answer_s": 1.561,
+   "tokens_in": 1888,
+   "tokens_out": 17,
+   "cost_usd": 0.0002934
+  },
+  {
+   "id": "Medical-fc6d1c33",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1208,
+   "answer_s": 1.733,
+   "tokens_in": 1906,
+   "tokens_out": 27,
+   "cost_usd": 0.00030209999999999997
+  },
+  {
+   "id": "Medical-97abee55",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1243,
+   "answer_s": 1.508,
+   "tokens_in": 1794,
+   "tokens_out": 26,
+   "cost_usd": 0.0002847
+  },
+  {
+   "id": "Medical-28d1e2d7",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1243,
+   "answer_s": 1.721,
+   "tokens_in": 1852,
+   "tokens_out": 46,
+   "cost_usd": 0.00030540000000000005
+  },
+  {
+   "id": "Medical-4cf524cb",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1194,
+   "answer_s": 1.684,
+   "tokens_in": 1869,
+   "tokens_out": 20,
+   "cost_usd": 0.00029235
+  },
+  {
+   "id": "Medical-5175a85e",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0981,
+   "answer_s": 1.758,
+   "tokens_in": 1868,
+   "tokens_out": 33,
+   "cost_usd": 0.0003
+  },
+  {
+   "id": "Medical-b6dc1118",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0672,
+   "answer_s": 1.751,
+   "tokens_in": 1875,
+   "tokens_out": 63,
+   "cost_usd": 0.00031905000000000003
+  },
+  {
+   "id": "Medical-b0b58bf2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0556,
+   "answer_s": 1.35,
+   "tokens_in": 1905,
+   "tokens_out": 25,
+   "cost_usd": 0.00030075
+  },
+  {
+   "id": "Medical-90704d0a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0856,
+   "answer_s": 1.725,
+   "tokens_in": 1874,
+   "tokens_out": 25,
+   "cost_usd": 0.0002961
+  },
+  {
+   "id": "Medical-4bb300c3",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1027,
+   "answer_s": 1.346,
+   "tokens_in": 1796,
+   "tokens_out": 26,
+   "cost_usd": 0.000285
+  },
+  {
+   "id": "Medical-624c452d",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1032,
+   "answer_s": 1.364,
+   "tokens_in": 1821,
+   "tokens_out": 18,
+   "cost_usd": 0.00028395
+  },
+  {
+   "id": "Medical-cb249d9b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1109,
+   "answer_s": 1.87,
+   "tokens_in": 1884,
+   "tokens_out": 49,
+   "cost_usd": 0.00031199999999999994
+  },
+  {
+   "id": "Medical-ae28e711",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1056,
+   "answer_s": 1.721,
+   "tokens_in": 1852,
+   "tokens_out": 46,
+   "cost_usd": 0.00030540000000000005
+  },
+  {
+   "id": "Medical-ca377f8d",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1198,
+   "answer_s": 2.161,
+   "tokens_in": 1884,
+   "tokens_out": 62,
+   "cost_usd": 0.00031979999999999997
+  },
+  {
+   "id": "Medical-7e4192af",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0984,
+   "answer_s": 1.932,
+   "tokens_in": 1922,
+   "tokens_out": 45,
+   "cost_usd": 0.0003153
+  },
+  {
+   "id": "Medical-b3c430ef",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0914,
+   "answer_s": 1.65,
+   "tokens_in": 1850,
+   "tokens_out": 49,
+   "cost_usd": 0.0003069
+  },
+  {
+   "id": "Medical-3978515f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0732,
+   "answer_s": 2.486,
+   "tokens_in": 1846,
+   "tokens_out": 15,
+   "cost_usd": 0.00028589999999999996
+  },
+  {
+   "id": "Medical-afabde7f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0734,
+   "answer_s": 1.329,
+   "tokens_in": 1826,
+   "tokens_out": 38,
+   "cost_usd": 0.0002967
+  },
+  {
+   "id": "Medical-5b1265c0",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0776,
+   "answer_s": 1.523,
+   "tokens_in": 1919,
+   "tokens_out": 17,
+   "cost_usd": 0.00029804999999999995
+  },
+  {
+   "id": "Medical-9a719269",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0672,
+   "answer_s": 1.55,
+   "tokens_in": 1867,
+   "tokens_out": 59,
+   "cost_usd": 0.00031545
+  },
+  {
+   "id": "Medical-77457615",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.052,
+   "answer_s": 2.117,
+   "tokens_in": 1920,
+   "tokens_out": 46,
+   "cost_usd": 0.00031560000000000003
+  },
+  {
+   "id": "Medical-5fe38d4e",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0497,
+   "answer_s": 1.68,
+   "tokens_in": 1901,
+   "tokens_out": 30,
+   "cost_usd": 0.00030314999999999997
+  },
+  {
+   "id": "Medical-622cb4e3",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0452,
+   "answer_s": 1.87,
+   "tokens_in": 1857,
+   "tokens_out": 39,
+   "cost_usd": 0.00030195
+  },
+  {
+   "id": "Medical-42f1975a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0437,
+   "answer_s": 1.19,
+   "tokens_in": 1903,
+   "tokens_out": 44,
+   "cost_usd": 0.00031184999999999996
+  },
+  {
+   "id": "Medical-419cadfe",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0382,
+   "answer_s": 1.481,
+   "tokens_in": 1782,
+   "tokens_out": 55,
+   "cost_usd": 0.00030030000000000004
+  },
+  {
+   "id": "Medical-9e7500a0",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0544,
+   "answer_s": 1.399,
+   "tokens_in": 1871,
+   "tokens_out": 23,
+   "cost_usd": 0.00029445
+  },
+  {
+   "id": "Medical-e1aa3f36",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0557,
+   "answer_s": 1.727,
+   "tokens_in": 1843,
+   "tokens_out": 25,
+   "cost_usd": 0.00029145
+  },
+  {
+   "id": "Medical-83b8a631",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0448,
+   "answer_s": 1.39,
+   "tokens_in": 1856,
+   "tokens_out": 28,
+   "cost_usd": 0.00029519999999999997
+  },
+  {
+   "id": "Medical-09d21113",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0546,
+   "answer_s": 1.692,
+   "tokens_in": 1871,
+   "tokens_out": 30,
+   "cost_usd": 0.00029864999999999997
+  },
+  {
+   "id": "Medical-563587c2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.062,
+   "answer_s": 2.482,
+   "tokens_in": 1868,
+   "tokens_out": 113,
+   "cost_usd": 0.000348
+  },
+  {
+   "id": "Medical-d2746bf8",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0699,
+   "answer_s": 1.139,
+   "tokens_in": 1881,
+   "tokens_out": 23,
+   "cost_usd": 0.00029595
+  },
+  {
+   "id": "Medical-de0767ce",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0621,
+   "answer_s": 1.18,
+   "tokens_in": 1922,
+   "tokens_out": 29,
+   "cost_usd": 0.0003057
+  },
+  {
+   "id": "Medical-558d306b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1057,
+   "answer_s": 1.238,
+   "tokens_in": 1816,
+   "tokens_out": 22,
+   "cost_usd": 0.00028559999999999995
+  },
+  {
+   "id": "Medical-4482bd32",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1077,
+   "answer_s": 3.227,
+   "tokens_in": 1841,
+   "tokens_out": 144,
+   "cost_usd": 0.00036254999999999995
+  },
+  {
+   "id": "Medical-07e567d4",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.11,
+   "answer_s": 1.208,
+   "tokens_in": 1811,
+   "tokens_out": 23,
+   "cost_usd": 0.00028544999999999997
+  },
+  {
+   "id": "Medical-138aaa42",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1033,
+   "answer_s": 1.505,
+   "tokens_in": 1865,
+   "tokens_out": 29,
+   "cost_usd": 0.00029715
+  },
+  {
+   "id": "Medical-77578361",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.115,
+   "answer_s": 1.048,
+   "tokens_in": 1857,
+   "tokens_out": 19,
+   "cost_usd": 0.00028995
+  },
+  {
+   "id": "Medical-25302adf",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1019,
+   "answer_s": 1.419,
+   "tokens_in": 1882,
+   "tokens_out": 62,
+   "cost_usd": 0.0003195
+  },
+  {
+   "id": "Medical-a77dafa9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1041,
+   "answer_s": 1.658,
+   "tokens_in": 1846,
+   "tokens_out": 34,
+   "cost_usd": 0.00029729999999999996
+  },
+  {
+   "id": "Medical-a43ea44f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.082,
+   "answer_s": 2.766,
+   "tokens_in": 1867,
+   "tokens_out": 81,
+   "cost_usd": 0.00032865000000000005
+  },
+  {
+   "id": "Medical-13fbbea3",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0662,
+   "answer_s": 1.721,
+   "tokens_in": 1922,
+   "tokens_out": 39,
+   "cost_usd": 0.0003117
+  },
+  {
+   "id": "Medical-6f2d6386",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0608,
+   "answer_s": 2.771,
+   "tokens_in": 1897,
+   "tokens_out": 92,
+   "cost_usd": 0.00033975
+  },
+  {
+   "id": "Medical-80328029",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0707,
+   "answer_s": 2.412,
+   "tokens_in": 1877,
+   "tokens_out": 66,
+   "cost_usd": 0.00032115
+  },
+  {
+   "id": "Medical-611ac003",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0703,
+   "answer_s": 1.291,
+   "tokens_in": 1851,
+   "tokens_out": 24,
+   "cost_usd": 0.00029204999999999997
+  },
+  {
+   "id": "Medical-bb0fe530",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0593,
+   "answer_s": 1.428,
+   "tokens_in": 1859,
+   "tokens_out": 54,
+   "cost_usd": 0.00031124999999999995
+  },
+  {
+   "id": "Medical-21c7cd3c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0518,
+   "answer_s": 1.736,
+   "tokens_in": 1840,
+   "tokens_out": 73,
+   "cost_usd": 0.0003198
+  },
+  {
+   "id": "Medical-f6793331",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0502,
+   "answer_s": 1.857,
+   "tokens_in": 1893,
+   "tokens_out": 29,
+   "cost_usd": 0.00030135
+  },
+  {
+   "id": "Medical-24928f80",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0626,
+   "answer_s": 1.511,
+   "tokens_in": 1871,
+   "tokens_out": 50,
+   "cost_usd": 0.00031065
+  },
+  {
+   "id": "Medical-4dcf4539",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0782,
+   "answer_s": 1.736,
+   "tokens_in": 1850,
+   "tokens_out": 36,
+   "cost_usd": 0.0002991
+  },
+  {
+   "id": "Medical-5610453b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0619,
+   "answer_s": 1.385,
+   "tokens_in": 1929,
+   "tokens_out": 21,
+   "cost_usd": 0.00030195
+  },
+  {
+   "id": "Medical-5c0cc4b2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0471,
+   "answer_s": 1.241,
+   "tokens_in": 1849,
+   "tokens_out": 27,
+   "cost_usd": 0.00029354999999999995
+  },
+  {
+   "id": "Medical-e3492f40",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0696,
+   "answer_s": 2.043,
+   "tokens_in": 1863,
+   "tokens_out": 47,
+   "cost_usd": 0.00030764999999999997
+  },
+  {
+   "id": "Medical-edc4f2c6",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0913,
+   "answer_s": 1.777,
+   "tokens_in": 1821,
+   "tokens_out": 64,
+   "cost_usd": 0.00031154999999999996
+  },
+  {
+   "id": "Medical-c663d954",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0534,
+   "answer_s": 1.728,
+   "tokens_in": 1895,
+   "tokens_out": 42,
+   "cost_usd": 0.00030945
+  },
+  {
+   "id": "Medical-af5dbcb0",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0491,
+   "answer_s": 1.29,
+   "tokens_in": 1867,
+   "tokens_out": 26,
+   "cost_usd": 0.00029565000000000006
+  },
+  {
+   "id": "Medical-c2568161",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0461,
+   "answer_s": 1.314,
+   "tokens_in": 1909,
+   "tokens_out": 32,
+   "cost_usd": 0.00030555
+  },
+  {
+   "id": "Medical-7ed82690",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0466,
+   "answer_s": 1.309,
+   "tokens_in": 1855,
+   "tokens_out": 28,
+   "cost_usd": 0.00029505
+  },
+  {
+   "id": "Medical-5730fce1",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0512,
+   "answer_s": 1.72,
+   "tokens_in": 1857,
+   "tokens_out": 16,
+   "cost_usd": 0.00028815000000000004
+  },
+  {
+   "id": "Medical-72938445",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0575,
+   "answer_s": 1.298,
+   "tokens_in": 1861,
+   "tokens_out": 18,
+   "cost_usd": 0.00028995
+  },
+  {
+   "id": "Medical-4329a9ca",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0604,
+   "answer_s": 1.031,
+   "tokens_in": 1890,
+   "tokens_out": 22,
+   "cost_usd": 0.0002967
+  },
+  {
+   "id": "Medical-f4ba3ee9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0677,
+   "answer_s": 2.211,
+   "tokens_in": 1889,
+   "tokens_out": 62,
+   "cost_usd": 0.00032054999999999996
+  },
+  {
+   "id": "Medical-44eed7f9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0796,
+   "answer_s": 1.403,
+   "tokens_in": 1783,
+   "tokens_out": 31,
+   "cost_usd": 0.00028605
+  },
+  {
+   "id": "Medical-1068c5b7",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.072,
+   "answer_s": 1.58,
+   "tokens_in": 1880,
+   "tokens_out": 38,
+   "cost_usd": 0.00030480000000000004
+  },
+  {
+   "id": "Medical-e21aceef",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.06,
+   "answer_s": 1.422,
+   "tokens_in": 1923,
+   "tokens_out": 34,
+   "cost_usd": 0.00030884999999999994
+  },
+  {
+   "id": "Medical-2e96fdbb",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0707,
+   "answer_s": 1.25,
+   "tokens_in": 1921,
+   "tokens_out": 26,
+   "cost_usd": 0.00030375
+  },
+  {
+   "id": "Medical-74ed1afe",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0692,
+   "answer_s": 1.411,
+   "tokens_in": 1931,
+   "tokens_out": 23,
+   "cost_usd": 0.00030345
+  },
+  {
+   "id": "Medical-130e07e9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0857,
+   "answer_s": 2.919,
+   "tokens_in": 1883,
+   "tokens_out": 121,
+   "cost_usd": 0.00035504999999999993
+  },
+  {
+   "id": "Medical-2bd43819",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0503,
+   "answer_s": 1.746,
+   "tokens_in": 1853,
+   "tokens_out": 44,
+   "cost_usd": 0.00030434999999999994
+  },
+  {
+   "id": "Medical-122b1d5d",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0469,
+   "answer_s": 1.518,
+   "tokens_in": 1878,
+   "tokens_out": 22,
+   "cost_usd": 0.00029489999999999996
+  },
+  {
+   "id": "Medical-6ded047c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0507,
+   "answer_s": 1.881,
+   "tokens_in": 1858,
+   "tokens_out": 46,
+   "cost_usd": 0.0003063
+  },
+  {
+   "id": "Medical-8f43b36b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0462,
+   "answer_s": 1.955,
+   "tokens_in": 1882,
+   "tokens_out": 73,
+   "cost_usd": 0.0003261
+  },
+  {
+   "id": "Medical-45b7e7da",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1175,
+   "answer_s": 1.234,
+   "tokens_in": 1869,
+   "tokens_out": 24,
+   "cost_usd": 0.00029474999999999993
+  },
+  {
+   "id": "Medical-a07284fb",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0653,
+   "answer_s": 3.908,
+   "tokens_in": 1898,
+   "tokens_out": 81,
+   "cost_usd": 0.0003333
+  },
+  {
+   "id": "Medical-a9564c89",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.048,
+   "answer_s": 2.107,
+   "tokens_in": 1879,
+   "tokens_out": 56,
+   "cost_usd": 0.00031545
+  },
+  {
+   "id": "Medical-f0c44705",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0579,
+   "answer_s": 1.298,
+   "tokens_in": 1905,
+   "tokens_out": 17,
+   "cost_usd": 0.00029595
+  },
+  {
+   "id": "Medical-92eb2c34",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0596,
+   "answer_s": 3.902,
+   "tokens_in": 1905,
+   "tokens_out": 54,
+   "cost_usd": 0.00031814999999999995
+  },
+  {
+   "id": "Medical-5492a510",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0641,
+   "answer_s": 2.198,
+   "tokens_in": 1966,
+   "tokens_out": 39,
+   "cost_usd": 0.00031829999999999993
+  },
+  {
+   "id": "Medical-97502e67",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0606,
+   "answer_s": 2.835,
+   "tokens_in": 1974,
+   "tokens_out": 99,
+   "cost_usd": 0.00035549999999999997
+  },
+  {
+   "id": "Medical-264200b9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0712,
+   "answer_s": 1.653,
+   "tokens_in": 1908,
+   "tokens_out": 16,
+   "cost_usd": 0.00029580000000000003
+  },
+  {
+   "id": "Medical-60b88999",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0561,
+   "answer_s": 3.43,
+   "tokens_in": 1865,
+   "tokens_out": 25,
+   "cost_usd": 0.00029475
+  },
+  {
+   "id": "Medical-b76a0ae4",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0465,
+   "answer_s": 1.752,
+   "tokens_in": 1863,
+   "tokens_out": 44,
+   "cost_usd": 0.00030585
+  },
+  {
+   "id": "Medical-ed553dca",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0492,
+   "answer_s": 1.396,
+   "tokens_in": 1856,
+   "tokens_out": 19,
+   "cost_usd": 0.00028979999999999994
+  },
+  {
+   "id": "Medical-e18d2c7f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0435,
+   "answer_s": 1.731,
+   "tokens_in": 1864,
+   "tokens_out": 29,
+   "cost_usd": 0.00029699999999999996
+  },
+  {
+   "id": "Medical-9884a4b5",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0485,
+   "answer_s": 3.699,
+   "tokens_in": 1926,
+   "tokens_out": 174,
+   "cost_usd": 0.00039329999999999996
+  },
+  {
+   "id": "Medical-b0d802db",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0411,
+   "answer_s": 1.394,
+   "tokens_in": 1816,
+   "tokens_out": 20,
+   "cost_usd": 0.0002844
+  },
+  {
+   "id": "Medical-7959a3b5",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0423,
+   "answer_s": 1.259,
+   "tokens_in": 1902,
+   "tokens_out": 18,
+   "cost_usd": 0.00029610000000000004
+  },
+  {
+   "id": "Medical-3c7e7363",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0524,
+   "answer_s": 3.708,
+   "tokens_in": 1914,
+   "tokens_out": 41,
+   "cost_usd": 0.0003117
+  },
+  {
+   "id": "Medical-86e59474",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0501,
+   "answer_s": 2.262,
+   "tokens_in": 1890,
+   "tokens_out": 88,
+   "cost_usd": 0.0003363
+  },
+  {
+   "id": "Medical-2db59cde",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0456,
+   "answer_s": 2.218,
+   "tokens_in": 1850,
+   "tokens_out": 58,
+   "cost_usd": 0.0003123
+  },
+  {
+   "id": "Medical-54ee540e",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0402,
+   "answer_s": 2.614,
+   "tokens_in": 1881,
+   "tokens_out": 49,
+   "cost_usd": 0.00031154999999999996
+  },
+  {
+   "id": "Medical-78c160d3",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0402,
+   "answer_s": 2.235,
+   "tokens_in": 1894,
+   "tokens_out": 104,
+   "cost_usd": 0.00034649999999999997
+  },
+  {
+   "id": "Medical-9a67636f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0375,
+   "answer_s": 1.496,
+   "tokens_in": 1849,
+   "tokens_out": 46,
+   "cost_usd": 0.00030495
+  },
+  {
+   "id": "Medical-459e0a03",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0367,
+   "answer_s": 2.733,
+   "tokens_in": 1842,
+   "tokens_out": 60,
+   "cost_usd": 0.0003123
+  },
+  {
+   "id": "Medical-393eabb5",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0395,
+   "answer_s": 2.605,
+   "tokens_in": 1865,
+   "tokens_out": 79,
+   "cost_usd": 0.00032714999999999996
+  },
+  {
+   "id": "Medical-5d792183",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0399,
+   "answer_s": 1.632,
+   "tokens_in": 1772,
+   "tokens_out": 49,
+   "cost_usd": 0.00029519999999999997
+  },
+  {
+   "id": "Medical-67b8e0a9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0397,
+   "answer_s": 1.684,
+   "tokens_in": 1729,
+   "tokens_out": 55,
+   "cost_usd": 0.00029235
+  },
+  {
+   "id": "Medical-78cecf8c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0383,
+   "answer_s": 1.535,
+   "tokens_in": 1894,
+   "tokens_out": 30,
+   "cost_usd": 0.00030209999999999997
+  },
+  {
+   "id": "Medical-767b1550",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0386,
+   "answer_s": 4.731,
+   "tokens_in": 1896,
+   "tokens_out": 74,
+   "cost_usd": 0.00032879999999999997
+  },
+  {
+   "id": "Medical-451efc66",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0409,
+   "answer_s": 2.741,
+   "tokens_in": 1878,
+   "tokens_out": 38,
+   "cost_usd": 0.0003045
+  },
+  {
+   "id": "Medical-adf818a2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.075,
+   "answer_s": 3.659,
+   "tokens_in": 1939,
+   "tokens_out": 44,
+   "cost_usd": 0.00031724999999999993
+  },
+  {
+   "id": "Medical-0f6078ff",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1079,
+   "answer_s": 3.469,
+   "tokens_in": 1897,
+   "tokens_out": 170,
+   "cost_usd": 0.00038655
+  },
+  {
+   "id": "Medical-7c7f4d0b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1163,
+   "answer_s": 1.725,
+   "tokens_in": 1976,
+   "tokens_out": 51,
+   "cost_usd": 0.000327
+  },
+  {
+   "id": "Medical-d115e18c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1173,
+   "answer_s": 2.058,
+   "tokens_in": 1978,
+   "tokens_out": 78,
+   "cost_usd": 0.0003435
+  },
+  {
+   "id": "Medical-99f96fdf",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0977,
+   "answer_s": 2.501,
+   "tokens_in": 1990,
+   "tokens_out": 67,
+   "cost_usd": 0.0003387
+  },
+  {
+   "id": "Medical-37aba842",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0974,
+   "answer_s": 2.124,
+   "tokens_in": 1966,
+   "tokens_out": 57,
+   "cost_usd": 0.0003291
+  },
+  {
+   "id": "Medical-3eec0277",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1166,
+   "answer_s": 3.237,
+   "tokens_in": 1839,
+   "tokens_out": 71,
+   "cost_usd": 0.00031845
+  },
+  {
+   "id": "Medical-a43be732",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.103,
+   "answer_s": 2.792,
+   "tokens_in": 1954,
+   "tokens_out": 79,
+   "cost_usd": 0.00034049999999999993
+  },
+  {
+   "id": "Medical-7d4acc17",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1174,
+   "answer_s": 1.405,
+   "tokens_in": 2005,
+   "tokens_out": 28,
+   "cost_usd": 0.00031755
+  },
+  {
+   "id": "Medical-c5930c02",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0991,
+   "answer_s": 1.952,
+   "tokens_in": 1858,
+   "tokens_out": 72,
+   "cost_usd": 0.00032189999999999996
+  },
+  {
+   "id": "Medical-20454e30",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0701,
+   "answer_s": 1.38,
+   "tokens_in": 1871,
+   "tokens_out": 29,
+   "cost_usd": 0.00029804999999999995
+  },
+  {
+   "id": "Medical-335d5ab4",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0804,
+   "answer_s": 2.045,
+   "tokens_in": 1941,
+   "tokens_out": 63,
+   "cost_usd": 0.00032895
+  },
+  {
+   "id": "Medical-844b00fe",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.087,
+   "answer_s": 1.891,
+   "tokens_in": 1901,
+   "tokens_out": 26,
+   "cost_usd": 0.00030075
+  },
+  {
+   "id": "Medical-9cb7758b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0871,
+   "answer_s": 2.648,
+   "tokens_in": 1948,
+   "tokens_out": 36,
+   "cost_usd": 0.00031380000000000004
+  },
+  {
+   "id": "Medical-c808d555",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1099,
+   "answer_s": 2.542,
+   "tokens_in": 1858,
+   "tokens_out": 49,
+   "cost_usd": 0.00030809999999999995
+  },
+  {
+   "id": "Medical-c89d3c38",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1006,
+   "answer_s": 2.854,
+   "tokens_in": 1917,
+   "tokens_out": 37,
+   "cost_usd": 0.00030975
+  },
+  {
+   "id": "Medical-dd68e8b3",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0883,
+   "answer_s": 2.03,
+   "tokens_in": 1923,
+   "tokens_out": 30,
+   "cost_usd": 0.00030645
+  },
+  {
+   "id": "Medical-63e12d36",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0891,
+   "answer_s": 3.119,
+   "tokens_in": 1936,
+   "tokens_out": 64,
+   "cost_usd": 0.00032879999999999997
+  },
+  {
+   "id": "Medical-2dad02e4",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0757,
+   "answer_s": 1.787,
+   "tokens_in": 1892,
+   "tokens_out": 21,
+   "cost_usd": 0.00029640000000000005
+  },
+  {
+   "id": "Medical-c7d5764f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0703,
+   "answer_s": 3.141,
+   "tokens_in": 1845,
+   "tokens_out": 48,
+   "cost_usd": 0.00030555000000000003
+  },
+  {
+   "id": "Medical-496f67b8",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0492,
+   "answer_s": 3.655,
+   "tokens_in": 1894,
+   "tokens_out": 81,
+   "cost_usd": 0.0003327
+  },
+  {
+   "id": "Medical-075d923c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.061,
+   "answer_s": 2.77,
+   "tokens_in": 1923,
+   "tokens_out": 28,
+   "cost_usd": 0.00030525
+  },
+  {
+   "id": "Medical-a413ecf5",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.053,
+   "answer_s": 2.355,
+   "tokens_in": 1849,
+   "tokens_out": 19,
+   "cost_usd": 0.00028874999999999994
+  },
+  {
+   "id": "Medical-a3a4e6db",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.056,
+   "answer_s": 2.091,
+   "tokens_in": 1859,
+   "tokens_out": 65,
+   "cost_usd": 0.00031784999999999995
+  },
+  {
+   "id": "Medical-5a825e05",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0555,
+   "answer_s": 1.492,
+   "tokens_in": 1884,
+   "tokens_out": 27,
+   "cost_usd": 0.00029879999999999994
+  },
+  {
+   "id": "Medical-6852591b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0547,
+   "answer_s": 1.485,
+   "tokens_in": 1800,
+   "tokens_out": 16,
+   "cost_usd": 0.0002796
+  },
+  {
+   "id": "Medical-2f6c215a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0469,
+   "answer_s": 2.375,
+   "tokens_in": 1858,
+   "tokens_out": 18,
+   "cost_usd": 0.0002895
+  },
+  {
+   "id": "Medical-bd4e8d31",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.045,
+   "answer_s": 2.61,
+   "tokens_in": 1881,
+   "tokens_out": 17,
+   "cost_usd": 0.00029235
+  },
+  {
+   "id": "Medical-1537264f",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0462,
+   "answer_s": 17.195,
+   "tokens_in": 1901,
+   "tokens_out": 55,
+   "cost_usd": 0.00031814999999999995
+  },
+  {
+   "id": "Medical-c02f01c8",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0466,
+   "answer_s": 8.904,
+   "tokens_in": 1884,
+   "tokens_out": 43,
+   "cost_usd": 0.00030839999999999996
+  },
+  {
+   "id": "Medical-3a64b795",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0459,
+   "answer_s": 14.207,
+   "tokens_in": 1911,
+   "tokens_out": 24,
+   "cost_usd": 0.00030104999999999997
+  },
+  {
+   "id": "Medical-0dbb19e7",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0593,
+   "answer_s": 6.161,
+   "tokens_in": 1889,
+   "tokens_out": 108,
+   "cost_usd": 0.00034815
+  },
+  {
+   "id": "Medical-98f70f90",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0559,
+   "answer_s": 7.233,
+   "tokens_in": 1903,
+   "tokens_out": 125,
+   "cost_usd": 0.00036045
+  },
+  {
+   "id": "Medical-d587c0c2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0518,
+   "answer_s": 12.186,
+   "tokens_in": 1904,
+   "tokens_out": 127,
+   "cost_usd": 0.00036179999999999996
+  },
+  {
+   "id": "Medical-a605930d",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0467,
+   "answer_s": 15.41,
+   "tokens_in": 1890,
+   "tokens_out": 48,
+   "cost_usd": 0.0003123
+  },
+  {
+   "id": "Medical-2349616a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0421,
+   "answer_s": 16.913,
+   "tokens_in": 1881,
+   "tokens_out": 104,
+   "cost_usd": 0.00034454999999999995
+  },
+  {
+   "id": "Medical-75349f3e",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0424,
+   "answer_s": 11.199,
+   "tokens_in": 1853,
+   "tokens_out": 52,
+   "cost_usd": 0.00030914999999999995
+  },
+  {
+   "id": "Medical-5d6707ec",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0661,
+   "answer_s": 14.449,
+   "tokens_in": 1899,
+   "tokens_out": 37,
+   "cost_usd": 0.00030704999999999996
+  },
+  {
+   "id": "Medical-f0243613",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1061,
+   "answer_s": 8.309,
+   "tokens_in": 1896,
+   "tokens_out": 34,
+   "cost_usd": 0.00030479999999999993
+  },
+  {
+   "id": "Medical-10a38986",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1057,
+   "answer_s": 4.051,
+   "tokens_in": 1866,
+   "tokens_out": 18,
+   "cost_usd": 0.00029069999999999996
+  },
+  {
+   "id": "Medical-b53a2a5a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0959,
+   "answer_s": 2.844,
+   "tokens_in": 1899,
+   "tokens_out": 53,
+   "cost_usd": 0.00031664999999999997
+  },
+  {
+   "id": "Medical-1fabcd8c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1243,
+   "answer_s": 2.424,
+   "tokens_in": 1865,
+   "tokens_out": 55,
+   "cost_usd": 0.00031275
+  },
+  {
+   "id": "Medical-c87340df",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0951,
+   "answer_s": 1.488,
+   "tokens_in": 1938,
+   "tokens_out": 22,
+   "cost_usd": 0.00030389999999999996
+  },
+  {
+   "id": "Medical-042aa09a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.117,
+   "answer_s": 3.052,
+   "tokens_in": 1931,
+   "tokens_out": 24,
+   "cost_usd": 0.00030404999999999994
+  },
+  {
+   "id": "Medical-c68b6022",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1257,
+   "answer_s": 2.447,
+   "tokens_in": 1949,
+   "tokens_out": 25,
+   "cost_usd": 0.00030734999999999996
+  },
+  {
+   "id": "Medical-73b1e8c2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0988,
+   "answer_s": 2.849,
+   "tokens_in": 1967,
+   "tokens_out": 27,
+   "cost_usd": 0.00031125
+  },
+  {
+   "id": "Medical-912613b8",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1242,
+   "answer_s": 3.669,
+   "tokens_in": 1924,
+   "tokens_out": 71,
+   "cost_usd": 0.0003312
+  },
+  {
+   "id": "Medical-dff662c1",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1064,
+   "answer_s": 1.998,
+   "tokens_in": 1862,
+   "tokens_out": 44,
+   "cost_usd": 0.0003057
+  },
+  {
+   "id": "Medical-f3817e3b",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1096,
+   "answer_s": 1.821,
+   "tokens_in": 1920,
+   "tokens_out": 35,
+   "cost_usd": 0.000309
+  },
+  {
+   "id": "Medical-0eed4fb2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1088,
+   "answer_s": 1.617,
+   "tokens_in": 1822,
+   "tokens_out": 56,
+   "cost_usd": 0.00030690000000000003
+  },
+  {
+   "id": "Medical-378948e8",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.1079,
+   "answer_s": 2.518,
+   "tokens_in": 1898,
+   "tokens_out": 39,
+   "cost_usd": 0.00030809999999999995
+  },
+  {
+   "id": "Medical-4b10d237",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0586,
+   "answer_s": 2.091,
+   "tokens_in": 1859,
+   "tokens_out": 65,
+   "cost_usd": 0.00031784999999999995
+  },
+  {
+   "id": "Medical-b58d9012",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0522,
+   "answer_s": 1.582,
+   "tokens_in": 1897,
+   "tokens_out": 48,
+   "cost_usd": 0.00031335
+  },
+  {
+   "id": "Medical-da8083a2",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0556,
+   "answer_s": 1.462,
+   "tokens_in": 1825,
+   "tokens_out": 23,
+   "cost_usd": 0.00028755
+  },
+  {
+   "id": "Medical-3c195424",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.052,
+   "answer_s": 1.807,
+   "tokens_in": 1841,
+   "tokens_out": 51,
+   "cost_usd": 0.00030675
+  },
+  {
+   "id": "Medical-4505fae9",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0471,
+   "answer_s": 1.489,
+   "tokens_in": 1900,
+   "tokens_out": 31,
+   "cost_usd": 0.0003036
+  },
+  {
+   "id": "Medical-3785154c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0438,
+   "answer_s": 1.587,
+   "tokens_in": 1909,
+   "tokens_out": 27,
+   "cost_usd": 0.00030254999999999995
+  },
+  {
+   "id": "Medical-05ba3aaa",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0475,
+   "answer_s": 3.208,
+   "tokens_in": 1892,
+   "tokens_out": 51,
+   "cost_usd": 0.00031440000000000005
+  },
+  {
+   "id": "Medical-3b1e4517",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0387,
+   "answer_s": 2.703,
+   "tokens_in": 1893,
+   "tokens_out": 51,
+   "cost_usd": 0.00031455000000000003
+  },
+  {
+   "id": "Medical-78a954b5",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0385,
+   "answer_s": 3.118,
+   "tokens_in": 1851,
+   "tokens_out": 113,
+   "cost_usd": 0.00034544999999999997
+  },
+  {
+   "id": "Medical-a45d778d",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.049,
+   "answer_s": 3.578,
+   "tokens_in": 1811,
+   "tokens_out": 71,
+   "cost_usd": 0.00031425
+  },
+  {
+   "id": "Medical-8a3d6beb",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0407,
+   "answer_s": 4.479,
+   "tokens_in": 1921,
+   "tokens_out": 24,
+   "cost_usd": 0.00030254999999999995
+  },
+  {
+   "id": "Medical-bbe1e6e4",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0413,
+   "answer_s": 2.246,
+   "tokens_in": 1886,
+   "tokens_out": 50,
+   "cost_usd": 0.00031289999999999996
+  },
+  {
+   "id": "Medical-4ae3b829",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0415,
+   "answer_s": 6.016,
+   "tokens_in": 1928,
+   "tokens_out": 82,
+   "cost_usd": 0.0003384
+  },
+  {
+   "id": "Medical-fec61a48",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0417,
+   "answer_s": 2.763,
+   "tokens_in": 1872,
+   "tokens_out": 50,
+   "cost_usd": 0.0003108
+  },
+  {
+   "id": "Medical-2eb79e75",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0429,
+   "answer_s": 3.919,
+   "tokens_in": 1908,
+   "tokens_out": 39,
+   "cost_usd": 0.0003096
+  },
+  {
+   "id": "Medical-338ef222",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0424,
+   "answer_s": 3.498,
+   "tokens_in": 1881,
+   "tokens_out": 18,
+   "cost_usd": 0.00029295
+  },
+  {
+   "id": "Medical-d909a766",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.046,
+   "answer_s": 4.382,
+   "tokens_in": 1887,
+   "tokens_out": 21,
+   "cost_usd": 0.00029565000000000006
+  },
+  {
+   "id": "Medical-72b24739",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0478,
+   "answer_s": 4.1,
+   "tokens_in": 1852,
+   "tokens_out": 22,
+   "cost_usd": 0.000291
+  },
+  {
+   "id": "Medical-7c516e03",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0457,
+   "answer_s": 4.011,
+   "tokens_in": 1848,
+   "tokens_out": 29,
+   "cost_usd": 0.00029459999999999995
+  },
+  {
+   "id": "Medical-133462dd",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0399,
+   "answer_s": 4.391,
+   "tokens_in": 1866,
+   "tokens_out": 67,
+   "cost_usd": 0.0003201
+  },
+  {
+   "id": "Medical-c76c4ce3",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0393,
+   "answer_s": 2.074,
+   "tokens_in": 1849,
+   "tokens_out": 8,
+   "cost_usd": 0.00028215
+  },
+  {
+   "id": "Medical-32b97819",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0405,
+   "answer_s": 2.15,
+   "tokens_in": 1902,
+   "tokens_out": 68,
+   "cost_usd": 0.0003261
+  },
+  {
+   "id": "Medical-c78a374e",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0399,
+   "answer_s": 1.139,
+   "tokens_in": 1908,
+   "tokens_out": 18,
+   "cost_usd": 0.000297
+  },
+  {
+   "id": "Medical-dfca353c",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0415,
+   "answer_s": 1.548,
+   "tokens_in": 1910,
+   "tokens_out": 19,
+   "cost_usd": 0.0002979
+  },
+  {
+   "id": "Medical-efe7f41a",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0391,
+   "answer_s": 3.228,
+   "tokens_in": 1895,
+   "tokens_out": 48,
+   "cost_usd": 0.00031305
+  },
+  {
+   "id": "Medical-a3f601d8",
+   "type": "Fact Retrieval",
+   "retrieval_s": 0.0398,
+   "answer_s": 3.892,
+   "tokens_in": 1898,
+   "tokens_out": 37,
+   "cost_usd": 0.0003069
+  },
+  {
+   "id": "Medical-c69c2732",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0391,
+   "answer_s": 3.837,
+   "tokens_in": 1898,
+   "tokens_out": 37,
+   "cost_usd": 0.0003069
+  },
+  {
+   "id": "Medical-f3af6f24",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0426,
+   "answer_s": 3.827,
+   "tokens_in": 1841,
+   "tokens_out": 78,
+   "cost_usd": 0.00032294999999999996
+  },
+  {
+   "id": "Medical-8435c9f6",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0415,
+   "answer_s": 3.06,
+   "tokens_in": 1856,
+   "tokens_out": 27,
+   "cost_usd": 0.00029459999999999995
+  },
+  {
+   "id": "Medical-59ea36ca",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0421,
+   "answer_s": 2.769,
+   "tokens_in": 1841,
+   "tokens_out": 20,
+   "cost_usd": 0.00028815
+  },
+  {
+   "id": "Medical-e0f29bbd",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0392,
+   "answer_s": 3.754,
+   "tokens_in": 1895,
+   "tokens_out": 117,
+   "cost_usd": 0.00035444999999999997
+  },
+  {
+   "id": "Medical-baed6d13",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0392,
+   "answer_s": 6.754,
+   "tokens_in": 1927,
+   "tokens_out": 122,
+   "cost_usd": 0.00036225
+  },
+  {
+   "id": "Medical-50bafb57",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0456,
+   "answer_s": 2.453,
+   "tokens_in": 1910,
+   "tokens_out": 97,
+   "cost_usd": 0.0003447
+  },
+  {
+   "id": "Medical-4fe06961",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0425,
+   "answer_s": 2.693,
+   "tokens_in": 1878,
+   "tokens_out": 119,
+   "cost_usd": 0.00035309999999999996
+  },
+  {
+   "id": "Medical-38fe5331",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0409,
+   "answer_s": 1.767,
+   "tokens_in": 1898,
+   "tokens_out": 38,
+   "cost_usd": 0.0003075
+  },
+  {
+   "id": "Medical-4987de7f",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0414,
+   "answer_s": 5.1,
+   "tokens_in": 1776,
+   "tokens_out": 68,
+   "cost_usd": 0.0003072
+  },
+  {
+   "id": "Medical-4d01de98",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0388,
+   "answer_s": 3.477,
+   "tokens_in": 1908,
+   "tokens_out": 125,
+   "cost_usd": 0.0003612
+  },
+  {
+   "id": "Medical-34a9155d",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.045,
+   "answer_s": 4.885,
+   "tokens_in": 1865,
+   "tokens_out": 90,
+   "cost_usd": 0.00033375
+  },
+  {
+   "id": "Medical-96bb3762",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0437,
+   "answer_s": 2.809,
+   "tokens_in": 1872,
+   "tokens_out": 61,
+   "cost_usd": 0.0003174
+  },
+  {
+   "id": "Medical-ee49f3e8",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.041,
+   "answer_s": 2.355,
+   "tokens_in": 1849,
+   "tokens_out": 75,
+   "cost_usd": 0.00032234999999999995
+  },
+  {
+   "id": "Medical-47504b64",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.042,
+   "answer_s": 2.963,
+   "tokens_in": 1874,
+   "tokens_out": 78,
+   "cost_usd": 0.0003279
+  },
+  {
+   "id": "Medical-328006b7",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0477,
+   "answer_s": 2.554,
+   "tokens_in": 1900,
+   "tokens_out": 71,
+   "cost_usd": 0.00032760000000000005
+  },
+  {
+   "id": "Medical-c09d2bcb",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.048,
+   "answer_s": 3.613,
+   "tokens_in": 1882,
+   "tokens_out": 94,
+   "cost_usd": 0.0003387
+  },
+  {
+   "id": "Medical-e8957bed",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0521,
+   "answer_s": 1.565,
+   "tokens_in": 1850,
+   "tokens_out": 45,
+   "cost_usd": 0.0003045
+  },
+  {
+   "id": "Medical-38fc968c",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0421,
+   "answer_s": 3.982,
+   "tokens_in": 1916,
+   "tokens_out": 163,
+   "cost_usd": 0.0003852
+  },
+  {
+   "id": "Medical-5b17d14f",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.043,
+   "answer_s": 2.261,
+   "tokens_in": 1916,
+   "tokens_out": 38,
+   "cost_usd": 0.0003102
+  },
+  {
+   "id": "Medical-166bcaa7",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0444,
+   "answer_s": 3.906,
+   "tokens_in": 1804,
+   "tokens_out": 93,
+   "cost_usd": 0.00032639999999999996
+  },
+  {
+   "id": "Medical-efd5b238",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0589,
+   "answer_s": 2.891,
+   "tokens_in": 1871,
+   "tokens_out": 77,
+   "cost_usd": 0.00032684999999999995
+  },
+  {
+   "id": "Medical-dc695a12",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0406,
+   "answer_s": 1.618,
+   "tokens_in": 1886,
+   "tokens_out": 29,
+   "cost_usd": 0.0003003
+  },
+  {
+   "id": "Medical-e0a5fcc5",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0412,
+   "answer_s": 2.757,
+   "tokens_in": 1919,
+   "tokens_out": 103,
+   "cost_usd": 0.00034964999999999996
+  },
+  {
+   "id": "Medical-83eb6b6b",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0465,
+   "answer_s": 2.517,
+   "tokens_in": 1906,
+   "tokens_out": 93,
+   "cost_usd": 0.0003417
+  },
+  {
+   "id": "Medical-9bc8aaa1",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0436,
+   "answer_s": 1.954,
+   "tokens_in": 1833,
+   "tokens_out": 41,
+   "cost_usd": 0.00029955
+  },
+  {
+   "id": "Medical-5459ea22",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0402,
+   "answer_s": 2.558,
+   "tokens_in": 1904,
+   "tokens_out": 59,
+   "cost_usd": 0.00032099999999999994
+  },
+  {
+   "id": "Medical-7bf81d77",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0389,
+   "answer_s": 2.353,
+   "tokens_in": 1864,
+   "tokens_out": 52,
+   "cost_usd": 0.00031079999999999997
+  },
+  {
+   "id": "Medical-7c1c087a",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0405,
+   "answer_s": 2.756,
+   "tokens_in": 1856,
+   "tokens_out": 30,
+   "cost_usd": 0.0002964
+  },
+  {
+   "id": "Medical-a0c1c9cd",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0411,
+   "answer_s": 2.448,
+   "tokens_in": 1910,
+   "tokens_out": 42,
+   "cost_usd": 0.0003117
+  },
+  {
+   "id": "Medical-7f3beb74",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0447,
+   "answer_s": 4.203,
+   "tokens_in": 1869,
+   "tokens_out": 35,
+   "cost_usd": 0.00030135
+  },
+  {
+   "id": "Medical-0030eab4",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0402,
+   "answer_s": 3.125,
+   "tokens_in": 1898,
+   "tokens_out": 79,
+   "cost_usd": 0.00033209999999999994
+  },
+  {
+   "id": "Medical-443e3d36",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0387,
+   "answer_s": 3.795,
+   "tokens_in": 1993,
+   "tokens_out": 117,
+   "cost_usd": 0.00036915
+  },
+  {
+   "id": "Medical-09eac393",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0475,
+   "answer_s": 2.905,
+   "tokens_in": 1966,
+   "tokens_out": 65,
+   "cost_usd": 0.0003339
+  },
+  {
+   "id": "Medical-f4972c91",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0407,
+   "answer_s": 1.928,
+   "tokens_in": 1946,
+   "tokens_out": 45,
+   "cost_usd": 0.0003189
+  },
+  {
+   "id": "Medical-a0cd1d28",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0496,
+   "answer_s": 3.795,
+   "tokens_in": 1934,
+   "tokens_out": 40,
+   "cost_usd": 0.0003141
+  },
+  {
+   "id": "Medical-6e99ce81",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1007,
+   "answer_s": 1.891,
+   "tokens_in": 1883,
+   "tokens_out": 50,
+   "cost_usd": 0.00031245
+  },
+  {
+   "id": "Medical-47b62614",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0928,
+   "answer_s": 2.121,
+   "tokens_in": 1856,
+   "tokens_out": 62,
+   "cost_usd": 0.0003156
+  },
+  {
+   "id": "Medical-e6db1c4b",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.133,
+   "answer_s": 2.605,
+   "tokens_in": 1873,
+   "tokens_out": 97,
+   "cost_usd": 0.00033915
+  },
+  {
+   "id": "Medical-4aed3e10",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1198,
+   "answer_s": 2.209,
+   "tokens_in": 1890,
+   "tokens_out": 76,
+   "cost_usd": 0.00032910000000000003
+  },
+  {
+   "id": "Medical-54cc91bf",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1142,
+   "answer_s": 1.611,
+   "tokens_in": 1905,
+   "tokens_out": 39,
+   "cost_usd": 0.00030914999999999995
+  },
+  {
+   "id": "Medical-32b9ef93",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1206,
+   "answer_s": 2.495,
+   "tokens_in": 1895,
+   "tokens_out": 101,
+   "cost_usd": 0.00034485
+  },
+  {
+   "id": "Medical-9386f24f",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.097,
+   "answer_s": 7.693,
+   "tokens_in": 1923,
+   "tokens_out": 166,
+   "cost_usd": 0.00038804999999999997
+  },
+  {
+   "id": "Medical-890965f6",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0578,
+   "answer_s": 2.537,
+   "tokens_in": 1909,
+   "tokens_out": 80,
+   "cost_usd": 0.00033434999999999997
+  },
+  {
+   "id": "Medical-0a8d750c",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0527,
+   "answer_s": 4.252,
+   "tokens_in": 1850,
+   "tokens_out": 127,
+   "cost_usd": 0.0003537
+  },
+  {
+   "id": "Medical-4e39d9d5",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0505,
+   "answer_s": 5.818,
+   "tokens_in": 1842,
+   "tokens_out": 272,
+   "cost_usd": 0.0004395
+  },
+  {
+   "id": "Medical-1ab31cd8",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0445,
+   "answer_s": 3.155,
+   "tokens_in": 1905,
+   "tokens_out": 73,
+   "cost_usd": 0.00032955
+  },
+  {
+   "id": "Medical-4e5d3831",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0436,
+   "answer_s": 3.033,
+   "tokens_in": 1881,
+   "tokens_out": 149,
+   "cost_usd": 0.00037154999999999995
+  },
+  {
+   "id": "Medical-22b8a5ee",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0503,
+   "answer_s": 2.869,
+   "tokens_in": 1978,
+   "tokens_out": 144,
+   "cost_usd": 0.0003831
+  },
+  {
+   "id": "Medical-2ebcf55d",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0497,
+   "answer_s": 1.605,
+   "tokens_in": 1975,
+   "tokens_out": 27,
+   "cost_usd": 0.00031245
+  },
+  {
+   "id": "Medical-ab708cf8",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0622,
+   "answer_s": 2.311,
+   "tokens_in": 1968,
+   "tokens_out": 74,
+   "cost_usd": 0.00033959999999999996
+  },
+  {
+   "id": "Medical-321f2f6d",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0645,
+   "answer_s": 1.939,
+   "tokens_in": 1915,
+   "tokens_out": 52,
+   "cost_usd": 0.00031845
+  },
+  {
+   "id": "Medical-2529e505",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0609,
+   "answer_s": 2.182,
+   "tokens_in": 1893,
+   "tokens_out": 37,
+   "cost_usd": 0.00030615
+  },
+  {
+   "id": "Medical-68e55e0e",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0451,
+   "answer_s": 4.071,
+   "tokens_in": 1934,
+   "tokens_out": 121,
+   "cost_usd": 0.0003626999999999999
+  },
+  {
+   "id": "Medical-bc622c63",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0415,
+   "answer_s": 3.211,
+   "tokens_in": 1912,
+   "tokens_out": 96,
+   "cost_usd": 0.00034439999999999997
+  },
+  {
+   "id": "Medical-618ab93c",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1055,
+   "answer_s": 2.049,
+   "tokens_in": 1890,
+   "tokens_out": 77,
+   "cost_usd": 0.0003297
+  },
+  {
+   "id": "Medical-4777cfbb",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1087,
+   "answer_s": 2.205,
+   "tokens_in": 1887,
+   "tokens_out": 80,
+   "cost_usd": 0.00033105
+  },
+  {
+   "id": "Medical-50fe4cfa",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1147,
+   "answer_s": 3.882,
+   "tokens_in": 1839,
+   "tokens_out": 84,
+   "cost_usd": 0.00032624999999999993
+  },
+  {
+   "id": "Medical-26ced7a1",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1276,
+   "answer_s": 3.204,
+   "tokens_in": 1894,
+   "tokens_out": 111,
+   "cost_usd": 0.0003506999999999999
+  },
+  {
+   "id": "Medical-a7a91e43",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.1079,
+   "answer_s": 3.191,
+   "tokens_in": 1875,
+   "tokens_out": 72,
+   "cost_usd": 0.00032445
+  },
+  {
+   "id": "Medical-ed5085d7",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0768,
+   "answer_s": 2.499,
+   "tokens_in": 1884,
+   "tokens_out": 79,
+   "cost_usd": 0.00032999999999999994
+  },
+  {
+   "id": "Medical-e1ef9e9b",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0625,
+   "answer_s": 2.227,
+   "tokens_in": 1896,
+   "tokens_out": 52,
+   "cost_usd": 0.0003156
+  },
+  {
+   "id": "Medical-0125ebb1",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0511,
+   "answer_s": 3.082,
+   "tokens_in": 1923,
+   "tokens_out": 143,
+   "cost_usd": 0.00037425
+  },
+  {
+   "id": "Medical-1a7ab06f",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0523,
+   "answer_s": 2.211,
+   "tokens_in": 1851,
+   "tokens_out": 44,
+   "cost_usd": 0.00030404999999999994
+  },
+  {
+   "id": "Medical-e3da3cd7",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0467,
+   "answer_s": 3.229,
+   "tokens_in": 1926,
+   "tokens_out": 82,
+   "cost_usd": 0.0003381
+  },
+  {
+   "id": "Medical-8e0c15db",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.047,
+   "answer_s": 3.786,
+   "tokens_in": 1894,
+   "tokens_out": 89,
+   "cost_usd": 0.00033749999999999996
+  },
+  {
+   "id": "Medical-a13a1285",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0409,
+   "answer_s": 3.592,
+   "tokens_in": 1840,
+   "tokens_out": 88,
+   "cost_usd": 0.0003288
+  },
+  {
+   "id": "Medical-ac117ebf",
+   "type": "Complex Reasoning",
+   "retrieval_s": 0.0411,
+   "answer_s": 3.367,
+   "tokens_in": 1862,
+   "tokens_out": 92,
+   "cost_usd": 0.0003345
+  },
+  {
+   "id": "Medical-e0e8fd6d",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0405,
+   "answer_s": 2.695,
+   "tokens_in": 1833,
+   "tokens_out": 75,
+   "cost_usd": 0.00031995
+  },
+  {
+   "id": "Medical-0170eecb",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0406,
+   "answer_s": 2.031,
+   "tokens_in": 1911,
+   "tokens_out": 55,
+   "cost_usd": 0.00031965
+  },
+  {
+   "id": "Medical-79b30aaa",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0463,
+   "answer_s": 2.828,
+   "tokens_in": 1904,
+   "tokens_out": 117,
+   "cost_usd": 0.0003558
+  },
+  {
+   "id": "Medical-7544e6ca",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0422,
+   "answer_s": 3.23,
+   "tokens_in": 1825,
+   "tokens_out": 106,
+   "cost_usd": 0.00033735000000000004
+  },
+  {
+   "id": "Medical-aae429f4",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0405,
+   "answer_s": 3.731,
+   "tokens_in": 1917,
+   "tokens_out": 110,
+   "cost_usd": 0.00035355
+  },
+  {
+   "id": "Medical-01f95b27",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0409,
+   "answer_s": 2.1,
+   "tokens_in": 1874,
+   "tokens_out": 56,
+   "cost_usd": 0.0003147
+  },
+  {
+   "id": "Medical-d90aa96f",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0471,
+   "answer_s": 1.69,
+   "tokens_in": 1854,
+   "tokens_out": 54,
+   "cost_usd": 0.00031049999999999996
+  },
+  {
+   "id": "Medical-1565017b",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0686,
+   "answer_s": 2.44,
+   "tokens_in": 1907,
+   "tokens_out": 94,
+   "cost_usd": 0.00034245
+  },
+  {
+   "id": "Medical-f9a73f1e",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0542,
+   "answer_s": 6.804,
+   "tokens_in": 1905,
+   "tokens_out": 216,
+   "cost_usd": 0.00041535000000000004
+  },
+  {
+   "id": "Medical-5df1a831",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0472,
+   "answer_s": 2.397,
+   "tokens_in": 1900,
+   "tokens_out": 67,
+   "cost_usd": 0.0003252
+  },
+  {
+   "id": "Medical-62476085",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0537,
+   "answer_s": 2.301,
+   "tokens_in": 1895,
+   "tokens_out": 63,
+   "cost_usd": 0.00032205
+  },
+  {
+   "id": "Medical-5ba676fd",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0602,
+   "answer_s": 2.344,
+   "tokens_in": 1866,
+   "tokens_out": 39,
+   "cost_usd": 0.00030329999999999995
+  },
+  {
+   "id": "Medical-0bc96001",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0388,
+   "answer_s": 4.585,
+   "tokens_in": 1888,
+   "tokens_out": 164,
+   "cost_usd": 0.00038159999999999995
+  },
+  {
+   "id": "Medical-363f6824",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0421,
+   "answer_s": 4.882,
+   "tokens_in": 1896,
+   "tokens_out": 131,
+   "cost_usd": 0.000363
+  },
+  {
+   "id": "Medical-5161f780",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0447,
+   "answer_s": 2.219,
+   "tokens_in": 1910,
+   "tokens_out": 62,
+   "cost_usd": 0.0003237
+  },
+  {
+   "id": "Medical-0002d2de",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0465,
+   "answer_s": 3.403,
+   "tokens_in": 1895,
+   "tokens_out": 111,
+   "cost_usd": 0.00035085000000000004
+  },
+  {
+   "id": "Medical-1e74344c",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.04,
+   "answer_s": 2.265,
+   "tokens_in": 1813,
+   "tokens_out": 64,
+   "cost_usd": 0.00031035
+  },
+  {
+   "id": "Medical-eb6686a0",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0459,
+   "answer_s": 2.855,
+   "tokens_in": 1874,
+   "tokens_out": 76,
+   "cost_usd": 0.00032669999999999997
+  },
+  {
+   "id": "Medical-2148aacc",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0404,
+   "answer_s": 3.578,
+   "tokens_in": 1920,
+   "tokens_out": 192,
+   "cost_usd": 0.0004032
+  },
+  {
+   "id": "Medical-8171339b",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.045,
+   "answer_s": 3.624,
+   "tokens_in": 1894,
+   "tokens_out": 88,
+   "cost_usd": 0.0003369
+  },
+  {
+   "id": "Medical-03a82e56",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0514,
+   "answer_s": 2.925,
+   "tokens_in": 1905,
+   "tokens_out": 142,
+   "cost_usd": 0.00037095
+  },
+  {
+   "id": "Medical-14de13d0",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0408,
+   "answer_s": 2.979,
+   "tokens_in": 1910,
+   "tokens_out": 102,
+   "cost_usd": 0.0003477
+  },
+  {
+   "id": "Medical-0895dc9d",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0418,
+   "answer_s": 1.96,
+   "tokens_in": 1937,
+   "tokens_out": 86,
+   "cost_usd": 0.00034215000000000005
+  },
+  {
+   "id": "Medical-1edecc97",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.053,
+   "answer_s": 4.132,
+   "tokens_in": 1865,
+   "tokens_out": 45,
+   "cost_usd": 0.00030675
+  },
+  {
+   "id": "Medical-29e992c3",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0522,
+   "answer_s": 2.21,
+   "tokens_in": 1865,
+   "tokens_out": 67,
+   "cost_usd": 0.00031995
+  },
+  {
+   "id": "Medical-7a915f7f",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0429,
+   "answer_s": 2.567,
+   "tokens_in": 1868,
+   "tokens_out": 110,
+   "cost_usd": 0.0003462
+  },
+  {
+   "id": "Medical-3c58f2c2",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0458,
+   "answer_s": 1.894,
+   "tokens_in": 1894,
+   "tokens_out": 77,
+   "cost_usd": 0.00033029999999999995
+  },
+  {
+   "id": "Medical-766a9a4c",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0897,
+   "answer_s": 5.4,
+   "tokens_in": 1949,
+   "tokens_out": 148,
+   "cost_usd": 0.00038114999999999997
+  },
+  {
+   "id": "Medical-f67e9cbf",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1018,
+   "answer_s": 2.222,
+   "tokens_in": 1865,
+   "tokens_out": 113,
+   "cost_usd": 0.00034755
+  },
+  {
+   "id": "Medical-ad636be8",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.095,
+   "answer_s": 2.053,
+   "tokens_in": 1879,
+   "tokens_out": 73,
+   "cost_usd": 0.00032565
+  },
+  {
+   "id": "Medical-4019aff7",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.0936,
+   "answer_s": 1.996,
+   "tokens_in": 1907,
+   "tokens_out": 76,
+   "cost_usd": 0.00033165
+  },
+  {
+   "id": "Medical-b6606867",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1344,
+   "answer_s": 2.072,
+   "tokens_in": 1904,
+   "tokens_out": 48,
+   "cost_usd": 0.0003144
+  },
+  {
+   "id": "Medical-1b4960b5",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1226,
+   "answer_s": 3.343,
+   "tokens_in": 1849,
+   "tokens_out": 62,
+   "cost_usd": 0.00031455
+  },
+  {
+   "id": "Medical-1587857f",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1192,
+   "answer_s": 2.401,
+   "tokens_in": 1814,
+   "tokens_out": 51,
+   "cost_usd": 0.0003027
+  },
+  {
+   "id": "Medical-30340b89",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1386,
+   "answer_s": 3.581,
+   "tokens_in": 1876,
+   "tokens_out": 170,
+   "cost_usd": 0.0003834
+  },
+  {
+   "id": "Medical-502e8349",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1099,
+   "answer_s": 10.847,
+   "tokens_in": 1893,
+   "tokens_out": 212,
+   "cost_usd": 0.00041115
+  },
+  {
+   "id": "Medical-081395a7",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1276,
+   "answer_s": 3.73,
+   "tokens_in": 1894,
+   "tokens_out": 90,
+   "cost_usd": 0.0003381
+  },
+  {
+   "id": "Medical-af1875a1",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1117,
+   "answer_s": 3.767,
+   "tokens_in": 1898,
+   "tokens_out": 166,
+   "cost_usd": 0.00038429999999999996
+  },
+  {
+   "id": "Medical-226ee2f8",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1381,
+   "answer_s": 2.339,
+   "tokens_in": 1874,
+   "tokens_out": 54,
+   "cost_usd": 0.0003134999999999999
+  },
+  {
+   "id": "Medical-32153300",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1243,
+   "answer_s": 2.632,
+   "tokens_in": 1859,
+   "tokens_out": 76,
+   "cost_usd": 0.00032445
+  },
+  {
+   "id": "Medical-25d7185d",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.133,
+   "answer_s": 5.402,
+   "tokens_in": 1835,
+   "tokens_out": 197,
+   "cost_usd": 0.00039345
+  },
+  {
+   "id": "Medical-47ffef04",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1078,
+   "answer_s": 2.578,
+   "tokens_in": 1813,
+   "tokens_out": 86,
+   "cost_usd": 0.00032355000000000003
+  },
+  {
+   "id": "Medical-19f19b9b",
+   "type": "Contextual Summarize",
+   "retrieval_s": 0.1133,
+   "answer_s": 4.402,
+   "tokens_in": 1829,
+   "tokens_out": 233,
+   "cost_usd": 0.00041414999999999996
+  },
+  {
+   "id": "Medical-70301a25",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1041,
+   "answer_s": 3.406,
+   "tokens_in": 1925,
+   "tokens_out": 171,
+   "cost_usd": 0.00039135
+  },
+  {
+   "id": "Medical-6e3f025e",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1077,
+   "answer_s": 2.944,
+   "tokens_in": 1859,
+   "tokens_out": 145,
+   "cost_usd": 0.00036585
+  },
+  {
+   "id": "Medical-048eef0e",
+   "type": "Creative Generation",
+   "retrieval_s": 0.0966,
+   "answer_s": 19.1,
+   "tokens_in": 1917,
+   "tokens_out": 323,
+   "cost_usd": 0.00048135
+  },
+  {
+   "id": "Medical-29982b18",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1022,
+   "answer_s": 4.812,
+   "tokens_in": 1895,
+   "tokens_out": 298,
+   "cost_usd": 0.00046304999999999995
+  },
+  {
+   "id": "Medical-80542737",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1218,
+   "answer_s": 2.599,
+   "tokens_in": 1839,
+   "tokens_out": 51,
+   "cost_usd": 0.00030645
+  },
+  {
+   "id": "Medical-d8403485",
+   "type": "Creative Generation",
+   "retrieval_s": 0.119,
+   "answer_s": 2.312,
+   "tokens_in": 1880,
+   "tokens_out": 60,
+   "cost_usd": 0.000318
+  },
+  {
+   "id": "Medical-d446abb7",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1372,
+   "answer_s": 3.204,
+   "tokens_in": 1920,
+   "tokens_out": 47,
+   "cost_usd": 0.0003162
+  },
+  {
+   "id": "Medical-fce3c59a",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1344,
+   "answer_s": 6.791,
+   "tokens_in": 1946,
+   "tokens_out": 268,
+   "cost_usd": 0.00045269999999999994
+  },
+  {
+   "id": "Medical-f8205c0e",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1312,
+   "answer_s": 2.097,
+   "tokens_in": 1959,
+   "tokens_out": 38,
+   "cost_usd": 0.00031664999999999997
+  },
+  {
+   "id": "Medical-a3b9f0d4",
+   "type": "Creative Generation",
+   "retrieval_s": 0.13,
+   "answer_s": 5.4,
+   "tokens_in": 1902,
+   "tokens_out": 263,
+   "cost_usd": 0.00044310000000000004
+  },
+  {
+   "id": "Medical-917da89d",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1026,
+   "answer_s": 6.03,
+   "tokens_in": 1901,
+   "tokens_out": 313,
+   "cost_usd": 0.0004729499999999999
+  },
+  {
+   "id": "Medical-89ee2ffa",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1154,
+   "answer_s": 2.139,
+   "tokens_in": 1919,
+   "tokens_out": 40,
+   "cost_usd": 0.00031184999999999996
+  },
+  {
+   "id": "Medical-deadc13d",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1082,
+   "answer_s": 6.702,
+   "tokens_in": 1857,
+   "tokens_out": 328,
+   "cost_usd": 0.00047535000000000003
+  },
+  {
+   "id": "Medical-fe4d939e",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1113,
+   "answer_s": 5.213,
+   "tokens_in": 1936,
+   "tokens_out": 293,
+   "cost_usd": 0.00046619999999999995
+  },
+  {
+   "id": "Medical-8dc3153c",
+   "type": "Creative Generation",
+   "retrieval_s": 0.1195,
+   "answer_s": 1.322,
+   "tokens_in": 1959,
+   "tokens_out": 41,
+   "cost_usd": 0.00031845
+  },
+  {
+   "id": "Medical-ba1f5276",
+   "type": "Creative Generation",
+   "retrieval_s": 0.0939,
+   "answer_s": 3.639,
+   "tokens_in": 1885,
+   "tokens_out": 206,
+   "cost_usd": 0.00040635000000000004
+  },
+  {
+   "id": "Medical-2e1ccbe9",
+   "type": "Creative Generation",
+   "retrieval_s": 0.147,
+   "answer_s": 12.362,
+   "tokens_in": 1935,
+   "tokens_out": 491,
+   "cost_usd": 0.0005848499999999999
+  },
+  {
+   "id": "Medical-9210668e",
+   "type": "Creative Generation",
+   "retrieval_s": 0.0961,
+   "answer_s": 4.641,
+   "tokens_in": 1910,
+   "tokens_out": 171,
+   "cost_usd": 0.0003891
+  }
+ ]
+}

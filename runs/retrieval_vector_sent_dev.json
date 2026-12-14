@@ -1,0 +1,66 @@
+{
+  "arm": "vector_sent",
+  "split": "dev",
+  "questions": 310,
+  "context_tokens": 2000,
+  "p50_latency_ms": 28.3,
+  "p95_latency_ms": 89.7,
+  "by_type": {
+    "Fact Retrieval": {
+      "evidence": {
+        "n": 181,
+        "recall_pct": 82.5
+      },
+      "relations": {
+        "n": 181,
+        "recall_pct": 76.2
+      },
+      "strict": {
+        "n": 181,
+        "recall_pct": 51.7
+      }
+    },
+    "Complex Reasoning": {
+      "evidence": {
+        "n": 68,
+        "recall_pct": 50.9
+      },
+      "relations": {
+        "n": 68,
+        "recall_pct": 70.7
+      },
+      "strict": {
+        "n": 68,
+        "recall_pct": 25.2
+      }
+    },
+    "Contextual Summarize": {
+      "evidence": {
+        "n": 43,
+        "recall_pct": 68.8
+      },
+      "relations": {
+        "n": 43,
+        "recall_pct": 66.0
+      },
+      "strict": {
+        "n": 43,
+        "recall_pct": 25.6
+      }
+    },
+    "Creative Generation": {
+      "evidence": {
+        "n": 18,
+        "recall_pct": 15.7
+      },
+      "relations": {
+        "n": 18,
+        "recall_pct": 39.8
+      },
+      "strict": {
+        "n": 18,
+        "recall_pct": 3.9
+      }
+    }
+  }
+}

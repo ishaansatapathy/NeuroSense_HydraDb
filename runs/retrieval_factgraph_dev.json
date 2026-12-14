@@ -1,0 +1,66 @@
+{
+  "arm": "factgraph",
+  "split": "dev",
+  "questions": 310,
+  "context_tokens": 2000,
+  "p50_latency_ms": 43.2,
+  "p95_latency_ms": 133.1,
+  "by_type": {
+    "Fact Retrieval": {
+      "evidence": {
+        "n": 181,
+        "recall_pct": 81.7
+      },
+      "relations": {
+        "n": 181,
+        "recall_pct": 77.9
+      },
+      "strict": {
+        "n": 181,
+        "recall_pct": 52.9
+      }
+    },
+    "Complex Reasoning": {
+      "evidence": {
+        "n": 68,
+        "recall_pct": 56.0
+      },
+      "relations": {
+        "n": 68,
+        "recall_pct": 72.8
+      },
+      "strict": {
+        "n": 68,
+        "recall_pct": 26.3
+      }
+    },
+    "Contextual Summarize": {
+      "evidence": {
+        "n": 43,
+        "recall_pct": 66.1
+      },
+      "relations": {
+        "n": 43,
+        "recall_pct": 64.7
+      },
+      "strict": {
+        "n": 43,
+        "recall_pct": 28.0
+      }
+    },
+    "Creative Generation": {
+      "evidence": {
+        "n": 18,
+        "recall_pct": 17.4
+      },
+      "relations": {
+        "n": 18,
+        "recall_pct": 49.1
+      },
+      "strict": {
+        "n": 18,
+        "recall_pct": 5.7
+      }
+    }
+  }
+}

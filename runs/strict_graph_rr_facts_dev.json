@@ -1,0 +1,1883 @@
+{
+ "summary": {
+  "Complex Reasoning": {
+   "n": 68,
+   "answer_correctness": 60.85
+  },
+  "Contextual Summarize": {
+   "n": 43,
+   "answer_correctness": 66.04
+  },
+  "Creative Generation": {
+   "n": 18,
+   "answer_correctness": 43.69
+  },
+  "Fact Retrieval": {
+   "n": 181,
+   "answer_correctness": 61.54
+  },
+  "failed": 0
+ },
+ "per_question": [
+  {
+   "id": "Medical-0002d2de",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.7651611107682639,
+   "rouge": 0.25287356321839083
+  },
+  {
+   "id": "Medical-0030eab4",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.46556652061826104,
+   "rouge": 0.13084112149532712
+  },
+  {
+   "id": "Medical-0125ebb1",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6247949736102846,
+   "rouge": 0.1565217391304348
+  },
+  {
+   "id": "Medical-0170eecb",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.5848278682148329,
+   "rouge": 0.2
+  },
+  {
+   "id": "Medical-01f95b27",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.8822280064830001,
+   "rouge": 0.1751824817518248
+  },
+  {
+   "id": "Medical-03a82e56",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6826129460918965,
+   "rouge": 0.3255813953488372
+  },
+  {
+   "id": "Medical-042aa09a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7280090559689811,
+   "rouge": 0.3809523809523809
+  },
+  {
+   "id": "Medical-048eef0e",
+   "type": "Creative Generation",
+   "answer_correctness": 0.7680762287923717,
+   "rouge": 0.2222222222222222
+  },
+  {
+   "id": "Medical-05ba3aaa",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23005423262228814,
+   "rouge": 0.22950819672131142
+  },
+  {
+   "id": "Medical-075d923c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.992256584612722,
+   "rouge": 0.4615384615384615
+  },
+  {
+   "id": "Medical-07e567d4",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22564228070411016,
+   "rouge": 0.5517241379310345
+  },
+  {
+   "id": "Medical-081395a7",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9262787354217543,
+   "rouge": 0.22564102564102564
+  },
+  {
+   "id": "Medical-0895dc9d",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6397245747882675,
+   "rouge": 0.2842105263157895
+  },
+  {
+   "id": "Medical-09d21113",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7317679626234423,
+   "rouge": 0.19230769230769232
+  },
+  {
+   "id": "Medical-09eac393",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.2277820139267499,
+   "rouge": 0.32
+  },
+  {
+   "id": "Medical-0a8d750c",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21593151701767882,
+   "rouge": 0.10526315789473684
+  },
+  {
+   "id": "Medical-0bc96001",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9954973742558848,
+   "rouge": 0.3862068965517242
+  },
+  {
+   "id": "Medical-0dbb19e7",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6844139315326484,
+   "rouge": 0.17204301075268819
+  },
+  {
+   "id": "Medical-0eed4fb2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22045372025455642,
+   "rouge": 0.15625
+  },
+  {
+   "id": "Medical-0f6078ff",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8499459404610439,
+   "rouge": 0.2208588957055215
+  },
+  {
+   "id": "Medical-1068c5b7",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.990514908463342,
+   "rouge": 0.4
+  },
+  {
+   "id": "Medical-10a38986",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9995784936404375,
+   "rouge": 0.962962962962963
+  },
+  {
+   "id": "Medical-122b1d5d",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.996710482391834,
+   "rouge": 0.5333333333333333
+  },
+  {
+   "id": "Medical-130e07e9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22483440022120998,
+   "rouge": 0.20253164556962025
+  },
+  {
+   "id": "Medical-133462dd",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9902769834085403,
+   "rouge": 0.29508196721311475
+  },
+  {
+   "id": "Medical-138aaa42",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23032208951484756,
+   "rouge": 0.4137931034482759
+  },
+  {
+   "id": "Medical-13fbbea3",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.980462685137532,
+   "rouge": 0.3111111111111111
+  },
+  {
+   "id": "Medical-14de13d0",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.689425685581437,
+   "rouge": 0.36633663366336633
+  },
+  {
+   "id": "Medical-1537264f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2147113255382394,
+   "rouge": 0.18181818181818182
+  },
+  {
+   "id": "Medical-1565017b",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.8747132559562603,
+   "rouge": 0.13245033112582782
+  },
+  {
+   "id": "Medical-1587857f",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.5101745907645568,
+   "rouge": 0.18404907975460122
+  },
+  {
+   "id": "Medical-166bcaa7",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6639184936203429,
+   "rouge": 0.26470588235294124
+  },
+  {
+   "id": "Medical-19f19b9b",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6472600019504113,
+   "rouge": 0.2846715328467153
+  },
+  {
+   "id": "Medical-1a7ab06f",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.22248215708584684,
+   "rouge": 0.09756097560975611
+  },
+  {
+   "id": "Medical-1ab31cd8",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21824787861459471,
+   "rouge": 0.15625
+  },
+  {
+   "id": "Medical-1b4960b5",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.22264869308110152,
+   "rouge": 0.24
+  },
+  {
+   "id": "Medical-1e74344c",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.3305727312864004,
+   "rouge": 0.17834394904458598
+  },
+  {
+   "id": "Medical-1edecc97",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.7437365448277811,
+   "rouge": 0.35000000000000003
+  },
+  {
+   "id": "Medical-1fabcd8c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23719789190017207,
+   "rouge": 0.7142857142857143
+  },
+  {
+   "id": "Medical-20454e30",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21607705571555347,
+   "rouge": 0.12121212121212123
+  },
+  {
+   "id": "Medical-2148aacc",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.8244167767717289,
+   "rouge": 0.24742268041237114
+  },
+  {
+   "id": "Medical-21c7cd3c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.20221944416197307,
+   "rouge": 0.10344827586206896
+  },
+  {
+   "id": "Medical-226ee2f8",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6758284687081081,
+   "rouge": 0.3185840707964602
+  },
+  {
+   "id": "Medical-22b8a5ee",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7593867360118285,
+   "rouge": 0.2018348623853211
+  },
+  {
+   "id": "Medical-2349616a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9798123518929955,
+   "rouge": 0.18
+  },
+  {
+   "id": "Medical-24928f80",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8362990436871834,
+   "rouge": 0.2926829268292683
+  },
+  {
+   "id": "Medical-2529e505",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8247012021530354,
+   "rouge": 0.31111111111111117
+  },
+  {
+   "id": "Medical-25302adf",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8376297220314323,
+   "rouge": 0.5283018867924528
+  },
+  {
+   "id": "Medical-25d7185d",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.22406701076336738,
+   "rouge": 0.15044247787610618
+  },
+  {
+   "id": "Medical-264200b9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.20970138160179513,
+   "rouge": 0.2962962962962963
+  },
+  {
+   "id": "Medical-26ced7a1",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6667097366892125,
+   "rouge": 0.1515151515151515
+  },
+  {
+   "id": "Medical-28d1e2d7",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2355269701727541,
+   "rouge": 0.3076923076923077
+  },
+  {
+   "id": "Medical-29982b18",
+   "type": "Creative Generation",
+   "answer_correctness": 0.6904019307418142,
+   "rouge": 0.2864721485411141
+  },
+  {
+   "id": "Medical-29e992c3",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.2362888234470676,
+   "rouge": 0.16666666666666666
+  },
+  {
+   "id": "Medical-2bd43819",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23003195618806938,
+   "rouge": 0.2916666666666667
+  },
+  {
+   "id": "Medical-2dad02e4",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2200441246521254,
+   "rouge": 0.08695652173913045
+  },
+  {
+   "id": "Medical-2db59cde",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21623472592679485,
+   "rouge": 0.30769230769230765
+  },
+  {
+   "id": "Medical-2e1ccbe9",
+   "type": "Creative Generation",
+   "answer_correctness": 0.7754645183704979,
+   "rouge": 0.29477611940298504
+  },
+  {
+   "id": "Medical-2e96fdbb",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7433343803687833,
+   "rouge": 0.4761904761904762
+  },
+  {
+   "id": "Medical-2eb79e75",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.44228098513071223,
+   "rouge": 0.20833333333333334
+  },
+  {
+   "id": "Medical-2ebcf55d",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.231530268317578,
+   "rouge": 0.33333333333333326
+  },
+  {
+   "id": "Medical-2f6c215a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6134218272394698,
+   "rouge": 0.48275862068965514
+  },
+  {
+   "id": "Medical-30340b89",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.992383126886333,
+   "rouge": 0.3422459893048128
+  },
+  {
+   "id": "Medical-32153300",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.5667775576982953,
+   "rouge": 0.23157894736842108
+  },
+  {
+   "id": "Medical-321f2f6d",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8930414170698626,
+   "rouge": 0.24000000000000002
+  },
+  {
+   "id": "Medical-328006b7",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9772879741094119,
+   "rouge": 0.27586206896551724
+  },
+  {
+   "id": "Medical-32b97819",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9897061915744777,
+   "rouge": 0.5454545454545454
+  },
+  {
+   "id": "Medical-32b9ef93",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21202171232996778,
+   "rouge": 0.10752688172043011
+  },
+  {
+   "id": "Medical-335d5ab4",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6033346766116757,
+   "rouge": 0.20754716981132074
+  },
+  {
+   "id": "Medical-338ef222",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5380642667558012,
+   "rouge": 0.48484848484848486
+  },
+  {
+   "id": "Medical-34a9155d",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.4178327116557148,
+   "rouge": 0.17142857142857143
+  },
+  {
+   "id": "Medical-363f6824",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6297178338398683,
+   "rouge": 0.33789954337899547
+  },
+  {
+   "id": "Medical-3785154c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23570297677015042,
+   "rouge": 0.3939393939393939
+  },
+  {
+   "id": "Medical-378948e8",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9851100298334887,
+   "rouge": 0.5714285714285714
+  },
+  {
+   "id": "Medical-37aba842",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.993989044207144,
+   "rouge": 0.36111111111111105
+  },
+  {
+   "id": "Medical-38fc968c",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7780214769408257,
+   "rouge": 0.20869565217391306
+  },
+  {
+   "id": "Medical-38fe5331",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7369458711633727,
+   "rouge": 0.2647058823529412
+  },
+  {
+   "id": "Medical-393eabb5",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.426998402718765,
+   "rouge": 0.13043478260869562
+  },
+  {
+   "id": "Medical-3978515f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.4658701025226909,
+   "rouge": 0.1639344262295082
+  },
+  {
+   "id": "Medical-3a64b795",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2057030699997333,
+   "rouge": 0.16666666666666669
+  },
+  {
+   "id": "Medical-3b1e4517",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.55731618046637,
+   "rouge": 0.16216216216216217
+  },
+  {
+   "id": "Medical-3c195424",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.20527921379267305,
+   "rouge": 0.21428571428571427
+  },
+  {
+   "id": "Medical-3c58f2c2",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.4371277057192585,
+   "rouge": 0.2162162162162162
+  },
+  {
+   "id": "Medical-3c7e7363",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8795429017210658,
+   "rouge": 0.17500000000000002
+  },
+  {
+   "id": "Medical-3eec0277",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6027509770020902,
+   "rouge": 0.1967213114754098
+  },
+  {
+   "id": "Medical-4019aff7",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.5836394221361518,
+   "rouge": 0.23157894736842102
+  },
+  {
+   "id": "Medical-419cadfe",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7304480699417857,
+   "rouge": 0.4166666666666667
+  },
+  {
+   "id": "Medical-422500d5",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.76964336328151,
+   "rouge": 0.3783783783783784
+  },
+  {
+   "id": "Medical-42f1975a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9910534770478598,
+   "rouge": 0.4705882352941177
+  },
+  {
+   "id": "Medical-4329a9ca",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7408968880446067,
+   "rouge": 0.5925925925925927
+  },
+  {
+   "id": "Medical-443e3d36",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8675264123446844,
+   "rouge": 0.1584158415841584
+  },
+  {
+   "id": "Medical-4482bd32",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6472628745509897,
+   "rouge": 0.24137931034482757
+  },
+  {
+   "id": "Medical-44eed7f9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9936343637859831,
+   "rouge": 0.41666666666666663
+  },
+  {
+   "id": "Medical-4505fae9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6145776534428132,
+   "rouge": 0.1818181818181818
+  },
+  {
+   "id": "Medical-451efc66",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6059704288647726,
+   "rouge": 0.24242424242424246
+  },
+  {
+   "id": "Medical-459e0a03",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9780014939025164,
+   "rouge": 0.13333333333333333
+  },
+  {
+   "id": "Medical-45b7e7da",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7445512724851534,
+   "rouge": 0.6666666666666666
+  },
+  {
+   "id": "Medical-47504b64",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7347161367437247,
+   "rouge": 0.1794871794871795
+  },
+  {
+   "id": "Medical-4777cfbb",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8425265788004956,
+   "rouge": 0.38775510204081637
+  },
+  {
+   "id": "Medical-47b62614",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.5410202493764675,
+   "rouge": 0.3928571428571429
+  },
+  {
+   "id": "Medical-47ffef04",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.21357906503521412,
+   "rouge": 0.36065573770491804
+  },
+  {
+   "id": "Medical-496f67b8",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9726053187316007,
+   "rouge": 0.48000000000000004
+  },
+  {
+   "id": "Medical-4987de7f",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.762300543905809,
+   "rouge": 0.18823529411764708
+  },
+  {
+   "id": "Medical-4ae3b829",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.43907774645294706,
+   "rouge": 0.15151515151515152
+  },
+  {
+   "id": "Medical-4aed3e10",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21276182951431508,
+   "rouge": 0.15789473684210528
+  },
+  {
+   "id": "Medical-4b10d237",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8060787448520457,
+   "rouge": 0.253968253968254
+  },
+  {
+   "id": "Medical-4bb300c3",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.604029862127949,
+   "rouge": 0.23529411764705882
+  },
+  {
+   "id": "Medical-4cf524cb",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7347782322849985,
+   "rouge": 0.22535211267605632
+  },
+  {
+   "id": "Medical-4d01de98",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6586807436378121,
+   "rouge": 0.25806451612903225
+  },
+  {
+   "id": "Medical-4dcf4539",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7321365898478669,
+   "rouge": 0.25641025641025644
+  },
+  {
+   "id": "Medical-4e39d9d5",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8885962226954983,
+   "rouge": 0.11560693641618497
+  },
+  {
+   "id": "Medical-4e5d3831",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9737577237853483,
+   "rouge": 0.10256410256410257
+  },
+  {
+   "id": "Medical-4fe06961",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6515586442173007,
+   "rouge": 0.24778761061946905
+  },
+  {
+   "id": "Medical-502e8349",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.7404340541021087,
+   "rouge": 0.28571428571428575
+  },
+  {
+   "id": "Medical-50bafb57",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9758360642636927,
+   "rouge": 0.2571428571428572
+  },
+  {
+   "id": "Medical-50fe4cfa",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9900800208333344,
+   "rouge": 0.19999999999999996
+  },
+  {
+   "id": "Medical-5161f780",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9949077182713453,
+   "rouge": 0.6956521739130435
+  },
+  {
+   "id": "Medical-5175a85e",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22612083475478312,
+   "rouge": 0.15384615384615383
+  },
+  {
+   "id": "Medical-5459ea22",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.728192847082164,
+   "rouge": 0.19672131147540983
+  },
+  {
+   "id": "Medical-5492a510",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22541148766012908,
+   "rouge": 0.25
+  },
+  {
+   "id": "Medical-54cc91bf",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6585587144032902,
+   "rouge": 0.2191780821917808
+  },
+  {
+   "id": "Medical-54ee540e",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22927210133318576,
+   "rouge": 0.13559322033898305
+  },
+  {
+   "id": "Medical-558d306b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2214283194281555,
+   "rouge": 0.1791044776119403
+  },
+  {
+   "id": "Medical-5610453b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.535533775985854,
+   "rouge": 0.35714285714285715
+  },
+  {
+   "id": "Medical-563587c2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2244230510967748,
+   "rouge": 0.3076923076923077
+  },
+  {
+   "id": "Medical-5730fce1",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9855679916930696,
+   "rouge": 0.4210526315789474
+  },
+  {
+   "id": "Medical-59ea36ca",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.1959970326152292,
+   "rouge": 0.0625
+  },
+  {
+   "id": "Medical-5a825e05",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9899732291239441,
+   "rouge": 0.36363636363636365
+  },
+  {
+   "id": "Medical-5b1265c0",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9867332278989274,
+   "rouge": 0.5714285714285714
+  },
+  {
+   "id": "Medical-5b17d14f",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9920306571252472,
+   "rouge": 0.28985507246376807
+  },
+  {
+   "id": "Medical-5ba676fd",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.21491030540843786,
+   "rouge": 0.1680672268907563
+  },
+  {
+   "id": "Medical-5c0cc4b2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9915033817772516,
+   "rouge": 0.75
+  },
+  {
+   "id": "Medical-5d6707ec",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7385600622883086,
+   "rouge": 0.33333333333333337
+  },
+  {
+   "id": "Medical-5d792183",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.48486452854812956,
+   "rouge": 0.21052631578947364
+  },
+  {
+   "id": "Medical-5df1a831",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.7930450399065808,
+   "rouge": 0.14953271028037385
+  },
+  {
+   "id": "Medical-5fe38d4e",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8296843248984237,
+   "rouge": 0.33333333333333337
+  },
+  {
+   "id": "Medical-60b88999",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6133378654073893,
+   "rouge": 0.7407407407407407
+  },
+  {
+   "id": "Medical-611ac003",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2196665463876942,
+   "rouge": 0.17142857142857143
+  },
+  {
+   "id": "Medical-618ab93c",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21534100382244112,
+   "rouge": 0.13043478260869565
+  },
+  {
+   "id": "Medical-622cb4e3",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23682428145009493,
+   "rouge": 0.48275862068965514
+  },
+  {
+   "id": "Medical-62476085",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.22277032382152623,
+   "rouge": 0.2018348623853211
+  },
+  {
+   "id": "Medical-624c452d",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21135575870281448,
+   "rouge": 0.06451612903225808
+  },
+  {
+   "id": "Medical-63e12d36",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7556758201465004,
+   "rouge": 0.36363636363636365
+  },
+  {
+   "id": "Medical-67b8e0a9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21495809556313603,
+   "rouge": 0.064
+  },
+  {
+   "id": "Medical-6852591b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.20765948426631725,
+   "rouge": 0.08
+  },
+  {
+   "id": "Medical-6884d3fa",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.19929983361934614,
+   "rouge": 0.14285714285714285
+  },
+  {
+   "id": "Medical-68e55e0e",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8704066323378754,
+   "rouge": 0.38775510204081637
+  },
+  {
+   "id": "Medical-6b0f8bc4",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8244237273097967,
+   "rouge": 0.25
+  },
+  {
+   "id": "Medical-6ded047c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5315511767760428,
+   "rouge": 0.4444444444444444
+  },
+  {
+   "id": "Medical-6e3f025e",
+   "type": "Creative Generation",
+   "answer_correctness": 0.36072405781935285,
+   "rouge": 0.16194331983805668
+  },
+  {
+   "id": "Medical-6e99ce81",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.5951874758635936,
+   "rouge": 0.20512820512820515
+  },
+  {
+   "id": "Medical-6f2d6386",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.4827598098033991,
+   "rouge": 0.17500000000000002
+  },
+  {
+   "id": "Medical-70301a25",
+   "type": "Creative Generation",
+   "answer_correctness": 0.22009077241260774,
+   "rouge": 0.16279069767441862
+  },
+  {
+   "id": "Medical-72938445",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.49074842432351584,
+   "rouge": 0.4651162790697674
+  },
+  {
+   "id": "Medical-72b24739",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9884664981100009,
+   "rouge": 0.5714285714285715
+  },
+  {
+   "id": "Medical-73b1e8c2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22396971913552338,
+   "rouge": 0.1639344262295082
+  },
+  {
+   "id": "Medical-74ed1afe",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9952117940205883,
+   "rouge": 0.64
+  },
+  {
+   "id": "Medical-75349f3e",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.728170759550271,
+   "rouge": 0.4666666666666666
+  },
+  {
+   "id": "Medical-7544e6ca",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.30630314489117205,
+   "rouge": 0.2
+  },
+  {
+   "id": "Medical-766a9a4c",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9354756813889562,
+   "rouge": 0.1797752808988764
+  },
+  {
+   "id": "Medical-767b1550",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2232702675122131,
+   "rouge": 0.27450980392156865
+  },
+  {
+   "id": "Medical-77457615",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8340210712485346,
+   "rouge": 0.25
+  },
+  {
+   "id": "Medical-77578361",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.996398518310156,
+   "rouge": 0.7368421052631577
+  },
+  {
+   "id": "Medical-78a954b5",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5671094695001953,
+   "rouge": 0.28169014084507044
+  },
+  {
+   "id": "Medical-78c160d3",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9835678763077556,
+   "rouge": 0.21568627450980393
+  },
+  {
+   "id": "Medical-78cecf8c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2196603496153186,
+   "rouge": 0.12121212121212122
+  },
+  {
+   "id": "Medical-7959a3b5",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5387829658411606,
+   "rouge": 0.6153846153846153
+  },
+  {
+   "id": "Medical-79b30aaa",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.7163051658377584,
+   "rouge": 0.3423423423423423
+  },
+  {
+   "id": "Medical-7a915f7f",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9863537963636865,
+   "rouge": 0.23391812865497075
+  },
+  {
+   "id": "Medical-7bf81d77",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.975083816033377,
+   "rouge": 0.2650602409638554
+  },
+  {
+   "id": "Medical-7c1c087a",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.22120191799116845,
+   "rouge": 0.3181818181818182
+  },
+  {
+   "id": "Medical-7c516e03",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7259954877452603,
+   "rouge": 0.24242424242424246
+  },
+  {
+   "id": "Medical-7c7f4d0b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.4137231492618771,
+   "rouge": 0.12000000000000001
+  },
+  {
+   "id": "Medical-7d4acc17",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9965504955588249,
+   "rouge": 0.5294117647058824
+  },
+  {
+   "id": "Medical-7e4192af",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6072206405765224,
+   "rouge": 0.21276595744680848
+  },
+  {
+   "id": "Medical-7ed82690",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7430791814042427,
+   "rouge": 0.8148148148148148
+  },
+  {
+   "id": "Medical-7f3beb74",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9767620510166093,
+   "rouge": 0.65
+  },
+  {
+   "id": "Medical-80328029",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6034280011629412,
+   "rouge": 0.2181818181818182
+  },
+  {
+   "id": "Medical-80542737",
+   "type": "Creative Generation",
+   "answer_correctness": 0.2145110737167012,
+   "rouge": 0.08955223880597016
+  },
+  {
+   "id": "Medical-8171339b",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.986895882561395,
+   "rouge": 0.18867924528301888
+  },
+  {
+   "id": "Medical-83b8a631",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6109069717404105,
+   "rouge": 0.4117647058823529
+  },
+  {
+   "id": "Medical-83eb6b6b",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6920835292700123,
+   "rouge": 0.05734767025089605
+  },
+  {
+   "id": "Medical-8435c9f6",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.5262303115876257,
+   "rouge": 0.14893617021276595
+  },
+  {
+   "id": "Medical-844b00fe",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23964676063613397,
+   "rouge": 0.41666666666666663
+  },
+  {
+   "id": "Medical-86e59474",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22888482962786444,
+   "rouge": 0.23076923076923078
+  },
+  {
+   "id": "Medical-890965f6",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7678645668453374,
+   "rouge": 0.24175824175824173
+  },
+  {
+   "id": "Medical-89ee2ffa",
+   "type": "Creative Generation",
+   "answer_correctness": 0.21945607687548319,
+   "rouge": 0.0898876404494382
+  },
+  {
+   "id": "Medical-8a3d6beb",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.824396977555871,
+   "rouge": 0.3870967741935484
+  },
+  {
+   "id": "Medical-8d39da2e",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9718231733568818,
+   "rouge": 0.4044943820224719
+  },
+  {
+   "id": "Medical-8dc3153c",
+   "type": "Creative Generation",
+   "answer_correctness": 0.22777884936405285,
+   "rouge": 0.18579234972677594
+  },
+  {
+   "id": "Medical-8e0c15db",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.48641351537503186,
+   "rouge": 0.2465753424657534
+  },
+  {
+   "id": "Medical-8f43b36b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.46751996038060345,
+   "rouge": 0.34375000000000006
+  },
+  {
+   "id": "Medical-90704d0a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9877896889226434,
+   "rouge": 0.7333333333333334
+  },
+  {
+   "id": "Medical-912613b8",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5731712445951467,
+   "rouge": 0.21276595744680854
+  },
+  {
+   "id": "Medical-917da89d",
+   "type": "Creative Generation",
+   "answer_correctness": 0.5252814620578252,
+   "rouge": 0.22800000000000004
+  },
+  {
+   "id": "Medical-9210668e",
+   "type": "Creative Generation",
+   "answer_correctness": 0.5531059384394436,
+   "rouge": 0.2222222222222222
+  },
+  {
+   "id": "Medical-92eb2c34",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9330676558377156,
+   "rouge": 0.2777777777777778
+  },
+  {
+   "id": "Medical-9386f24f",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6123408419528892,
+   "rouge": 0.1509433962264151
+  },
+  {
+   "id": "Medical-96bb3762",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.2200103143176753,
+   "rouge": 0.16666666666666666
+  },
+  {
+   "id": "Medical-97502e67",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6088902806690806,
+   "rouge": 0.46666666666666673
+  },
+  {
+   "id": "Medical-9797af69",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2278549221183599,
+   "rouge": 0.09999999999999999
+  },
+  {
+   "id": "Medical-97abee55",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9932021354392241,
+   "rouge": 0.6956521739130435
+  },
+  {
+   "id": "Medical-9884a4b5",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5052442885207071,
+   "rouge": 0.1518987341772152
+  },
+  {
+   "id": "Medical-98f70f90",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8487688630249461,
+   "rouge": 0.09302325581395347
+  },
+  {
+   "id": "Medical-99f96fdf",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8321278403313517,
+   "rouge": 0.22535211267605634
+  },
+  {
+   "id": "Medical-9a67636f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6040289596164546,
+   "rouge": 0.19999999999999998
+  },
+  {
+   "id": "Medical-9a719269",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7958388921723792,
+   "rouge": 0.1967213114754098
+  },
+  {
+   "id": "Medical-9bc8aaa1",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6375590770500841,
+   "rouge": 0.28571428571428575
+  },
+  {
+   "id": "Medical-9cb7758b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21856618008753714,
+   "rouge": 0.06451612903225808
+  },
+  {
+   "id": "Medical-9e7500a0",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7373556492291292,
+   "rouge": 0.6060606060606061
+  },
+  {
+   "id": "Medical-a07284fb",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8743977011052819,
+   "rouge": 0.24
+  },
+  {
+   "id": "Medical-a0c1c9cd",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.2117303146669871,
+   "rouge": 0.17241379310344826
+  },
+  {
+   "id": "Medical-a0cd1d28",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.20827319004506045,
+   "rouge": 0.09090909090909091
+  },
+  {
+   "id": "Medical-a13a1285",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7309335056384973,
+   "rouge": 0.20833333333333334
+  },
+  {
+   "id": "Medical-a3a4e6db",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5947347998342952,
+   "rouge": 0.31578947368421056
+  },
+  {
+   "id": "Medical-a3b9f0d4",
+   "type": "Creative Generation",
+   "answer_correctness": 0.6486298121508874,
+   "rouge": 0.1081081081081081
+  },
+  {
+   "id": "Medical-a3f601d8",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.44206784065272164,
+   "rouge": 0.33333333333333337
+  },
+  {
+   "id": "Medical-a413ecf5",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9995875188394867,
+   "rouge": 0.9600000000000001
+  },
+  {
+   "id": "Medical-a43be732",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5400637617108517,
+   "rouge": 0.2592592592592593
+  },
+  {
+   "id": "Medical-a43ea44f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2328193836003309,
+   "rouge": 0.3333333333333333
+  },
+  {
+   "id": "Medical-a45d778d",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2222323281368155,
+   "rouge": 0.20512820512820512
+  },
+  {
+   "id": "Medical-a605930d",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9744176795773497,
+   "rouge": 0.5925925925925926
+  },
+  {
+   "id": "Medical-a77dafa9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.987065104307352,
+   "rouge": 0.21428571428571425
+  },
+  {
+   "id": "Medical-a7a91e43",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.2198440554014524,
+   "rouge": 0.09302325581395349
+  },
+  {
+   "id": "Medical-a8ee8ba1",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7279356508381618,
+   "rouge": 0.4166666666666667
+  },
+  {
+   "id": "Medical-a9564c89",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22138637641182288,
+   "rouge": 0.26666666666666666
+  },
+  {
+   "id": "Medical-aae429f4",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9841496528745458,
+   "rouge": 0.3333333333333333
+  },
+  {
+   "id": "Medical-ab708cf8",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9885876395490397,
+   "rouge": 0.326530612244898
+  },
+  {
+   "id": "Medical-ac117ebf",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.985516264678425,
+   "rouge": 0.18604651162790695
+  },
+  {
+   "id": "Medical-ad636be8",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9939828182198491,
+   "rouge": 0.608695652173913
+  },
+  {
+   "id": "Medical-adf818a2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7597501146130451,
+   "rouge": 0.23008849557522124
+  },
+  {
+   "id": "Medical-ae28e711",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2355269701727541,
+   "rouge": 0.3076923076923077
+  },
+  {
+   "id": "Medical-af1875a1",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.9925306444361641,
+   "rouge": 0.4273504273504274
+  },
+  {
+   "id": "Medical-af5dbcb0",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22426581806301638,
+   "rouge": 0.3076923076923077
+  },
+  {
+   "id": "Medical-afabde7f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8640046820291111,
+   "rouge": 0.4642857142857143
+  },
+  {
+   "id": "Medical-b0b58bf2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7460702237020056,
+   "rouge": 0.4375
+  },
+  {
+   "id": "Medical-b0d802db",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7433875696038763,
+   "rouge": 0.4705882352941177
+  },
+  {
+   "id": "Medical-b3c430ef",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9902104391476084,
+   "rouge": 0.39999999999999997
+  },
+  {
+   "id": "Medical-b53a2a5a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6574205575283645,
+   "rouge": 0.2941176470588235
+  },
+  {
+   "id": "Medical-b58d9012",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8418746950839145,
+   "rouge": 0.6363636363636364
+  },
+  {
+   "id": "Medical-b6606867",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6722842534713875,
+   "rouge": 0.464
+  },
+  {
+   "id": "Medical-b6dc1118",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23195266228475625,
+   "rouge": 0.16216216216216217
+  },
+  {
+   "id": "Medical-b76a0ae4",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2032842463903888,
+   "rouge": 0.0
+  },
+  {
+   "id": "Medical-ba1f5276",
+   "type": "Creative Generation",
+   "answer_correctness": 0.6490561386735435,
+   "rouge": 0.36575875486381326
+  },
+  {
+   "id": "Medical-baed6d13",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8515123543261589,
+   "rouge": 0.17777777777777778
+  },
+  {
+   "id": "Medical-bb0fe530",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5374623174739166,
+   "rouge": 0.14285714285714285
+  },
+  {
+   "id": "Medical-bbe1e6e4",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9816740687891733,
+   "rouge": 0.14285714285714285
+  },
+  {
+   "id": "Medical-bc622c63",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9896328659681108,
+   "rouge": 0.25352112676056343
+  },
+  {
+   "id": "Medical-bd4e8d31",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21704750983053084,
+   "rouge": 0.45454545454545453
+  },
+  {
+   "id": "Medical-c02f01c8",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22534498119243304,
+   "rouge": 0.14925373134328357
+  },
+  {
+   "id": "Medical-c09d2bcb",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21280462597090882,
+   "rouge": 0.17777777777777778
+  },
+  {
+   "id": "Medical-c2568161",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7877305297826909,
+   "rouge": 0.3870967741935483
+  },
+  {
+   "id": "Medical-c5930c02",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22053128148708673,
+   "rouge": 0.16901408450704225
+  },
+  {
+   "id": "Medical-c663d954",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7380395926360838,
+   "rouge": 0.3870967741935483
+  },
+  {
+   "id": "Medical-c68b6022",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21728166648171532,
+   "rouge": 0.15384615384615383
+  },
+  {
+   "id": "Medical-c69c2732",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.2019650443770532,
+   "rouge": 0.0425531914893617
+  },
+  {
+   "id": "Medical-c76c4ce3",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6104016409722817,
+   "rouge": 0.3333333333333333
+  },
+  {
+   "id": "Medical-c78a374e",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6102258509178402,
+   "rouge": 0.23076923076923073
+  },
+  {
+   "id": "Medical-c7d5764f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23124780010783408,
+   "rouge": 0.17647058823529416
+  },
+  {
+   "id": "Medical-c808d555",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.2201678022771568,
+   "rouge": 0.44444444444444436
+  },
+  {
+   "id": "Medical-c87340df",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7428423300624117,
+   "rouge": 0.48275862068965514
+  },
+  {
+   "id": "Medical-c89d3c38",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9778870640602805,
+   "rouge": 0.21052631578947367
+  },
+  {
+   "id": "Medical-ca377f8d",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7407586359163313,
+   "rouge": 0.4516129032258065
+  },
+  {
+   "id": "Medical-cb249d9b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22725027731200104,
+   "rouge": 0.15789473684210528
+  },
+  {
+   "id": "Medical-d115e18c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.4247242758951791,
+   "rouge": 0.2711864406779661
+  },
+  {
+   "id": "Medical-d2746bf8",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.746200150217889,
+   "rouge": 0.5599999999999999
+  },
+  {
+   "id": "Medical-d446abb7",
+   "type": "Creative Generation",
+   "answer_correctness": 0.22443473056489566,
+   "rouge": 0.1078167115902965
+  },
+  {
+   "id": "Medical-d587c0c2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9673606128044746,
+   "rouge": 0.1818181818181818
+  },
+  {
+   "id": "Medical-d8403485",
+   "type": "Creative Generation",
+   "answer_correctness": 0.2946297896200738,
+   "rouge": 0.15841584158415845
+  },
+  {
+   "id": "Medical-d909a766",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.8414117435720279,
+   "rouge": 0.46153846153846156
+  },
+  {
+   "id": "Medical-d90aa96f",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.500004929760175,
+   "rouge": 0.32044198895027626
+  },
+  {
+   "id": "Medical-da8083a2",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.21240423042934015,
+   "rouge": 0.3703703703703704
+  },
+  {
+   "id": "Medical-dc695a12",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.7223097198691335,
+   "rouge": 0.20000000000000004
+  },
+  {
+   "id": "Medical-dd68e8b3",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.5533269793165814,
+   "rouge": 0.14285714285714285
+  },
+  {
+   "id": "Medical-de0767ce",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7217753963012485,
+   "rouge": 0.2727272727272727
+  },
+  {
+   "id": "Medical-deadc13d",
+   "type": "Creative Generation",
+   "answer_correctness": 0.22716544052218018,
+   "rouge": 0.18536585365853656
+  },
+  {
+   "id": "Medical-dfca353c",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9854182415999321,
+   "rouge": 0.4242424242424242
+  },
+  {
+   "id": "Medical-dff662c1",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.838283066016297,
+   "rouge": 0.16666666666666669
+  },
+  {
+   "id": "Medical-e0a5fcc5",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.5776047466785399,
+   "rouge": 0.20370370370370372
+  },
+  {
+   "id": "Medical-e0e8fd6d",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.7401183564331326,
+   "rouge": 0.2510822510822511
+  },
+  {
+   "id": "Medical-e0f29bbd",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6611171636601001,
+   "rouge": 0.26262626262626265
+  },
+  {
+   "id": "Medical-e18d2c7f",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9860244628902479,
+   "rouge": 0.5161290322580645
+  },
+  {
+   "id": "Medical-e1aa3f36",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7437190696899408,
+   "rouge": 0.6060606060606061
+  },
+  {
+   "id": "Medical-e1ef9e9b",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8294332164966123,
+   "rouge": 0.3103448275862069
+  },
+  {
+   "id": "Medical-e21aceef",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9977590010200575,
+   "rouge": 0.6046511627906976
+  },
+  {
+   "id": "Medical-e3492f40",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.7271672044362677,
+   "rouge": 0.23880597014925373
+  },
+  {
+   "id": "Medical-e3da3cd7",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.4518077882703511,
+   "rouge": 0.16842105263157897
+  },
+  {
+   "id": "Medical-e6db1c4b",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.225929503456736,
+   "rouge": 0.15151515151515152
+  },
+  {
+   "id": "Medical-e8957bed",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.6608879600368953,
+   "rouge": 0.25
+  },
+  {
+   "id": "Medical-eb6686a0",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.21131044998154044,
+   "rouge": 0.2117647058823529
+  },
+  {
+   "id": "Medical-ed5085d7",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.9791640502835618,
+   "rouge": 0.42424242424242425
+  },
+  {
+   "id": "Medical-ed553dca",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.23064844037543783,
+   "rouge": 0.26666666666666666
+  },
+  {
+   "id": "Medical-edc4f2c6",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.22559876752140431,
+   "rouge": 0.26086956521739124
+  },
+  {
+   "id": "Medical-ee49f3e8",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.22969602274926507,
+   "rouge": 0.1764705882352941
+  },
+  {
+   "id": "Medical-efd5b238",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.21615929984892543,
+   "rouge": 0.12500000000000003
+  },
+  {
+   "id": "Medical-efe7f41a",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.6077783045659565,
+   "rouge": 0.19999999999999998
+  },
+  {
+   "id": "Medical-f0243613",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9877320834184051,
+   "rouge": 0.15999999999999998
+  },
+  {
+   "id": "Medical-f0c44705",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.993149804669311,
+   "rouge": 0.6666666666666666
+  },
+  {
+   "id": "Medical-f3817e3b",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9904866044612157,
+   "rouge": 0.2916666666666667
+  },
+  {
+   "id": "Medical-f3af6f24",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.785428460708484,
+   "rouge": 0.13333333333333333
+  },
+  {
+   "id": "Medical-f4972c91",
+   "type": "Complex Reasoning",
+   "answer_correctness": 0.8327471386651373,
+   "rouge": 0.4
+  },
+  {
+   "id": "Medical-f4ba3ee9",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9890953442590622,
+   "rouge": 0.45454545454545453
+  },
+  {
+   "id": "Medical-f6793331",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.9972639885574492,
+   "rouge": 0.7692307692307693
+  },
+  {
+   "id": "Medical-f67e9cbf",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.6791337782393798,
+   "rouge": 0.33333333333333337
+  },
+  {
+   "id": "Medical-f8205c0e",
+   "type": "Creative Generation",
+   "answer_correctness": 0.301876318051295,
+   "rouge": 0.13450292397660818
+  },
+  {
+   "id": "Medical-f9a73f1e",
+   "type": "Contextual Summarize",
+   "answer_correctness": 0.8487169857585244,
+   "rouge": 0.18400000000000002
+  },
+  {
+   "id": "Medical-fc6d1c33",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.994331248558313,
+   "rouge": 0.5142857142857142
+  },
+  {
+   "id": "Medical-fce3c59a",
+   "type": "Creative Generation",
+   "answer_correctness": 0.7316524792237853,
+   "rouge": 0.17169373549883993
+  },
+  {
+   "id": "Medical-fe4d939e",
+   "type": "Creative Generation",
+   "answer_correctness": 0.2318168479251943,
+   "rouge": 0.10714285714285714
+  },
+  {
+   "id": "Medical-fec61a48",
+   "type": "Fact Retrieval",
+   "answer_correctness": 0.466951337558834,
+   "rouge": 0.28571428571428575
+  }
+ ]
+}
