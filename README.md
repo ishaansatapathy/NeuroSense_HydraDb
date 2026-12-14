@@ -94,6 +94,10 @@ See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `ru
 - **Cost:** +18% prompt tokens over standard RAG (sentences fill the 2,000-token cap more fully than whole chunks;
   the control uses the same tokens and scores the same), +30 ms retrieval on an RTX 4050 laptop.
 - On dev the graph was +1.5 over the control (not significant); the test split settled it as a tie.
+- **Bigger context did not help the graph.** On dev, a 4,000-token budget lifted standard RAG by +3.1 but not the
+  graph arm (68.1 vs 69.0 at 2,000 tokens); the graph's lead shrank to +4.2 (CI [+1.4, +6.9]). With the gold evidence
+  as context (~130 tokens) the same model and judge reach **92.1**: what limits every arm is how precise the context
+  is, not how long.
 - Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
   pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
 
