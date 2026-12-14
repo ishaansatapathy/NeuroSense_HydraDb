@@ -29,6 +29,8 @@ def run(arm: str, retrieve, limit: int | None = None, split: str = "all", worker
     config.RUNS.mkdir(parents=True, exist_ok=True)
     if config.CONTEXT_TOKENS != 2000:   # other budgets never overwrite the reported 2,000-token runs
         arm = f"{arm}_ctx{config.CONTEXT_TOKENS}"
+    if config.LLM_MODEL != "gpt-4o-mini":   # nor do other answer models
+        arm = f"{arm}_{config.LLM_MODEL.replace('.', '').replace('-', '')}"
     tag = arm if split == "all" else f"{arm}_{split}"
     (config.RUNS / f"answers_{tag}.json").write_text(json.dumps(rows, ensure_ascii=False, indent=1), encoding="utf-8")
     total = [c["retrieval_s"] + c["answer_s"] for c in costs]

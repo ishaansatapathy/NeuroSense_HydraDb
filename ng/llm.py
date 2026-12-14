@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import sqlite3
 import threading
 import time
@@ -47,12 +48,17 @@ def chat(system: str, user: str, model: str = config.LLM_MODEL, max_tokens: int 
 
     from openai import OpenAI
 
-    client = OpenAI(api_key=config.openai_key(), max_retries=8, timeout=120)
+    client = OpenAI(**config.client_args(model), max_retries=8, timeout=180)
     t = time.perf_counter()
+    kw: dict = {"temperature": 0, "max_tokens": max_tokens}
+    if model.startswith("gemini"):
+        # thinking models spend part of max_tokens on reasoning: give room, keep reasoning short
+        kw = {"temperature": 0, "max_tokens": max_tokens + 4000,
+              "reasoning_effort": os.environ.get("LLM_REASONING", "low")}
+    else:
+        kw["seed"] = config.SEED
     resp = client.chat.completions.create(
-        model=model, temperature=0, seed=config.SEED, max_tokens=max_tokens,
-        messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
-    )
+        model=model, messages=[{"role": "system", "content": system}, {"role": "user", "content": user}], **kw)
     latency = time.perf_counter() - t
     u = resp.usage
     price = config.PRICES.get(model, {"in": 0.0, "out": 0.0})

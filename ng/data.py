@@ -95,9 +95,21 @@ def in_dev(qid: str) -> bool:
 
 
 def select(split: str = "all", limit: int | None = None) -> list[Question]:
-    qs = subset(limit)
+    """The split first, then (optionally) a fixed stratified sample of it, so --limit works on dev and test too."""
+    qs = questions()
     if split == "dev":
-        return [q for q in qs if in_dev(q.id)]
-    if split == "test":
-        return [q for q in qs if not in_dev(q.id)]
-    return qs
+        qs = [q for q in qs if in_dev(q.id)]
+    elif split == "test":
+        qs = [q for q in qs if not in_dev(q.id)]
+    if not limit or limit >= len(qs):
+        return qs
+    import random
+
+    rng = random.Random(42)
+    by_type: dict[str, list[Question]] = {}
+    for q in qs:
+        by_type.setdefault(q.type, []).append(q)
+    picked = []
+    for _t, group in sorted(by_type.items()):
+        picked += rng.sample(group, min(len(group), max(1, round(limit * len(group) / len(qs)))))
+    return picked

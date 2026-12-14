@@ -64,9 +64,14 @@ aa.calculate_factuality = factuality
 
 
 async def main(src: str, dst: str) -> None:
-    llm = ChatOpenAI(model=os.environ.get("JUDGE_MODEL", "gpt-4o-mini"), api_key=SecretStr(os.environ["LLM_API_KEY"]),
-                     temperature=0.0, max_retries=5, timeout=120,
-                     model_kwargs={"top_p": 1, "seed": SEED, "presence_penalty": 0, "frequency_penalty": 0})
+    judge = os.environ.get("JUDGE_MODEL", "gpt-4o-mini")
+    if os.environ.get("JUDGE_BASE_URL"):   # a second judge (e.g. Gemini's OpenAI-compatible endpoint): plain settings
+        llm = ChatOpenAI(model=judge, api_key=SecretStr(os.environ["LLM_API_KEY"]), base_url=os.environ["JUDGE_BASE_URL"],
+                         temperature=0.0, max_retries=5, timeout=180)
+    else:
+        llm = ChatOpenAI(model=judge, api_key=SecretStr(os.environ["LLM_API_KEY"]),
+                         temperature=0.0, max_retries=5, timeout=120,
+                         model_kwargs={"top_p": 1, "seed": SEED, "presence_penalty": 0, "frequency_penalty": 0})
     emb = HuggingFaceBgeEmbeddings(model_name="BAAI/bge-large-en-v1.5")
     rows = json.load(open(src, encoding="utf-8"))
     done = {}

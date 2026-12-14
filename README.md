@@ -98,6 +98,9 @@ See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `ru
   graph arm (68.1 vs 69.0 at 2,000 tokens); the graph's lead shrank to +4.2 (CI [+1.4, +6.9]). With the gold evidence
   as context (~130 tokens) the same model and judge reach **92.1**: what limits every arm is how precise the context
   is, not how long.
+- **A stronger answer model keeps the lead.** Pilot with Gemini 4 Neon as the answer model for both arms (81 dev
+  questions, same judge): standard RAG 61.2, graph 67.2, lead **+6.1** (CI [+0.3, +12.4]), against +4.7 with
+  gpt-4o-mini on the same questions. A bigger model added ~3 points to each arm; the context is still the limit.
 - Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
   pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
 

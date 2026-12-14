@@ -19,7 +19,11 @@ def _load_env(path: Path = ROOT / ".env") -> None:
         return
     for line in path.read_text(encoding="utf-8").splitlines():
         key, sep, value = line.strip().partition("=")
-        if sep and key and not key.startswith("#"):
+        if not sep or not key or key.startswith("#"):
+            continue
+        # API keys: the file wins, so a stale system key never sneaks in. Settings (LLM_MODEL, CONTEXT_TOKENS...):
+        # the shell wins, so a one-off run can change them without editing .env.
+        if key.endswith("_API_KEY") or key not in os.environ:
             os.environ[key] = value.strip().strip('"').strip("'")
 
 
@@ -44,11 +48,30 @@ SEED = 42
 # USD per 1M tokens, for the cost column. Update if OpenAI changes prices; the run records which table it used.
 PRICES = {
     "gpt-4o-mini": {"in": 0.15, "out": 0.60},
+    # second setting; list prices as reported in Nov-Dec 2026 (not from Google's page): check the billing console.
+    # Gemini bills thinking tokens as output, and the API may not count them in completion_tokens.
+    "gemini-4-neon": {"in": 3.00, "out": 15.00},
+    "gemini-4-hydrogen": {"in": 1.50, "out": 7.50},
+    "gemini-4-carbon": {"in": 4.00, "out": 20.00},
 }
 
 # ---- HydraDB (docker-compose.yml) ----------------------------------------------------------------------------------
 HYDRA_URI = os.environ.get("HYDRA_URI", "bolt://127.0.0.1:17687")
 HYDRA_TOKEN_FILE = ROOT / ".hydradb" / "auth-token"
+
+
+GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/openai/"   # Gemini's OpenAI-compatible endpoint
+
+
+def client_args(model: str) -> dict:
+    """OpenAI client arguments for a model: Gemini models go through Google's OpenAI-compatible endpoint, so the same
+    code path (and the same prompt and budget) serves both. Used only for the second, stronger-model setting."""
+    if model.startswith("gemini"):
+        key = os.environ.get("GEMINI_API_KEY", "")
+        if not key:
+            raise SystemExit("GEMINI_API_KEY is not set: put it in neurograph/.env")
+        return {"api_key": key, "base_url": GEMINI_BASE_URL}
+    return {"api_key": openai_key()}
 
 
 def openai_key() -> str:

@@ -59,10 +59,13 @@ def score(arm: str, limit_per_type: int | None = None, fresh: bool = False) -> P
 def strict(tag: str) -> Path:
     """The same answer_correctness metric through ng/strict_eval.py: nothing zeroed or dropped in silence (issue #61)."""
     data_file = config.RUNS / f"answers_{tag}.json"
-    out = config.RUNS / f"strict_{tag}.json"
+    judge = os.environ.get("JUDGE_MODEL", "gpt-4o-mini")   # the benchmark's judge; another judge writes its own file
+    out = config.RUNS / (f"strict_{tag}.json" if judge == "gpt-4o-mini"
+                         else f"strict_{tag}__judge_{judge.replace('.', '').replace('-', '')}.json")
     fetch_evaluator()
-    env = {**os.environ, "LLM_API_KEY": config.openai_key(), "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1",
-           "PYTHONPATH": str(EVAL_REPO)}
+    ca = config.client_args(judge)
+    env = {**os.environ, "LLM_API_KEY": ca["api_key"], "JUDGE_MODEL": judge, "JUDGE_BASE_URL": ca.get("base_url", ""),
+           "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1", "PYTHONPATH": str(EVAL_REPO)}
     subprocess.run([eval_python(), str(config.ROOT / "ng" / "strict_eval.py"), str(data_file), str(out)],
                    cwd=EVAL_REPO, env=env, check=True)
     return out
