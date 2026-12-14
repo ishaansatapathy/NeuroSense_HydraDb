@@ -67,11 +67,19 @@ def _norm(text: str) -> str:
     return " ".join(_WORD.findall(text.lower()))
 
 
-def split_units(chunks) -> list[Unit]:
+def split_units(chunks, whole_doc_tokens: int = 0) -> list[Unit]:
     """Sentences, with fragments under 8 words joined to the next (flattened headings), deduplicated across the
-    64-token chunk overlaps."""
+    64-token chunk overlaps. A text of at most `whole_doc_tokens` tokens stays one unit: a short card ("Exercise X.
+    Dose: ... Supported by ...") is already fact-sized, and cut into sentences its dose or study loses the name it
+    belongs to (the stroke check lost to vector RAG that way). Off (0) for the benchmark's 512-token chunks."""
     units, seen = [], set()
     for c in chunks:
+        if whole_doc_tokens and count(c.text) <= whole_doc_tokens:
+            key = _norm(c.text)
+            if key and key not in seen:
+                seen.add(key)
+                units.append(Unit(len(units), c.id, 0, c.text.strip()))
+            continue
         parts = [p.strip() for p in _SPLIT.split(c.text) if p.strip()]
         merged, buf = [], ""
         for p in parts:
@@ -140,12 +148,12 @@ def benchmark_corpus() -> Corpus:
 class FactGraph:
     def __init__(self, damping: float = 0.5, top_triples: int = 5, unit_weight: float = 0.2, dense_top: int = 100,
                  adj_weight: float = 0.5, window: int = 0, corpus: Corpus | None = None,
-                 cache_embeddings: bool = True, verbose: bool = True) -> None:
+                 cache_embeddings: bool = True, verbose: bool = True, whole_doc_tokens: int = 0) -> None:
         self.damping, self.k_t, self.uw, self.dense_top = damping, top_triples, unit_weight, dense_top
         self.window = window
         corpus = corpus or benchmark_corpus()
         self.chunks = corpus.docs
-        self.units = split_units(self.chunks)
+        self.units = split_units(self.chunks, whole_doc_tokens)
         self.by_chunk_pos = {(u.chunk, u.pos): u.id for u in self.units}
         self.unit_tokens = [count(u.text) for u in self.units]
         embed = _embed if cache_embeddings else _embed_nocache

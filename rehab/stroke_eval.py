@@ -146,10 +146,10 @@ class DocVector:
 
 
 def answers() -> None:
-    from ng.factgraph import Corpus, FactGraph
+    from ng.factgraph import Corpus
 
     from . import graph as rg
-    from .engine import _patient_facts
+    from .engine import _patient_facts, build
 
     docs = _corpus()
     facts = asyncio.run(_patient_facts("demo"))
@@ -157,7 +157,7 @@ def answers() -> None:
     ents = [{"id": e["id"], "name": e["name"], "type": e.get("type"), "aliases": e.get("aliases") or []}
             for e in (facts.get("entities") or []) + kbf["entities"]]
     rels = [(r["from_entity"], r["to_entity"], r["type"]) for r in (facts.get("relations") or []) + kbf["relations"]]
-    g = FactGraph(corpus=Corpus(docs, ents, rels), cache_embeddings=False)
+    g = build(Corpus(docs, ents, rels))   # exactly what the app runs
     vec = DocVector(docs)
     qs = questions()
     print(f"[stroke] {len(qs)} questions: " + ", ".join(f"{t} {sum(q['question_type'] == t for q in qs)}"

@@ -25,6 +25,13 @@ from ng.factgraph import Corpus, Doc, FactGraph
 from . import graph, kb
 
 KB_LABEL = "Rehab knowledge base"
+# the benchmark's settings, except that short documents (every KB card and these reports) stay whole: see
+# split_units and runs/strict_stroke_sentunits_* for why
+WHOLE_DOC_TOKENS = 200
+
+
+def build(corpus: Corpus) -> FactGraph:
+    return FactGraph(corpus=corpus, cache_embeddings=False, verbose=False, whole_doc_tokens=WHOLE_DOC_TOKENS)
 _engines: dict[str, tuple[str, FactGraph, dict]] = {}
 _lock = asyncio.Lock()
 
@@ -112,8 +119,7 @@ async def engine(pid: str, reports: list[dict]) -> tuple[FactGraph, dict]:
             return hit[1], hit[2]
         facts = await _patient_facts(pid)
         corpus, labels = _corpus(reports, facts)
-        # the benchmark's settings, unchanged
-        g = await asyncio.to_thread(FactGraph, corpus=corpus, cache_embeddings=False, verbose=False)
+        g = await asyncio.to_thread(build, corpus)
         _engines[pid] = (key, g, labels)
         return g, labels
 
