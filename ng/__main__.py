@@ -20,7 +20,7 @@ ARMS = ("oracle", "vector", "vector_sent", "factgraph", "factgraph_nofacts", "fu
 
 
 def retriever(arm: str):
-    if arm in ("factgraph", "factgraph_nofacts", "fusion", "fusion_rrf", "fusion_facts", "fusion", "fusion_rrf", "fusion_facts", "vector_sent"):   # sentence-level graph retrieval and its dense control, ng/factgraph.py
+    if arm in ("factgraph", "factgraph_nofacts", "fusion", "fusion_rrf", "fusion_facts", "fusion", "fusion_rrf", "fusion_facts", "precise", "vector_sent_rr", "vector_sent"):   # sentence-level graph retrieval and its dense control, ng/factgraph.py
         import os
 
         from . import factgraph
@@ -31,13 +31,17 @@ def retriever(arm: str):
                                                       ("dense_top", "FG_DTOP")) if e in os.environ})
         g = factgraph.graph(**kw)
         if arm == "factgraph_nofacts":
-            return lambda q: g.factgraph(q, with_facts=False)
+            return lambda q, **kw: g.factgraph(q, with_facts=False, **kw)
         if arm == "fusion":
             return g.fusion
         if arm == "fusion_rrf":
-            return lambda q: g.fusion(q, mode="rrf")
+            return lambda q, **kw: g.fusion(q, mode="rrf", **kw)
+        if arm == "precise":
+            return g.precise
+        if arm == "vector_sent_rr":
+            return lambda q, **kw: g.precise(q, graph=False, **kw)
         if arm == "fusion_facts":
-            return lambda q: g.fusion(q, with_facts=True)
+            return lambda q, **kw: g.fusion(q, with_facts=True, **kw)
         return getattr(g, arm)
     if arm == "oracle":       # NOT a system: the gold evidence as context, to measure the ceiling of model + judge
         from .vector import Retrieved
