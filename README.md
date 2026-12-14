@@ -111,10 +111,14 @@ See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `ru
   |---|---|---|---|---|---|---|---|---|
   | `vector` | 65.07 | 68.84 | 70.47 | 49.11 | **65.4** | 59.0 | 189 | 0.279 |
   | `fusion_rrf` | 69.47 | 70.64 | 72.35 | 56.22 | **69.0** | 67.1 | 102 | 0.255 |
+  | `vector_sent` (control) | 70.23 | 72.33 | 75.48 | 55.86 | **70.3** | – | 107 | 0.257 |
 
   The graph still wins, **+3.6** (CI [+1.8, +5.6]; 199 wins, 150 losses), and is now *cheaper*: standard RAG refuses
   more often, so it pays for nearly twice as many retries. The lead is smaller than with v1 (+8.1 on these questions)
   because the retry gives standard RAG a 4,000-token second look, which is where most of its gain comes from.
+  The sentence control is again level with the graph: −1.2 for the graph (CI [−2.7, +0.1]; 242 wins, 254 losses),
+  and +4.9 over standard RAG. Same conclusion as on the full test split: reading at sentence level is what beats
+  chunk RAG; the graph's PageRank adds explanation and structure, not accuracy, on this benchmark.
 - Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
   pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
 
