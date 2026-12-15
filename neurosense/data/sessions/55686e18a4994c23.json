@@ -1,0 +1,61 @@
+{
+  "session_id": "55686e18a4994c23",
+  "patient_id": "default",
+  "status": "completed",
+  "started_at": "2026-11-23T02:00:33.955657",
+  "ended_at": "2026-11-23T02:01:10.817156",
+  "config": {
+    "affected_hand": "right",
+    "exercises": [
+      "half_fist",
+      "relaxed_spread",
+      "fist",
+      "tripod_grasp",
+      "claw",
+      "arm_raise",
+      "wrist_circle"
+    ],
+    "difficulty": "easy",
+    "duration_minutes": 5
+  },
+  "score": 1,
+  "exercises_completed": 4,
+  "total_exercises": 21,
+  "timeline": [
+    {
+      "time": "2026-11-23T02:00:42.894948",
+      "gesture": "half_fist",
+      "match_pct": 0.0,
+      "confidence": 0.0,
+      "frustration": 0.026780146639082517,
+      "score": 0
+    },
+    {
+      "time": "2026-11-23T02:00:58.502764",
+      "gesture": "relaxed_spread",
+      "match_pct": 0.0,
+      "confidence": 0.0,
+      "frustration": 0.07201342922265457,
+      "score": 0
+    },
+    {
+      "time": "2026-11-23T02:01:06.532032",
+      "gesture": "fist",
+      "match_pct": 0.9,
+      "confidence": 0.0,
+      "frustration": 0.07201342922265457,
+      "score": 1
+    },
+    {
+      "time": "2026-11-23T02:01:10.800621",
+      "gesture": "tripod_grasp",
+      "match_pct": 0.0,
+      "confidence": 0.0,
+      "frustration": 0.07201342922265457,
+      "score": 1
+    }
+  ],
+  "duration_seconds": 36,
+  "avg_match": 22.5,
+  "peak_match": 90.0
+}

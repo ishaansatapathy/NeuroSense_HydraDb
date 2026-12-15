@@ -1,0 +1,87 @@
+{
+  "session_id": "efbad7af7d034669",
+  "patient_id": "default",
+  "status": "completed",
+  "started_at": "2026-11-23T09:24:06.379163",
+  "ended_at": "2026-11-23T09:25:04.621193",
+  "config": {
+    "affected_hand": "left",
+    "exercises": [
+      "half_fist",
+      "fist",
+      "arm_raise",
+      "tripod_grasp",
+      "shoulder_abduct",
+      "claw",
+      "relaxed_spread",
+      "thumbs_up",
+      "pinch_wide"
+    ],
+    "difficulty": "easy",
+    "duration_minutes": 3
+  },
+  "score": 2,
+  "exercises_completed": 7,
+  "total_exercises": 27,
+  "timeline": [
+    {
+      "time": "2026-11-23T09:24:15.930028",
+      "gesture": "half_fist",
+      "match_pct": 0.07,
+      "confidence": 0.0,
+      "frustration": 0.2329575727632378,
+      "score": 0
+    },
+    {
+      "time": "2026-11-23T09:24:23.955571",
+      "gesture": "fist",
+      "match_pct": 0.76,
+      "confidence": 0.0,
+      "frustration": 0.2352309254219892,
+      "score": 1
+    },
+    {
+      "time": "2026-11-23T09:24:31.903562",
+      "gesture": "arm_raise",
+      "match_pct": 0.88,
+      "confidence": 0.0,
+      "frustration": 0.11836397007128438,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:24:39.943870",
+      "gesture": "tripod_grasp",
+      "match_pct": 0.36,
+      "confidence": 0.0,
+      "frustration": 0.06044339547894528,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:24:49.645087",
+      "gesture": "shoulder_abduct",
+      "match_pct": 0.0,
+      "confidence": 0.0,
+      "frustration": 0.09914341658654993,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:24:58.162098",
+      "gesture": "claw",
+      "match_pct": 0.0,
+      "confidence": 0.0,
+      "frustration": 0.13783618510531828,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:25:04.636626",
+      "gesture": "relaxed_spread",
+      "match_pct": 0.76,
+      "confidence": 0.0,
+      "frustration": 0.10704589654417732,
+      "score": 2
+    }
+  ],
+  "duration_seconds": 58,
+  "avg_match": 40.4,
+  "peak_match": 88.0
+}

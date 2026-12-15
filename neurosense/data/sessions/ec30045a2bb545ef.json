@@ -1,0 +1,103 @@
+{
+  "session_id": "ec30045a2bb545ef",
+  "patient_id": "default",
+  "status": "completed",
+  "started_at": "2026-11-23T09:27:28.538749",
+  "ended_at": "2026-11-23T09:28:40.217969",
+  "config": {
+    "affected_hand": "left",
+    "exercises": [
+      "half_fist",
+      "fist",
+      "arm_raise",
+      "tripod_grasp",
+      "shoulder_abduct",
+      "claw",
+      "relaxed_spread",
+      "shaka",
+      "number_four"
+    ],
+    "difficulty": "easy",
+    "duration_minutes": 3
+  },
+  "score": 3,
+  "exercises_completed": 9,
+  "total_exercises": 27,
+  "timeline": [
+    {
+      "time": "2026-11-23T09:27:37.521395",
+      "gesture": "half_fist",
+      "match_pct": 0.17,
+      "confidence": 0.0,
+      "frustration": 0.1501658040514863,
+      "score": 0
+    },
+    {
+      "time": "2026-11-23T09:27:47.439683",
+      "gesture": "fist",
+      "match_pct": 0.07,
+      "confidence": 0.0,
+      "frustration": 0.20103706184417075,
+      "score": 0
+    },
+    {
+      "time": "2026-11-23T09:27:55.432621",
+      "gesture": "arm_raise",
+      "match_pct": 0.77,
+      "confidence": 0.0,
+      "frustration": 0.23567371955964891,
+      "score": 1
+    },
+    {
+      "time": "2026-11-23T09:28:03.331256",
+      "gesture": "tripod_grasp",
+      "match_pct": 0.98,
+      "confidence": 0.0,
+      "frustration": 0.17022352824981068,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:28:11.364220",
+      "gesture": "shoulder_abduct",
+      "match_pct": 0.55,
+      "confidence": 0.0,
+      "frustration": 0.21194379229028631,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:28:19.430978",
+      "gesture": "claw",
+      "match_pct": 0.36,
+      "confidence": 0.0,
+      "frustration": 0.19467313956700852,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:28:27.405599",
+      "gesture": "relaxed_spread",
+      "match_pct": 0.86,
+      "confidence": 0.0,
+      "frustration": 0.1845096544407721,
+      "score": 2
+    },
+    {
+      "time": "2026-11-23T09:28:35.374842",
+      "gesture": "shaka",
+      "match_pct": 0.95,
+      "confidence": 0.0,
+      "frustration": 0.15687569309621163,
+      "score": 3
+    },
+    {
+      "time": "2026-11-23T09:28:40.202521",
+      "gesture": "number_four",
+      "match_pct": 0.38,
+      "confidence": 0.0,
+      "frustration": 0.16978129932553523,
+      "score": 3
+    }
+  ],
+  "duration_seconds": 71,
+  "avg_match": 56.6,
+  "peak_match": 98.0
+}
