@@ -3,91 +3,108 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NeuroSense Graph: report + camera to rehab plan</title>
+<title>NeuroSense: a stroke rehab plan with the reason behind every exercise</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header>
-  <div class="brand">NeuroSense <span>Graph</span></div>
-  <div class="tag">Report + camera → rehab plan, with the evidence path behind every exercise</div>
-  <div class="stack">HydraDB · SelfGraph</div>
+<header class="hero">
+  <div class="hero-in">
+    <p class="brand">NeuroSense</p>
+    <h1>Your rehab plan, with the reason behind every exercise.</h1>
+    <p class="lede">Your reports and a short webcam test become a plan for your hand, arm and face. Each exercise shows the
+      line in your report and the study that put it there.</p>
+    <ol class="chain" aria-label="An example of the reason behind one exercise">
+      <li><small>From the MRI report</small>Infarct in the right internal capsule</li>
+      <li><small>Which weakens</small>Opening the left hand</li>
+      <li><small>So the plan has</small>Open hand wide, 2 × 5</li>
+      <li><small>Because of</small>The GRASP trial, 2009</li>
+    </ol>
+    <a class="btn light" href="#app">Start with the reports</a>
+  </div>
 </header>
 
-<main>
-  <nav class="steps" aria-label="Steps">
-    <button data-step="1" class="on">1 Reports</button>
-    <button data-step="2">2 Safety check</button>
-    <button data-step="3">3 Camera test</button>
-    <button data-step="4">4 Plan</button>
-  </nav>
+<nav class="steps" id="app" aria-label="Steps">
+  <button data-step="1" class="on"><b>1</b> Reports</button>
+  <button data-step="2"><b>2</b> Safety check</button>
+  <button data-step="3"><b>3</b> Camera test</button>
+  <button data-step="4"><b>4</b> Plan</button>
+</nav>
 
+<main>
   <!-- 1 reports -->
   <section id="step1" class="step on">
+    <h2>Reports</h2>
     <div class="row">
       <label for="patient">Patient</label>
       <select id="patient"></select>
-      <button id="ingest" class="primary">Build patient graph</button>
-      <span id="ingestOut" class="muted"></span>
+      <button id="ingest" class="btn">Read the reports into the patient graph</button>
     </div>
-    <p class="muted">Each report becomes a SelfGraph source in the patient's own HydraDB namespace, dated, with phone numbers
-      and ID numbers masked before storage. Deleting the namespace erases the patient.</p>
+    <p id="ingestOut" class="status" aria-live="polite"></p>
+    <p class="note">Each report is stored in this patient's own space in HydraDB, dated, with phone and ID numbers masked
+      first. Deleting the patient deletes that space.</p>
     <div id="reports" class="reports"></div>
     <details class="upload">
       <summary>Add a report</summary>
-      <div class="row"><input id="newPid" placeholder="new patient id, e.g. p001" aria-label="patient id">
-        <input id="rName" placeholder="report name, e.g. MRI brain" aria-label="report name">
-        <input id="rDay" type="number" value="0" aria-label="days after first report" title="days after the first report"></div>
+      <div class="row"><input id="newPid" placeholder="New patient id, e.g. p001" aria-label="patient id">
+        <input id="rName" placeholder="Report name, e.g. MRI brain" aria-label="report name">
+        <label class="inline">Day <input id="rDay" type="number" value="0" aria-label="days after the first report" title="days after the first report"></label></div>
       <div class="row">
         <input type="file" id="rImg" accept="image/*" aria-label="report photo">
-        <label class="consent"><input type="checkbox" id="ocrOk"> I have consent to send this image to the OpenAI API for transcription</label>
-        <button id="ocrBtn">Read photo</button>
+        <label class="consent"><input type="checkbox" id="ocrOk"> I have consent to send this photo to the OpenAI API to be read</label>
+        <button id="ocrBtn" class="btn">Read the photo</button>
       </div>
-      <textarea id="rText" rows="6" placeholder="Report text. Check the draft before saving: names and IDs must be removed."></textarea>
-      <button id="saveReport" class="primary">Save report</button>
+      <textarea id="rText" rows="6" placeholder="Report text. Remove names and ID numbers before saving."></textarea>
+      <button id="saveReport" class="btn primary">Save report</button>
     </details>
+    <button class="btn primary big next" data-go="2">Next: safety check</button>
   </section>
 
   <!-- 2 safety -->
   <section id="step2" class="step">
     <h2>Before we start</h2>
-    <p class="big">Today, is there any NEW:</p>
+    <p class="big">Is any of this new today?</p>
     <div class="befast" id="befast">
-      <label><input type="checkbox" value="balance"> <b>B</b>alance loss or sudden dizziness</label>
-      <label><input type="checkbox" value="eyes"> <b>E</b>yes: sudden vision loss</label>
-      <label><input type="checkbox" value="face"> <b>F</b>ace drooping that is new</label>
-      <label><input type="checkbox" value="arm"> <b>A</b>rm or leg weakness that is new</label>
-      <label><input type="checkbox" value="speech"> <b>S</b>peech trouble that is new</label>
+      <label><input type="checkbox" value="balance"> Sudden loss of balance or dizziness</label>
+      <label><input type="checkbox" value="eyes"> Sudden loss of sight</label>
+      <label><input type="checkbox" value="face"> A face droop that is new</label>
+      <label><input type="checkbox" value="arm"> Arm or leg weakness that is new</label>
+      <label><input type="checkbox" value="speech"> Trouble speaking that is new</label>
     </div>
-    <div class="row qs">
-      <label><input type="checkbox" id="qShoulder"> Shoulder pain</label>
-      <label><input type="checkbox" id="qDizzy"> Dizzy today</label>
+    <p class="big">And today:</p>
+    <div class="befast qs">
+      <label><input type="checkbox" id="qShoulder"> My shoulder hurts</label>
+      <label><input type="checkbox" id="qDizzy"> I feel dizzy</label>
     </div>
-    <button id="safetyNext" class="primary big-btn">Continue</button>
-    <div id="emergency" class="emergency" hidden>
+    <button id="safetyNext" class="btn primary big">Continue</button>
+    <div id="emergency" class="emergency" hidden role="alert">
       <h2>Stop. This may be a new stroke.</h2>
-      <p>Call emergency services now (India: 108). Note the time the signs started.</p>
-      <p class="muted">This screen comes from a fixed rule, not from AI. No exercise today.</p>
+      <p>Call 108 now (India's emergency number). Note the time the signs started.</p>
+      <p>No exercise today. This screen comes from a fixed rule, not from AI.</p>
     </div>
   </section>
 
   <!-- 3 camera -->
-  <section id="step3" class="step">
+  <section id="step3" class="step calm">
+    <h2>Camera test</h2>
     <div class="cam-wrap">
       <video id="video" playsinline muted></video>
       <canvas id="overlay"></canvas>
-      <div id="prompt" class="prompt">Camera off</div>
+      <div id="prompt" class="prompt">The camera is off</div>
     </div>
     <div class="row">
-      <button id="faceTest" class="primary">Face test (15 s)</button>
-      <button id="handTest" class="primary">Hand test (2 × 10 s)</button>
-      <button id="skipCam">Skip, use reports only</button>
-      <span id="camStatus" class="muted"></span>
+      <button id="faceTest" class="btn primary big">Face test, 15 s</button>
+      <button id="handTest" class="btn primary big">Hand test, 2 × 10 s</button>
+      <button id="skipCam" class="btn big">Skip, use the reports only</button>
     </div>
+    <p id="camStatus" class="status" aria-live="polite"></p>
     <div id="baselineOut" class="baseline"></div>
-    <p class="muted">Ratios compare the weaker side with the stronger side (1.0 = equal). Below 0.8 counts as a
-      measured weakness: our threshold, not a validated grade. Face results are a symmetry measure, not a
-      House-Brackmann grade.</p>
-    <button id="toPlan" class="primary big-btn">Make plan</button>
+    <p class="note">Each number compares the weaker side with the stronger side: 1.0 means equal. Below 0.8 counts as a
+      measured weakness. That threshold is ours and needs a clinician's review; the face numbers measure symmetry, they
+      are not a clinical grade. Only the numbers leave this device, never the video.</p>
+    <button id="toPlan" class="btn primary big">Make the plan</button>
   </section>
 
   <!-- 4 plan -->
@@ -101,11 +118,11 @@
     <div class="cam-wrap small"><video id="pvideo" playsinline muted></video><canvas id="poverlay"></canvas></div>
     <div class="bars"><div><span>Right side</span><i id="barR"></i></div><div><span>Left side</span><i id="barL"></i></div></div>
     <p id="ptext" class="big"></p>
-    <button id="pclose" class="primary">Done</button>
+    <button id="pclose" class="btn primary big">Done</button>
   </div>
 </div>
 
-<footer>Draft for a therapist to review. Not a diagnosis, not medical advice, not clinically validated.</footer>
+<footer>A draft for a physiotherapist to review. Not a diagnosis, not medical advice, not clinically validated.</footer>
 <script type="module" src="/static/app.js"></script>
 </body>
 </html>
