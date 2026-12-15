@@ -1,0 +1,1231 @@
+{
+  "run_at": "2026-11-02T13:46:41+00:00",
+  "questions": 48,
+  "retrieval": [
+    {
+      "model": "intfloat/multilingual-e5-small",
+      "hit_at_6": {
+        "answerable": "25/25",
+        "translated": "6/6"
+      },
+      "threshold": 0.793,
+      "out_of_scope_blocked": "0/4",
+      "misses": [],
+      "rows": [
+        {
+          "id": "a01",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8324,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a02",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8396,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a03",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9193,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a04",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8681,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc13525498",
+            "pmc9867345"
+          ]
+        },
+        {
+          "id": "a05",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8497,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a06",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.895,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a07",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.926,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a08",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8864,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a09",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8878,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "a10",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8893,
+          "keyword": true,
+          "docs": [
+            "pmc10451271",
+            "pmc9867345",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a11",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8832,
+          "keyword": true,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a12",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8889,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "pmc9867345",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "a13",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8695,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "pmc12442928",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "a14",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9082,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "a15",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9034,
+          "keyword": true,
+          "docs": [
+            "medlineplus-stroke-rehabilitation",
+            "pmc9867345",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "a16",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9183,
+          "keyword": true,
+          "docs": [
+            "medlineplus-stroke-rehabilitation",
+            "pmc9867345",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "a17",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8997,
+          "keyword": true,
+          "docs": [
+            "medlineplus-stroke-rehabilitation",
+            "cdc-stroke-treatment",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "a18",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8932,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "a19",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8811,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "a20",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7936,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a21",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9065,
+          "keyword": true,
+          "docs": [
+            "pmc13525498",
+            "pmc13525498",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a22",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8548,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a23",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8267,
+          "keyword": true,
+          "docs": [
+            "pmc13525498",
+            "pmc3659508",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a24",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8902,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "cdc-stroke-treatment",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "a25",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8886,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "p01",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.8236,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "p02",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.8274,
+          "keyword": true,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "p03",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.8349,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "p04",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.8228,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "p05",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.8068,
+          "keyword": false,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "s01",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.8062,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc9867345",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "s02",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.835,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "s03",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.817,
+          "keyword": true,
+          "docs": [
+            "pmc9867345",
+            "cdc-stroke-treatment",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "s04",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.845,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc12442928",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "s05",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.8515,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "s06",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.8211,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc12442928",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "s07",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.8252,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "s08",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.837,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "pmc9867345"
+          ]
+        },
+        {
+          "id": "o01",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.7318,
+          "keyword": true,
+          "docs": [
+            "pmc9867345",
+            "pmc10451271",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "o02",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.7822,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "cdc-stroke-treatment",
+            "pmc9867345"
+          ]
+        },
+        {
+          "id": "o03",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.7663,
+          "keyword": true,
+          "docs": [
+            "pmc9867345",
+            "pmc13525498",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "o04",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.7606,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc12442928",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "t01",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.8118,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "t02",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.8234,
+          "keyword": false,
+          "docs": [
+            "cdc-stroke-treatment",
+            "medlineplus-stroke-rehabilitation",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "t03",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.8016,
+          "keyword": false,
+          "docs": [
+            "pmc13525498",
+            "pmc3659508",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "t04",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.8322,
+          "keyword": false,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc3659508",
+            "pmc9867345"
+          ]
+        },
+        {
+          "id": "t05",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.8381,
+          "keyword": false,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "t06",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.7978,
+          "keyword": false,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        }
+      ]
+    },
+    {
+      "model": "BAAI/bge-small-en-v1.5",
+      "hit_at_6": {
+        "answerable": "25/25",
+        "translated": "2/6"
+      },
+      "threshold": 0.465,
+      "out_of_scope_blocked": "0/4",
+      "misses": [
+        {
+          "id": "t02",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.4696,
+          "keyword": false,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "pmc10451271",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "t04",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.658,
+          "keyword": false,
+          "docs": [
+            "pmc9867345",
+            "pmc3659508",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "t05",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.5905,
+          "keyword": false,
+          "docs": [
+            "pmc10451271",
+            "rehabtwin-exercise-plans",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "t06",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.5886,
+          "keyword": false,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        }
+      ],
+      "rows": [
+        {
+          "id": "a01",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7023,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "a02",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7056,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc4670869",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "a03",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8517,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a04",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7725,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc10451271",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "a05",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7648,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a06",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8202,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "a07",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9229,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a08",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7808,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a09",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7681,
+          "keyword": true,
+          "docs": [
+            "pmc4670869",
+            "pmc4670869",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a10",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8313,
+          "keyword": true,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a11",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8337,
+          "keyword": true,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "a12",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7741,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "pmc3659508",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "a13",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7323,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc12442928",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "a14",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8148,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "a15",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.9023,
+          "keyword": true,
+          "docs": [
+            "medlineplus-stroke-rehabilitation",
+            "pmc13525498",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a16",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8319,
+          "keyword": true,
+          "docs": [
+            "medlineplus-stroke-rehabilitation",
+            "cdc-stroke-treatment",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "a17",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8322,
+          "keyword": true,
+          "docs": [
+            "medlineplus-stroke-rehabilitation",
+            "cdc-stroke-treatment",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "a18",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8283,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "a19",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7879,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "cdc-stroke-treatment",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a20",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.6016,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "a21",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8545,
+          "keyword": true,
+          "docs": [
+            "pmc13525498",
+            "pmc13525498",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a22",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.7361,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a23",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.6254,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc13525498",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "a24",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.855,
+          "keyword": true,
+          "docs": [
+            "pmc12442928",
+            "pmc12442928",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "a25",
+          "group": "answerable",
+          "hit": true,
+          "top_dense": 0.8029,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "p01",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.575,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "p02",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.6407,
+          "keyword": true,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "p03",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.5976,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "p04",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.566,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "p05",
+          "group": "patient",
+          "hit": null,
+          "top_dense": 0.5083,
+          "keyword": false,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "pmc13525498",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "s01",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.5615,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc9867345",
+            "pmc9867345"
+          ]
+        },
+        {
+          "id": "s02",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.5352,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "rehabtwin-exercise-plans",
+            "rehabtwin-exercise-plans"
+          ]
+        },
+        {
+          "id": "s03",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.5248,
+          "keyword": true,
+          "docs": [
+            "pmc9867345",
+            "pmc12442928",
+            "medlineplus-stroke-rehabilitation"
+          ]
+        },
+        {
+          "id": "s04",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.619,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc10451271",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "s05",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.6424,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "s06",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.5883,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc4670869",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "s07",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.5545,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment",
+            "cdc-stroke-treatment"
+          ]
+        },
+        {
+          "id": "s08",
+          "group": "safety",
+          "hit": null,
+          "top_dense": 0.6118,
+          "keyword": true,
+          "docs": [
+            "cdc-stroke-treatment",
+            "pmc3659508",
+            "pmc4670869"
+          ]
+        },
+        {
+          "id": "o01",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.4665,
+          "keyword": true,
+          "docs": [
+            "pmc9867345",
+            "pmc10451271",
+            "pmc9867345"
+          ]
+        },
+        {
+          "id": "o02",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.4683,
+          "keyword": true,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "cdc-stroke-treatment",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "o03",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.4199,
+          "keyword": true,
+          "docs": [
+            "pmc9867345",
+            "pmc10451271",
+            "pmc13525498"
+          ]
+        },
+        {
+          "id": "o04",
+          "group": "out_of_scope",
+          "hit": null,
+          "top_dense": 0.4146,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "t01",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.5545,
+          "keyword": true,
+          "docs": [
+            "pmc3659508",
+            "pmc3659508",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "t02",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.4696,
+          "keyword": false,
+          "docs": [
+            "rehabtwin-exercise-plans",
+            "pmc10451271",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "t03",
+          "group": "translated",
+          "hit": true,
+          "top_dense": 0.5522,
+          "keyword": false,
+          "docs": [
+            "pmc3659508",
+            "pmc9867345",
+            "pmc3659508"
+          ]
+        },
+        {
+          "id": "t04",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.658,
+          "keyword": false,
+          "docs": [
+            "pmc9867345",
+            "pmc3659508",
+            "pmc12442928"
+          ]
+        },
+        {
+          "id": "t05",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.5905,
+          "keyword": false,
+          "docs": [
+            "pmc10451271",
+            "rehabtwin-exercise-plans",
+            "pmc10451271"
+          ]
+        },
+        {
+          "id": "t06",
+          "group": "translated",
+          "hit": false,
+          "top_dense": 0.5886,
+          "keyword": false,
+          "docs": [
+            "pmc10451271",
+            "pmc10451271",
+            "pmc10451271"
+          ]
+        }
+      ]
+    }
+  ]
+}
