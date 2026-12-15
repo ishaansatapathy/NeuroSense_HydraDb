@@ -1,0 +1,19 @@
+# Runtime dependencies of the API server (what the Docker image installs).
+# torch and torchvision are installed separately in the Dockerfile from the CPU wheel index.
+# Versions are the ones the test suite ran against.
+fastapi==0.141.1
+uvicorn==0.52.4
+websockets>=12
+python-multipart==0.0.32
+pydantic==2.13.4
+numpy==2.4.6
+scikit-learn==1.9.1
+joblib==1.6.0
+pillow==12.2.0
+opencv-python-headless==4.13.0.92
+psycopg[binary]==3.3.6
+psycopg-pool==3.3.3
+reportlab==5.1.0
+# RAG assistant: local embeddings and the answer model (docs/RAG_DESIGN.md)
+sentence-transformers==6.2.0
+openai==3.42.1

@@ -1,0 +1,14 @@
+# HTTPS in front of the app (docker-compose.prod.yml). Caddy gets and renews the certificate for SITE_DOMAIN by itself;
+# port 80 only redirects to 443.
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy web:8080
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		-Server
+	}
+	log {
+		output stdout
+		format json
+	}
+}

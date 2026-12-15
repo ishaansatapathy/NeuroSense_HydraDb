@@ -1,0 +1,69 @@
+# Whole app:           docker compose up --build        -> open http://localhost:8080
+# With a local database: docker compose --profile local-db up --build   (then set DATABASE_URL to the db service)
+# Reads DATABASE_URL, ELEVENLABS_API_KEY, OPENAI_API_KEY and OPENAI_MODEL from .env. Other keys in .env are NOT passed
+# into the containers.
+services:
+  api:
+    build:
+      context: .
+    image: neurosense-api
+    restart: unless-stopped
+    environment:
+      # Empty DATABASE_URL means the API stores data as files in the data volume instead of PostgreSQL.
+      DATABASE_URL: ${DATABASE_URL:-}
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      # RAG assistant answers; without a key the assistant reports that it is not configured
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-6-luna}
+      SCAN_MODEL_DIR: /scan-model
+      AUTH_MODE: ${AUTH_MODE:-required}
+      COOKIE_SECURE: ${COOKIE_SECURE:-}
+      # production makes the API refuse to start with demo-only settings (settings.production_problems)
+      APP_ENV: ${APP_ENV:-development}
+      # the password-free demo button is off unless asked for: set ALLOW_GUEST_LOGIN=1 only for a presentation
+      ALLOW_GUEST_LOGIN: ${ALLOW_GUEST_LOGIN:-0}
+      REQUIRE_CONSENT: ${REQUIRE_CONSENT:-1}
+      # nginx is the only client inside the compose network; trust its X-Forwarded-For so rate limits see real clients
+      FORWARDED_ALLOW_IPS: "*"
+    volumes:
+      # The trained scan model (brain_scan_classifier.pt) is not in git. Without it the API says so and returns
+      # clearly labelled placeholder results.
+      - ./models:/scan-model:ro
+      - appdata:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+
+  web:
+    build:
+      context: ./website
+    image: neurosense-web
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  # Optional local PostgreSQL, only started with --profile local-db (or by naming it: docker compose up -d db).
+  db:
+    image: postgres:17
+    profiles: ["local-db"]
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-neurosense}
+      # Empty makes the postgres container refuse to start with a clear message, instead of breaking this whole file.
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-}
+      POSTGRES_DB: ${POSTGRES_DB:-neurosense}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-neurosense} -d ${POSTGRES_DB:-neurosense}"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  appdata:
+  pgdata:

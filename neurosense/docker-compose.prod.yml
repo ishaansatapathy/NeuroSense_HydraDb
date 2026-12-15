@@ -1,0 +1,35 @@
+# Staging or production on one Linux server, with HTTPS. See docs/DEPLOYMENT.md.
+#   SITE_DOMAIN=app.example.com docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+# Adds Caddy (automatic HTTPS certificates) in front of the web container and forces the safe settings: the API
+# refuses to start if anything demo-only is still switched on (settings.production_problems).
+services:
+  api:
+    environment:
+      APP_ENV: production
+      COOKIE_SECURE: "1"
+      ALLOW_GUEST_LOGIN: "0"
+      REQUIRE_CONSENT: "1"
+      APP_VERSION: ${APP_VERSION:-}
+    volumes:
+      # scripts/backup.py writes here; create it once with: mkdir -p backups && sudo chown 10001 backups
+      - ./backups:/app/backups
+
+  caddy:
+    image: caddy:2.8
+    restart: unless-stopped
+    depends_on:
+      - web
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN:?set SITE_DOMAIN to the site's domain, for example app.example.com}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:
