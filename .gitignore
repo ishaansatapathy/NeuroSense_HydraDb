@@ -1,7 +1,7 @@
 .env
 .venv/
 scratch/
-data/
+/data/
 runs/cache/
 *.kuzu
 __pycache__/
@@ -48,3 +48,12 @@ runs/retrieval_hybrid.json
 runs/retrieval_ppr.json
 runs/retrieval_selfgraph.json
 runs/retrieval_vector.json
+
+# neurosense/: the webcam + scan app. Trained model weights are big and rebuilt by its train_*.py scripts.
+neurosense/models/*.joblib
+neurosense/models/*.pt
+neurosense/website/node_modules/
+neurosense/website/dist/
+# its UI logo and hero art are code assets, not patient images
+!neurosense/website/public/*.png
+!neurosense/website/src/assets/*.png
