@@ -1,0 +1,37 @@
+# The Dockerfile copies named files only, but the whole folder is still uploaded as build context,
+# so keep out anything large or private.
+.git
+.gitignore
+.vscode
+.claude
+.env
+.env.*
+!.env.example
+
+# Patient data, datasets, uploaded scans, private reports
+data
+report
+**/patient-reports
+
+# Models are mounted at run time; only the small rehab models and metadata are copied by name
+models/*.pt
+models/*.pth
+models/gesture_*
+models/landmarks_*
+models/hand_guidance_rf.joblib
+models/report_text_*
+models/brain_scan_baseline*
+models/brain_scan_efficientnet_b0_meta.json
+
+# Front end has its own image
+website/node_modules
+website/dist
+
+**/__pycache__
+**/*.pyc
+.pytest_cache
+tests
+scripts
+!scripts/create_admin.py
+!scripts/backup.py
+*.md
