@@ -14,8 +14,8 @@ const PAGE_LINKS = [
   { label: 'Ask', to: '/assistant' },
   { label: 'Scan', to: '/scan' },
 ]
-/** The evidence plan (graph RAG over the reports) runs as its own small app. */
-const EVIDENCE_URL = (import.meta.env.VITE_EVIDENCE_URL as string | undefined) ?? 'http://127.0.0.1:8765/#plan'
+/** The evidence plan (graph RAG over the reports) is its own small app, served under this site at /evidence/. */
+const EVIDENCE_URL = '/evidence/#plan'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
@@ -72,7 +72,7 @@ export default function Navbar() {
               </Link>
             )
           })}
-          <a href={EVIDENCE_URL} target="_blank" rel="noopener" className="whitespace-nowrap px-3 py-2 rounded-lg text-sm text-foreground/60 hover:text-foreground hover:bg-white/5 xl:px-4">
+          <a href={EVIDENCE_URL} className="whitespace-nowrap px-3 py-2 rounded-lg text-sm text-foreground/60 hover:text-foreground hover:bg-white/5 xl:px-4">
             Evidence plan
           </a>
         </div>
@@ -109,7 +109,7 @@ export default function Navbar() {
       {/* Mobile menu */}
       <div
         className={`md:hidden overflow-hidden transition-all duration-400 ${
-          mobileOpen ? 'max-h-80 opacity-100' : 'max-h-0 opacity-0'
+          mobileOpen ? 'max-h-[28rem] opacity-100' : 'max-h-0 opacity-0'
         }`}
       >
         <div className="px-6 pb-6 space-y-1">
@@ -129,6 +129,9 @@ export default function Navbar() {
               </Link>
             )
           })}
+          <a href={EVIDENCE_URL} className="block px-4 py-3 rounded-xl text-sm text-foreground/60 hover:text-foreground hover:bg-white/5">
+            Evidence plan
+          </a>
         </div>
       </div>
 
