@@ -19,7 +19,7 @@ from pydantic import BaseModel
 
 from ng import config
 
-from . import graph, kb
+from . import graph, kb, public_demo
 from .plan import make_plan
 
 HERE = Path(__file__).parent
@@ -28,6 +28,7 @@ DEMO = HERE / "demo" / "demo_patient.json"
 PID = re.compile(r"^[a-z0-9_]{1,32}$")
 
 app = FastAPI(title="NeuroSense Graph")
+public_demo.install(app)
 app.mount("/static", StaticFiles(directory=HERE / "static"), name="static")
 
 
@@ -52,7 +53,7 @@ def index():
 @app.get("/api/patients")
 def patients():
     out = [{"id": "demo", "label": "Demo patient (synthetic)", "reports": len(_load("demo")["reports"])}]
-    if CASES.exists():
+    if CASES.exists() and not public_demo.enabled():
         for d in sorted(CASES.iterdir()):
             f = d / "reports.json"
             if f.exists():
