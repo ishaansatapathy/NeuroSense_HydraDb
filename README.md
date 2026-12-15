@@ -231,7 +231,8 @@ make hydradb-down          # always a 60 s graceful stop
 
 The patient app is the NeuroSense web app. Its landing page has one **Start the app** button, which opens a guest
 session and goes straight to the exercises. It speaks 14 languages, and a pose done cleanly in two sessions in a row
-steps up to the next harder one. Its **Evidence plan** link opens the graph RAG plan.
+steps up to the next harder one. Its **Evidence plan** link opens the graph RAG plan, served under
+the same address at `/evidence/`.
 
 ```bash
 cd neurosense && python -m uvicorn server:app --port 8000      # exercises, progress, scan, assistant API
