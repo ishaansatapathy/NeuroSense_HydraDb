@@ -4,7 +4,9 @@
 stroke survivor's reports and a webcam test into a rehab plan with the evidence path behind every exercise.**
 
 Built for *Prove It: the HydraDB Hackathon* (medical track), 13–15 Dec 2026. Part of NeuroSense, a home stroke
-hand-and-arm rehab project. Go-to-market: [docs/PITCH.md](docs/PITCH.md).
+hand-and-arm rehab project. Go-to-market: [docs/PITCH.md](docs/PITCH.md). Judge Q&A: [docs/QA.md](docs/QA.md).
+Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Research behind the decisions:
+[docs/research/](docs/research/README.md).
 
 > Not clinically validated, not approved. Plans are drafts for a physiotherapist to review.
 
