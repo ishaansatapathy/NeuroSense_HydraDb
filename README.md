@@ -20,6 +20,22 @@ Architecture: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md). Research behind the 
 
 One retriever, two corpora: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
+### The full NeuroSense app (`neurosense/`)
+
+The rest of the product lives in [neurosense/](neurosense/README.md): a React web app and FastAPI server for guided
+home sessions. It covers:
+
+- webcam hand tracking with MediaPipe, with pose matching and on-screen guidance;
+- a CT scan pipeline with a CT gate, calibration and Grad-CAM;
+- report text extraction with PDF export;
+- a stroke knowledge base built from public-domain and CC BY sources, with a RAG assistant;
+- clinic accounts with consent and audit logging;
+- Docker and nginx deployment;
+- an optional ESP32 glove.
+
+It has its own tests, which run from inside that folder with `pytest`. Trained model weights (`*.joblib`, `*.pt`) are
+not committed; its `train_*.py` scripts rebuild them. Without the scan model the app returns clearly labelled placeholder results.
+
 ## Benchmark: does the graph beat vector RAG?
 
 [GraphRAG-Bench](https://github.com/GraphRAG-Bench/GraphRAG-Benchmark) (ICLR 2026), medical subset, commit `fdbab59`:
