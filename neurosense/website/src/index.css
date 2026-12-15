@@ -1,0 +1,180 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   REHABTWIN — DESIGN SYSTEM v4 · formal, minimal, monochrome
+   Instrument Serif (display) · Geist (text) · Geist Mono (labels)
+   Black-to-graphite gradient, hairline borders, one accent: white.
+   Legacy class names are kept so every page adopts the new look unchanged.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+:root {
+  --bg-root: #09090a;
+  --bg-card: rgba(255, 255, 255, 0.025);
+  --bg-card-hover: rgba(255, 255, 255, 0.045);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hover: rgba(255, 255, 255, 0.16);
+  --ink-1: #f4f4f5;
+  --ink-2: #a1a1aa;
+  --ink-3: #71717a;
+}
+
+@theme {
+  --color-background: #09090a;
+  --color-foreground: #ededee;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: "Instrument Serif", "Times New Roman", serif;
+  --font-heading: "Instrument Serif", "Times New Roman", serif;
+  --font-annotate: "Caveat", cursive;
+
+  /* Former brand accents (violet, indigo, purple, fuchsia, blue, cyan, sky) become a cool graphite scale, so the
+     whole app turns monochrome without touching page code. Status colours (red, amber, yellow, green) are untouched. */
+  --color-violet-50: #fafafa;  --color-violet-100: #f4f4f5; --color-violet-200: #e4e4e7; --color-violet-300: #d4d4d8;
+  --color-violet-400: #a1a1aa; --color-violet-500: #8b8b94; --color-violet-600: #52525b; --color-violet-700: #3f3f46;
+  --color-violet-800: #27272a; --color-violet-900: #18181b; --color-violet-950: #0c0c0e;
+  --color-indigo-50: #fafafa;  --color-indigo-100: #f4f4f5; --color-indigo-200: #e4e4e7; --color-indigo-300: #d4d4d8;
+  --color-indigo-400: #a1a1aa; --color-indigo-500: #8b8b94; --color-indigo-600: #52525b; --color-indigo-700: #3f3f46;
+  --color-indigo-800: #27272a; --color-indigo-900: #18181b; --color-indigo-950: #0c0c0e;
+  --color-purple-50: #fafafa;  --color-purple-100: #f4f4f5; --color-purple-200: #e4e4e7; --color-purple-300: #d4d4d8;
+  --color-purple-400: #a1a1aa; --color-purple-500: #8b8b94; --color-purple-600: #52525b; --color-purple-700: #3f3f46;
+  --color-purple-800: #27272a; --color-purple-900: #18181b; --color-purple-950: #0c0c0e;
+  --color-fuchsia-300: #d4d4d8; --color-fuchsia-400: #a1a1aa; --color-fuchsia-500: #8b8b94; --color-fuchsia-600: #52525b;
+  --color-blue-50: #fafafa;    --color-blue-100: #f4f4f5;   --color-blue-200: #e4e4e7;   --color-blue-300: #d4d4d8;
+  --color-blue-400: #b4b4bb;   --color-blue-500: #8b8b94;   --color-blue-600: #52525b;   --color-blue-700: #3f3f46;
+  --color-blue-800: #27272a;   --color-blue-900: #18181b;   --color-blue-950: #0c0c0e;
+  --color-cyan-300: #d4d4d8;   --color-cyan-400: #b4b4bb;   --color-cyan-500: #8b8b94;   --color-cyan-600: #52525b;
+  --color-sky-300: #d4d4d8;    --color-sky-400: #b4b4bb;    --color-sky-500: #8b8b94;
+}
+
+/* ─── Base ─────────────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.14) transparent; }
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+  color: var(--color-foreground);
+  background-color: var(--bg-root);
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -10%, rgba(255,255,255,0.075) 0%, transparent 65%),
+    linear-gradient(180deg, #09090a 0%, #0e0e10 45%, #141416 100%);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Display headings: Instrument Serif has one weight; never fake-bold it. */
+h1, h2 {
+  font-family: var(--font-serif);
+  font-weight: 400 !important;
+  letter-spacing: -0.015em;
+  color: var(--ink-1);
+}
+h3, h4 { letter-spacing: -0.01em; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+::selection { background: rgba(255,255,255,0.22); color: #fff; }
+:focus-visible { outline: 1.5px solid rgba(255,255,255,0.7); outline-offset: 2px; border-radius: 6px; }
+
+/* ─── Type helpers ─────────────────────────────────────────────────────── */
+.font-display { font-family: var(--font-serif); font-weight: 400; letter-spacing: -0.015em; }
+.font-annotate { font-family: var(--font-annotate); }
+.eyebrow {
+  font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--ink-3);
+}
+
+/* ─── Surfaces ─────────────────────────────────────────────────────────── */
+.liquid-glass, .glow-card, .card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0.015) 100%);
+  border: 1px solid var(--border);
+  position: relative;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.glow-card { border-radius: 1rem; overflow: hidden; }
+.glow-card:hover, .card-hover:hover { border-color: var(--border-hover); }
+.card-spotlight { position: relative; overflow: hidden; }
+
+/* ─── Text treatments (formerly gradients) ─────────────────────────────── */
+.text-gradient, .text-gradient-hero, .text-shimmer {
+  color: var(--ink-1); background: none; -webkit-text-fill-color: currentColor;
+}
+/* The accent word in a heading: serif italic, like an editorial pull. */
+.text-gradient-brand {
+  color: var(--ink-1); background: none; -webkit-text-fill-color: currentColor;
+  font-family: var(--font-serif); font-style: italic; font-weight: 400;
+}
+
+/* ─── Buttons ──────────────────────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.7rem 1.25rem; border-radius: 0.625rem;
+  font-weight: 500; font-size: 0.9rem; letter-spacing: -0.005em;
+  color: #0a0a0a; background: #f4f4f5;
+  border: 1px solid #f4f4f5; cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.4) inset, 0 8px 24px -12px rgba(255,255,255,0.35);
+  transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+.btn-primary:hover { background: #ffffff; transform: translateY(-1px); }
+.btn-primary:disabled { transform: none; }
+.btn-ghost {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  padding: 0.7rem 1.25rem; border-radius: 0.625rem; font-weight: 500; font-size: 0.9rem;
+  color: var(--ink-1); background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.btn-ghost:hover { background: rgba(255,255,255,0.06); border-color: var(--border-hover); }
+.gradient-border { border: 1px solid var(--border-hover) !important; }
+
+/* ─── Effects ──────────────────────────────────────────────────────────── */
+.ambient-glow { display: none; }
+.gradient-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1) 20%, rgba(255,255,255,0.1) 80%, transparent); }
+.scroll-progress { position: fixed; top: 0; left: 0; height: 1px; background: rgba(255,255,255,0.6); z-index: 9999; transform-origin: left; }
+.page-enter { animation: fade-up 0.45s cubic-bezier(0.16,1,0.3,1) both; }
+.hairline-grid {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+}
+
+/* ─── Motion (subtle; respects reduced motion) ─────────────────────────── */
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes gradient-shift { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes shimmer { 0% { background-position: -250% 0; } 100% { background-position: 250% 0; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes float-slow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes bounce-gentle { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes marquee-scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@keyframes pulse-dot { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+
+.animate-float { animation: float 5s ease-in-out infinite; }
+.animate-float-slow { animation: float-slow 9s ease-in-out infinite; }
+.animate-marquee { animation: marquee-scroll 30s linear infinite; }
+.animate-bounce-gentle { animation: bounce-gentle 2.4s ease-in-out infinite; }
+.animate-spin-slow { animation: spin-slow 14s linear infinite; }
+.reveal { animation: fade-up 0.7s cubic-bezier(0.16,1,0.3,1) both; }
+.reveal-1 { animation-delay: 0.06s; } .reveal-2 { animation-delay: 0.12s; } .reveal-3 { animation-delay: 0.18s; } .reveal-4 { animation-delay: 0.24s; }
+.live-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+
+/* ─── Scroll reveal (lib/useReveal.ts) ─────────────────────────────────── */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  filter: blur(4px);
+  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1), filter 0.6s ease;
+  transition-delay: var(--d, 0ms);
+}
+[data-reveal].is-in { opacity: 1; transform: none; filter: none; }
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
+}
