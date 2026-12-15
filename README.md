@@ -227,6 +227,18 @@ make test
 make hydradb-down          # always a 60 s graceful stop
 ```
 
+### Run the app
+
+The patient app is the NeuroSense web app. Its landing page has one **Start the app** button, which opens a guest
+session and goes straight to the exercises. It speaks 14 languages, and a pose done cleanly in two sessions in a row
+steps up to the next harder one. Its **Evidence plan** link opens the graph RAG plan.
+
+```bash
+cd neurosense && python -m uvicorn server:app --port 8000      # exercises, progress, scan, assistant API
+cd neurosense/website && npm ci && npm run dev                 # the app on http://localhost:5173
+python -m rehab.app                                            # evidence plan (graph RAG) on http://127.0.0.1:8765
+```
+
 ## Engineering notes (things we hit and how we handled them)
 
 - **HydraDB 0.5.0, local store, after a restart: every write fails** with `PutMode::Update not yet implemented by
