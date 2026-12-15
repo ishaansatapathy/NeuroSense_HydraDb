@@ -1,0 +1,119 @@
+{
+  "arch": "efficientnet_b0",
+  "n_classes": 3,
+  "class_to_idx": {
+    "Hemorrhagic Stroke": 0,
+    "Ischemic Stroke": 1,
+    "Normal": 2
+  },
+  "idx_to_class": {
+    "0": "Hemorrhagic Stroke",
+    "1": "Ischemic Stroke",
+    "2": "Normal"
+  },
+  "img_size": 256,
+  "classifier_dropout": 0.35,
+  "class_mode": "stroke3",
+  "version": "v5-seed2",
+  "best_epoch": 12,
+  "val_accuracy": 0.9516616314199395,
+  "val_f1_macro": 0.9353491176996416,
+  "test_acc": null,
+  "test_f1_macro": null,
+  "train_samples": 4644,
+  "val_samples": 993,
+  "test_samples": 994,
+  "class_counts": {
+    "Hemorrhagic Stroke": 754,
+    "Ischemic Stroke": 791,
+    "Normal": 3099
+  },
+  "training_timestamp": "2026-11-02 15:54:49",
+  "dataset": "Kaggle ozguraslank/brain-stroke-ct-dataset (Teknofest 2021), group-aware split",
+  "evaluation": {
+    "validation": {
+      "n": 993,
+      "accuracy": 0.9516616314199395,
+      "macro_f1": 0.9353491176996416,
+      "balanced_accuracy": 0.9099987430869784,
+      "per_class": {
+        "Hemorrhagic Stroke": {
+          "precision": 0.9864864864864865,
+          "recall": 0.9125,
+          "f1": 0.948051948051948,
+          "support": 160
+        },
+        "Ischemic Stroke": {
+          "precision": 0.9722222222222222,
+          "recall": 0.8235294117647058,
+          "f1": 0.89171974522293,
+          "support": 170
+        },
+        "Normal": {
+          "precision": 0.9400855920114123,
+          "recall": 0.9939668174962293,
+          "f1": 0.966275659824047,
+          "support": 663
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Hemorrhagic Stroke",
+          "Ischemic Stroke",
+          "Normal"
+        ],
+        "rows_true_cols_pred": [
+          [
+            146,
+            2,
+            12
+          ],
+          [
+            0,
+            140,
+            30
+          ],
+          [
+            2,
+            2,
+            659
+          ]
+        ]
+      },
+      "stroke_vs_normal": {
+        "sensitivity": 0.8727272727272727,
+        "specificity": 0.9939668174962293,
+        "missed_strokes": 42,
+        "false_alarms": 4
+      }
+    },
+    "test": null,
+    "external_test_stroke_vs_normal": null
+  },
+  "limitations": [
+    "Groups are inferred from image similarity, not patient IDs. Slices of the same patient far apart in the skull can still land in different splits, so test scores remain optimistic."
+  ],
+  "training_args": {
+    "name": "seed2",
+    "manifest": "data\\processed\\stroke_ct\\manifest.csv",
+    "arch": "efficientnet_b0",
+    "img_size": 256,
+    "epochs": 14,
+    "head_epochs": 2,
+    "batch_size": 32,
+    "lr_head": 0.001,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "dropout": 0.35,
+    "label_smoothing": 0.05,
+    "patience": 4,
+    "workers": 0,
+    "seed": 2,
+    "resume": false,
+    "no_pretrained": false,
+    "smoke": false,
+    "promote": false,
+    "skip_test": true
+  },
+  "seconds": 959
+}

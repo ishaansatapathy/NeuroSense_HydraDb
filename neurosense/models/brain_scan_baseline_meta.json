@@ -1,0 +1,384 @@
+{
+  "arch": "efficientnet_b0",
+  "n_classes": 3,
+  "class_to_idx": {
+    "Hemorrhagic Stroke": 0,
+    "Ischemic Stroke": 1,
+    "Normal": 2
+  },
+  "idx_to_class": {
+    "0": "Hemorrhagic Stroke",
+    "1": "Ischemic Stroke",
+    "2": "Normal"
+  },
+  "img_size": 256,
+  "classifier_dropout": 0.35,
+  "class_mode": "stroke3",
+  "version": "v5-baseline",
+  "best_epoch": 14,
+  "val_accuracy": 0.9496475327291037,
+  "val_f1_macro": 0.9306996168968924,
+  "test_acc": 0.9527162977867203,
+  "test_f1_macro": 0.9296742257519105,
+  "train_samples": 4644,
+  "val_samples": 993,
+  "test_samples": 994,
+  "class_counts": {
+    "Hemorrhagic Stroke": 754,
+    "Ischemic Stroke": 791,
+    "Normal": 3099
+  },
+  "training_timestamp": "2026-11-02 11:43:44",
+  "dataset": "Kaggle ozguraslank/brain-stroke-ct-dataset (Teknofest 2021), group-aware split",
+  "evaluation": {
+    "validation": {
+      "n": 993,
+      "accuracy": 0.9496475327291037,
+      "macro_f1": 0.9306996168968924,
+      "balanced_accuracy": 0.9119092508798392,
+      "per_class": {
+        "Hemorrhagic Stroke": {
+          "precision": 0.9864864864864865,
+          "recall": 0.9125,
+          "f1": 0.948051948051948,
+          "support": 160
+        },
+        "Ischemic Stroke": {
+          "precision": 0.922077922077922,
+          "recall": 0.8352941176470589,
+          "f1": 0.8765432098765432,
+          "support": 170
+        },
+        "Normal": {
+          "precision": 0.9479015918958031,
+          "recall": 0.9879336349924586,
+          "f1": 0.9675036927621861,
+          "support": 663
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Hemorrhagic Stroke",
+          "Ischemic Stroke",
+          "Normal"
+        ],
+        "rows_true_cols_pred": [
+          [
+            146,
+            4,
+            10
+          ],
+          [
+            2,
+            142,
+            26
+          ],
+          [
+            0,
+            8,
+            655
+          ]
+        ]
+      },
+      "stroke_vs_normal": {
+        "sensitivity": 0.8909090909090909,
+        "specificity": 0.9879336349924586,
+        "missed_strokes": 36,
+        "false_alarms": 8
+      }
+    },
+    "test": {
+      "n": 994,
+      "accuracy": 0.9527162977867203,
+      "macro_f1": 0.9296742257519105,
+      "balanced_accuracy": 0.912787594200537,
+      "per_class": {
+        "Hemorrhagic Stroke": {
+          "precision": 1.0,
+          "recall": 0.8819875776397516,
+          "f1": 0.9372937293729373,
+          "support": 161
+        },
+        "Ischemic Stroke": {
+          "precision": 0.8902439024390244,
+          "recall": 0.863905325443787,
+          "f1": 0.8768768768768769,
+          "support": 169
+        },
+        "Normal": {
+          "precision": 0.9578488372093024,
+          "recall": 0.9924698795180723,
+          "f1": 0.9748520710059172,
+          "support": 664
+        }
+      },
+      "confusion_matrix": {
+        "labels": [
+          "Hemorrhagic Stroke",
+          "Ischemic Stroke",
+          "Normal"
+        ],
+        "rows_true_cols_pred": [
+          [
+            142,
+            13,
+            6
+          ],
+          [
+            0,
+            146,
+            23
+          ],
+          [
+            0,
+            5,
+            659
+          ]
+        ]
+      },
+      "stroke_vs_normal": {
+        "sensitivity": 0.9121212121212121,
+        "specificity": 0.9924698795180723,
+        "missed_strokes": 29,
+        "false_alarms": 5
+      }
+    },
+    "external_test_stroke_vs_normal": {
+      "all": {
+        "n": 200,
+        "sensitivity": 0.8428571428571429,
+        "specificity": 0.9538461538461539,
+        "accuracy": 0.915
+      },
+      "not_near_duplicate": {
+        "n": 144,
+        "sensitivity": 0.8260869565217391,
+        "specificity": 0.9591836734693877,
+        "accuracy": 0.9166666666666666
+      }
+    }
+  },
+  "limitations": [
+    "Groups are inferred from image similarity, not patient IDs. Slices of the same patient far apart in the skull can still land in different splits, so test scores remain optimistic."
+  ],
+  "training_args": {
+    "name": "baseline",
+    "manifest": "data\\processed\\stroke_ct\\manifest.csv",
+    "arch": "efficientnet_b0",
+    "img_size": 256,
+    "epochs": 14,
+    "head_epochs": 2,
+    "batch_size": 32,
+    "lr_head": 0.001,
+    "lr": 0.0002,
+    "weight_decay": 0.01,
+    "dropout": 0.35,
+    "label_smoothing": 0.05,
+    "patience": 4,
+    "workers": 0,
+    "seed": 42,
+    "resume": false,
+    "no_pretrained": false,
+    "smoke": false,
+    "promote": false
+  },
+  "seconds": 974,
+  "calibration": {
+    "temperature": 0.6828,
+    "normal_threshold": 0.88,
+    "review_below": 0.8,
+    "rule": "p = softmax(logits / T). Normal if p[Normal] >= normal_threshold, else the likelier stroke type. Needs review if the chosen label's p < review_below. Threshold chosen on validation for the highest stroke sensitivity with specificity >= 0.95.",
+    "fitted_on": "validation",
+    "fitted_at": "2026-11-02T10:37:42+00:00",
+    "model_sha256": "d8750599842e717b198aa9cfd96faa567987bd8d6c9e62a1710a6eae88880050",
+    "validation": {
+      "before": {
+        "n": 993,
+        "accuracy": 0.9496,
+        "macro_f1": 0.9307,
+        "recall": {
+          "Hemorrhagic Stroke": 0.9125,
+          "Ischemic Stroke": 0.8353,
+          "Normal": 0.9879
+        },
+        "confusion": [
+          [
+            146,
+            4,
+            10
+          ],
+          [
+            2,
+            142,
+            26
+          ],
+          [
+            0,
+            8,
+            655
+          ]
+        ],
+        "stroke_sensitivity": 0.8909,
+        "specificity": 0.9879,
+        "missed_strokes": 36,
+        "false_alarms": 8,
+        "ece": 0.0693,
+        "review": {
+          "flagged_pct": 4.7331,
+          "errors_caught": 15,
+          "errors_total": 50,
+          "error_rate_flagged_pct": 31.9149,
+          "error_rate_unflagged_pct": 3.6998,
+          "missed_strokes_flagged": 8
+        }
+      },
+      "after": {
+        "n": 993,
+        "accuracy": 0.9406,
+        "macro_f1": 0.9229,
+        "recall": {
+          "Hemorrhagic Stroke": 0.95,
+          "Ischemic Stroke": 0.8765,
+          "Normal": 0.9548
+        },
+        "confusion": [
+          [
+            152,
+            4,
+            4
+          ],
+          [
+            2,
+            149,
+            19
+          ],
+          [
+            6,
+            24,
+            633
+          ]
+        ],
+        "stroke_sensitivity": 0.9303,
+        "specificity": 0.9548,
+        "missed_strokes": 23,
+        "false_alarms": 30,
+        "ece": 0.0156,
+        "review": {
+          "flagged_pct": 6.2437,
+          "errors_caught": 30,
+          "errors_total": 59,
+          "error_rate_flagged_pct": 48.3871,
+          "error_rate_unflagged_pct": 3.1149,
+          "missed_strokes_flagged": 0
+        }
+      }
+    },
+    "test": {
+      "before": {
+        "n": 994,
+        "accuracy": 0.9527,
+        "macro_f1": 0.9297,
+        "recall": {
+          "Hemorrhagic Stroke": 0.882,
+          "Ischemic Stroke": 0.8639,
+          "Normal": 0.9925
+        },
+        "confusion": [
+          [
+            142,
+            13,
+            6
+          ],
+          [
+            0,
+            146,
+            23
+          ],
+          [
+            0,
+            5,
+            659
+          ]
+        ],
+        "stroke_sensitivity": 0.9121,
+        "specificity": 0.9925,
+        "missed_strokes": 29,
+        "false_alarms": 5,
+        "ece": 0.0715,
+        "review": {
+          "flagged_pct": 4.829,
+          "errors_caught": 18,
+          "errors_total": 47,
+          "error_rate_flagged_pct": 37.5,
+          "error_rate_unflagged_pct": 3.0655,
+          "missed_strokes_flagged": 13
+        }
+      },
+      "after": {
+        "n": 994,
+        "accuracy": 0.9487,
+        "macro_f1": 0.9272,
+        "recall": {
+          "Hemorrhagic Stroke": 0.8882,
+          "Ischemic Stroke": 0.9527,
+          "Normal": 0.9623
+        },
+        "confusion": [
+          [
+            143,
+            15,
+            3
+          ],
+          [
+            0,
+            161,
+            8
+          ],
+          [
+            3,
+            22,
+            639
+          ]
+        ],
+        "stroke_sensitivity": 0.9667,
+        "specificity": 0.9623,
+        "missed_strokes": 11,
+        "false_alarms": 25,
+        "ece": 0.0146,
+        "review": {
+          "flagged_pct": 6.338,
+          "errors_caught": 27,
+          "errors_total": 51,
+          "error_rate_flagged_pct": 42.8571,
+          "error_rate_unflagged_pct": 2.5779,
+          "missed_strokes_flagged": 0
+        }
+      }
+    },
+    "external_stroke_vs_normal": {
+      "n": 200,
+      "strokes": 70,
+      "normals": 130,
+      "measured_with": "server inference (ml/brain_scan_pipeline.py)",
+      "before": {
+        "sensitivity": 0.843,
+        "specificity": 0.954,
+        "missed_strokes": 11,
+        "false_alarms": 6
+      },
+      "after": {
+        "sensitivity": 0.9,
+        "specificity": 0.915,
+        "missed_strokes": 7,
+        "false_alarms": 11,
+        "review_flagged_pct": 9.0,
+        "missed_strokes_flagged": 0
+      },
+      "after_excluding_near_duplicates": {
+        "n": 144,
+        "sensitivity": 0.87,
+        "specificity": 0.918
+      }
+    }
+  }
+}

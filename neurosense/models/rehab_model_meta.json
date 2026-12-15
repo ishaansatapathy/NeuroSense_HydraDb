@@ -1,0 +1,55 @@
+{
+  "plan_classifier": "rehab_plan_classifier.joblib",
+  "difficulty_classifier": "rehab_difficulty_classifier.joblib",
+  "plan_accuracy": 0.9933,
+  "plan_cv_accuracy": 0.8992,
+  "difficulty_accuracy": 0.9987,
+  "feature_cols": [
+    "stroke_type",
+    "brain_region",
+    "affected_side",
+    "current_difficulty",
+    "session_num",
+    "scan_confidence",
+    "lesion_coverage_pct",
+    "zones_affected",
+    "avg_severity",
+    "avg_match_pct",
+    "session_score",
+    "session_progress",
+    "damage_index",
+    "recovering"
+  ],
+  "plan_classes": [
+    "hemorrhagic_grasp",
+    "ischemic_motor",
+    "normal_mobility",
+    "region_deep",
+    "region_motor_frontal",
+    "region_occipital",
+    "region_parietal_sensory",
+    "uncertain_gentle"
+  ],
+  "difficulty_classes": [
+    "easy",
+    "hard",
+    "medium"
+  ],
+  "categorical_cols": [
+    "stroke_type",
+    "brain_region",
+    "affected_side",
+    "current_difficulty"
+  ],
+  "numeric_cols": [
+    "session_num",
+    "scan_confidence",
+    "lesion_coverage_pct",
+    "zones_affected",
+    "avg_severity",
+    "avg_match_pct",
+    "session_score"
+  ],
+  "evaluation": "held-out patients (group split)",
+  "real_sessions": 0
+}
