@@ -64,3 +64,8 @@ neurosense/01-hello.py
 !neurosense/models/rehab_difficulty_classifier.joblib
 # runtime audit logs written by the neurosense server
 neurosense/data/audit/
+# runtime data the neurosense server writes (consent records, live test sessions) and two mislabelled sweep files
+neurosense/data/consent/
+neurosense/data/sessions/f6eefc23bb06412f.json
+runs/retrieval_precise_dev.json
+runs/retrieval_vector_sent_rr_dev.json
