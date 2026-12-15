@@ -26,7 +26,7 @@ import GestureGlyph from '../components/GestureGlyph'
 import TargetPose from '../components/TargetPose'
 import ReferenceCapture from '../components/ReferenceCapture'
 import { useFrustrationDetection } from '../hooks/useFrustrationDetection'
-import { hasCompletedScan, loadScanSnapshot, canOpenSession, disarmSession } from '../lib/sessionGate'
+import { hasCompletedScan, loadScanSnapshot, isSessionArmed, armSession } from '../lib/sessionGate'
 import {
   GESTURE_LIST,
   VOICE_KEYS,
@@ -142,6 +142,8 @@ export default function Session() {
   const [carriedMoves, setCarriedMoves] = useState<MoveSuggestion[]>(() => loadNextMoves())
   const serverMovesRef = useRef<MoveSuggestion[] | null>(null)
   const [difficulty, setDifficulty] = useState<Difficulty>('medium')
+  /** True after a Start click; the plan and the setup screen load when it flips. */
+  const [armed, setArmed] = useState(() => isSessionArmed())
   /** Carried from the last session: eased poses and the difficulty decided when it ended. Wins over a fresh guess. */
   const [carried, setCarried] = useState<ProgressState | null>(null)
   /** Poses in today's plan that replaced a mastered one (progression ladder). */
@@ -303,10 +305,9 @@ export default function Session() {
   }, [])
 
   useEffect(() => {
-    // Strict gate: session opens ONLY when user has scanned AND explicitly
-    // clicked "Start Rehab Session" on the results page. Direct URL, navbar
-    // click, or returning after a tab reopen all show the "scan first" screen.
-    if (!canOpenSession()) {
+    // The session opens after an explicit Start click (the landing page's "Start the app" or the scan results' button).
+    // A scan is optional: without one the plan comes from the rule-based default and the patient's own progress.
+    if (!isSessionArmed()) {
       setSessionPhase('needs_scan')
       return
     }
@@ -316,10 +317,10 @@ export default function Session() {
       window.clearTimeout(toAnalyzing)
       window.clearTimeout(toSetup)
     }
-  }, [])
+  }, [armed])
 
   useEffect(() => {
-    if (!hasCompletedScan()) return // gated screen handles this case
+    if (!isSessionArmed()) return // gated screen handles this case
 
     getHandReference()
       .then(ref => {
@@ -474,7 +475,7 @@ export default function Session() {
     // `userEditedExercises` is intentionally not in deps: we only want the
     // plan fetched once per mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [armed])
 
   // Progression ladder: once both the plan and the streaks are in, mastered poses step up a rung. Idempotent.
   useEffect(() => {
@@ -906,8 +907,6 @@ export default function Session() {
     })
 
     const elapsed = Math.max(0, tt - tl)
-    // Session ended — require another Scan → Start click to re-arm.
-    disarmSession()
     setResult({
       total_score: sc,
       duration: elapsed,
@@ -1001,15 +1000,13 @@ export default function Session() {
   }, [sessionPhase, poseVerify.ready, applyCoach])
 
   const handleReset = () => {
-    // "New Session" from the complete screen: user must Scan → Start again,
-    // so fall back to the gated screen rather than re-entering setup directly.
-    disarmSession()
+    // "New Session" from the complete screen goes straight back to the setup screen, with the levelled-up plan.
     setSessionId(null)
     setResult(null)
     setScore(0)
     setTimeLeft(0)
     setMessage('')
-    setSessionPhase('needs_scan')
+    setSessionPhase('setup')
   }
 
   // ─── Gate / analyzing ─────────────────────────────
@@ -1022,57 +1019,35 @@ export default function Session() {
   }
 
   if (sessionPhase === 'needs_scan') {
+    // A plain start screen: one big button. A scan is optional and only tunes the plan.
     return (
-      <div className="min-h-screen bg-background text-foreground px-4 py-20 flex items-center justify-center relative overflow-hidden">
-        <div className="ambient-glow w-[500px] h-[500px] bg-violet-600/8 -top-32 -right-32" />
-        <div className="ambient-glow w-[400px] h-[400px] bg-blue-600/6 bottom-20 -left-32" style={{ animationDelay: '3s' }} />
-        <div className="relative z-10 max-w-md w-full">
-          <div className="liquid-glass rounded-3xl p-8 sm:p-10 border border-white/8 text-center">
-            <div className="w-20 h-20 mx-auto rounded-2xl bg-gradient-to-br from-violet-500/20 to-blue-500/15 border border-violet-500/25 flex items-center justify-center mb-6 animate-float">
-              <Brain className="w-10 h-10 text-violet-300" />
-            </div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-yellow-500/25 bg-yellow-500/10 text-xs text-yellow-300/90 mb-4">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-yellow-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-yellow-500" />
-              </span>
-              Scan required
-            </div>
-            <h1 className="text-3xl font-bold mb-3" style={{ fontFamily: 'var(--font-heading)', letterSpacing: '-0.03em' }}>
-              <span className="text-foreground">Go for a </span>
-              <span className="text-gradient-brand">scan first</span>
-            </h1>
-            <p className="text-foreground/55 leading-relaxed mb-8">
-              Sessions are tailored to your latest brain scan — pose selection, affected hand,
-              and difficulty all come from the scan analysis.
-              Upload a brain scan and we'll build your rehab plan.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3">
-              <button
-                onClick={() => navigate('/scan')}
-                className="group flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl font-semibold text-zinc-950 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_8px_30px_rgba(255,255,255,0.18)] relative overflow-hidden"
-                style={{ background: '#f4f4f5' }}
-              >
-                <div className="absolute inset-0 bg-gradient-to-r from-white/0 via-white/20 to-white/0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
-                <Brain className="w-5 h-5" />
-                Upload Brain Scan
-                <ArrowRight className="w-5 h-5" />
-              </button>
-              <button
-                onClick={() => navigate('/')}
-                className="px-6 py-3.5 rounded-xl font-semibold text-foreground/60 hover:text-foreground border border-white/10 hover:border-white/25 transition-all duration-200"
-              >
-                Back home
-              </button>
-            </div>
-          </div>
+      <div className="min-h-screen bg-black text-foreground px-5 py-20 flex items-center justify-center">
+        <div className="max-w-lg w-full">
+          <h1 className="text-4xl font-bold mb-4" style={{ fontFamily: 'var(--font-heading)', letterSpacing: '-0.035em' }}>
+            Ready for today's exercises?
+          </h1>
+          <p className="text-foreground/65 text-lg leading-relaxed mb-8">
+            Sit in front of the webcam with your hand in view. The voice tells you each pose; hold it until it is counted.
+          </p>
+          <button
+            onClick={() => { armSession(); setArmed(true) }}
+            className="w-full inline-flex items-center justify-between gap-3 px-6 min-h-17 text-lg font-bold text-black bg-[#f1efe9] hover:bg-[#b9a8ff] transition-colors"
+          >
+            Start exercises <ArrowRight className="w-5 h-5" aria-hidden />
+          </button>
+          <button
+            onClick={() => navigate('/scan')}
+            className="mt-3 w-full min-h-14 px-6 text-left text-foreground/70 hover:text-foreground border border-white/15 hover:border-white/40 transition-colors"
+          >
+            Add a brain scan (optional, makes the plan fit better)
+          </button>
         </div>
       </div>
     )
   }
 
   if (sessionPhase === 'analyzing' || sessionPhase === 'start_analyzing') {
-    const title = sessionPhase === 'analyzing' ? 'Analyzing your scan…' : 'Preparing your session…'
+    const title = sessionPhase === 'analyzing' && hasCompletedScan() ? 'Analyzing your scan…' : 'Preparing your session…'
     const sub =
       sessionPhase === 'analyzing'
         ? 'Matching scan findings to your hand exercises'
