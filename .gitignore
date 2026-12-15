@@ -67,5 +67,7 @@ neurosense/data/audit/
 # runtime data the neurosense server writes (consent records, live test sessions) and two mislabelled sweep files
 neurosense/data/consent/
 neurosense/data/sessions/f6eefc23bb06412f.json
+# new sessions stay local; the sample ones already in git are unaffected
+neurosense/data/sessions/*.json
 runs/retrieval_precise_dev.json
 runs/retrieval_vector_sent_rr_dev.json
