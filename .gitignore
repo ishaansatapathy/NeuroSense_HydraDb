@@ -57,3 +57,5 @@ neurosense/website/dist/
 # its UI logo and hero art are code assets, not patient images
 !neurosense/website/public/*.png
 !neurosense/website/src/assets/*.png
+neurosense/.vscode/
+neurosense/01-hello.py
