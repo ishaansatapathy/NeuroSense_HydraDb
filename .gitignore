@@ -62,3 +62,5 @@ neurosense/01-hello.py
 # the two small rehab models the server image copies (Dockerfile) stay in git
 !neurosense/models/rehab_plan_classifier.joblib
 !neurosense/models/rehab_difficulty_classifier.joblib
+# runtime audit logs written by the neurosense server
+neurosense/data/audit/
