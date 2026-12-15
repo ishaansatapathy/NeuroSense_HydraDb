@@ -1,25 +1,24 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, Languages, Brain } from 'lucide-react'
-import { hasCompletedScan } from '../lib/sessionGate'
 import { LANGUAGES, useI18n, type Lang } from '../lib/i18n'
 import PatientSwitcher from './PatientSwitcher'
 import UserMenu from './UserMenu'
 import { useAuth } from '../lib/auth'
 
+// Few, plain links: what a patient does most comes first. The scan is optional.
 const PAGE_LINKS = [
-  { label: 'Home', to: '/' },
+  { label: 'Exercises', to: '/session' },
+  { label: 'Progress', to: '/dashboard' },
+  { label: 'My plan', to: '/rehab' },
+  { label: 'Ask', to: '/assistant' },
   { label: 'Scan', to: '/scan' },
-  { label: 'Brain', to: '/brain' },
-  { label: 'Rehab Plan', to: '/rehab' },
-  { label: 'Session', to: '/session' },
-  { label: 'Dashboard', to: '/dashboard' },
-  { label: 'Assistant', to: '/assistant' },
 ]
+/** The evidence plan (graph RAG over the reports) runs as its own small app. */
+const EVIDENCE_URL = (import.meta.env.VITE_EVIDENCE_URL as string | undefined) ?? 'http://127.0.0.1:8765/#plan'
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
-  const [scanDone, setScanDone] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const location = useLocation()
   const { lang, setLang } = useI18n()
@@ -32,13 +31,6 @@ export default function Navbar() {
     window.addEventListener('scroll', handler, { passive: true })
     return () => window.removeEventListener('scroll', handler)
   }, [])
-
-  useEffect(() => {
-    const refresh = () => setScanDone(hasCompletedScan())
-    refresh()
-    window.addEventListener('nh-scan-saved', refresh)
-    return () => window.removeEventListener('nh-scan-saved', refresh)
-  }, [location.pathname])
 
   useEffect(() => {
     const id = requestAnimationFrame(() => setMobileOpen(false))
@@ -54,23 +46,21 @@ export default function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2.5 md:px-6">
-        <Link to="/" className="flex items-center gap-2" aria-label="RehabTwin home">
+        <Link to="/" className="flex items-center gap-2" aria-label="NeuroSense home">
           <span className="flex h-6 w-6 items-center justify-center rounded-md border border-white/15 bg-white/[0.04]">
             <Brain className="h-3.5 w-3.5 text-zinc-200" aria-hidden />
           </span>
-          <span className="font-display text-[1.3rem] leading-none text-zinc-100">RehabTwin</span>
+          <span className="font-display text-[1.3rem] leading-none text-zinc-100">NeuroSense</span>
         </Link>
 
         {/* Desktop links */}
         <div className="hidden items-center gap-1 md:flex">
           {links.map((link) => {
-            const needsScan = link.label === 'Session' || link.label === 'Rehab Plan'
             const active = location.pathname === link.to
             return (
               <Link
                 key={link.label}
                 to={link.to}
-                title={needsScan && !scanDone ? 'Upload a brain scan first' : undefined}
                 className={`relative whitespace-nowrap px-3 py-2 rounded-lg text-sm transition-all duration-300 xl:px-4 ${
                   active
                     ? 'font-semibold text-foreground bg-white/8'
@@ -78,15 +68,13 @@ export default function Navbar() {
                 }`}
               >
                 {link.label}
-                {needsScan && !scanDone && (
-                  <span className="ml-1.5 inline-block w-1.5 h-1.5 rounded-full bg-yellow-400/80" title="Scan required" />
-                )}
-                {active && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 rounded-full bg-gradient-to-r from-indigo-500 to-purple-500" />
-                )}
+                {active && <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-4 h-0.5 bg-[#b9a8ff]" />}
               </Link>
             )
           })}
+          <a href={EVIDENCE_URL} target="_blank" rel="noopener" className="whitespace-nowrap px-3 py-2 rounded-lg text-sm text-foreground/60 hover:text-foreground hover:bg-white/5 xl:px-4">
+            Evidence plan
+          </a>
         </div>
 
         <div className="flex items-center gap-3">
@@ -126,13 +114,11 @@ export default function Navbar() {
       >
         <div className="px-6 pb-6 space-y-1">
           {links.map((link) => {
-            const needsScan = link.label === 'Session' || link.label === 'Rehab Plan'
             const active = location.pathname === link.to
             return (
               <Link
                 key={link.label}
                 to={link.to}
-                title={needsScan && !scanDone ? 'Upload a brain scan first' : undefined}
                 className={`block px-4 py-3 rounded-xl text-sm transition-all duration-300 ${
                   active
                     ? 'font-semibold text-foreground bg-white/8'
@@ -140,22 +126,12 @@ export default function Navbar() {
                 }`}
               >
                 {link.label}
-                {needsScan && !scanDone && (
-                  <span className="ml-2 text-[10px] px-1.5 py-0.5 rounded-full border border-yellow-500/25 bg-yellow-500/10 text-yellow-300/80 align-middle">
-                    Scan first
-                  </span>
-                )}
               </Link>
             )
           })}
         </div>
       </div>
 
-      {/* Gradient bottom border */}
-      <div
-        className="mx-auto h-px w-full max-w-[calc(100%-3rem)] bg-gradient-to-r from-transparent via-purple-500/15 to-transparent md:max-w-[calc(100%-4rem)]"
-        aria-hidden
-      />
     </nav>
   )
 }
