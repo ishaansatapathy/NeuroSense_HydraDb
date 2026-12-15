@@ -1,0 +1,5 @@
+patient_id,session_num,stroke_type,brain_region,affected_side,scan_confidence,lesion_coverage_pct,zones_affected,avg_severity,current_difficulty,avg_match_pct,session_score,plan_id,next_difficulty,avg_frustration,logged_at
+default,1,Ischemic,Cortical / MCA territory (common for ischemia),Bilateral or midline — may affect both sides,0.9871,0.0,4,0.182,easy,0.0,0,region_deep,easy,0.031,2026-11-23T01:44:14.495261
+default,2,Ischemic,Cortical / MCA territory (common for ischemia),Right hemisphere — affects left side of body,0.9856,3.82,6,0.507,easy,0.225,1,region_deep,easy,0.061,2026-11-23T02:01:11.053217
+default,3,Hemorrhagic,Deep / basal ganglia (typical hemorrhage territory),Bilateral or midline — may affect both sides,0.6991,0.0,6,0.697,easy,0.404,2,region_deep,easy,0.142,2026-11-23T09:25:04.855797
+default,4,Hemorrhagic,Deep / basal ganglia (typical hemorrhage territory),Bilateral or midline — may affect both sides,0.6991,0.0,6,0.697,easy,0.566,3,region_deep,easy,0.186,2026-11-23T09:28:40.410510
