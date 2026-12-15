@@ -69,7 +69,9 @@ question ──► entities named in it + relations most similar to it (seeds)
 | `fusion_rrf` | **main graph arm:** reciprocal-rank fusion of the PageRank ranking and the dense sentence ranking |
 
 Tried on dev and dropped (numbers in `runs/`): cross-encoder reranking of chunks (`vector_rr`, `graph_rr`: it *lowered*
-answer accuracy), PPR over chunks (`hippo`), and a PPR settings sweep (no setting beat the defaults beyond noise).
+answer accuracy), PPR over chunks (`hippo`), a PPR settings sweep (no setting beat the defaults beyond noise), and
+extra PPR seeds from entities whose names embed close to the question (top 5/10/20: evidence recall moved within
+±1.7 points per type, Fact down, Complex and Creative up; dropped as noise).
 `fusion_rrf` was chosen on dev before the test run.
 
 See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `runs/graph_view.html`.
@@ -140,6 +142,21 @@ See the graph a question walks: `python -m ng.viz --id Medical-baed6d13` → `ru
   `runs/strict_stroke_sentunits_*`): cutting short cards into sentences separated a dose or a study from the
   exercise it belongs to. We then kept documents under 200 tokens whole (benchmark unaffected, its chunks are 512
   tokens) and reran on the same questions. The fix is principled, but it was made after seeing this result.
+
+  **Held-out check (the number to quote).** To remove that doubt we wrote a second set with new templates (97
+  questions, no overlap; `rehab/stroke_questions_holdout.json`, committed before its only run) and ran it once on
+  the final engine:
+
+  | Budget | Arm | One-hop | Multi-hop | **All** |
+  |---|---|---|---|---|
+  | 1,600 (app) | vector | 78.6 | 87.2 | **81.8** |
+  | 1,600 (app) | graph | 80.4 | 87.6 | **83.1** |
+  | 500 | vector | 79.4 | 83.4 | **80.9** |
+  | 500 | graph | 78.8 | 85.4 | **81.3** |
+
+  Graph +1.3 overall (CI [−1.7, +4.3]) and +0.5 on multi-hop (CI [−5.6, +6.9]): **a tie**. The +6.5 multi-hop lead
+  on the first set did not replicate on new questions. On the app's own data the graph engine is as accurate as
+  vector RAG, not better; what it adds there is the structure (paths, blocks, verification) the app is built on.
 - Not compared: Microsoft GraphRAG, LightRAG and others were not rerun here, and published numbers came from the
   pinned scorer that silently drops 8–13% of samples, so they are not comparable with these.
 

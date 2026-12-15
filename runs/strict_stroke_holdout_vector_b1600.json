@@ -1,0 +1,597 @@
+{
+ "summary": {
+  "Multi-hop": {
+   "n": 36,
+   "answer_correctness": 87.16
+  },
+  "One-hop": {
+   "n": 61,
+   "answer_correctness": 78.6
+  },
+  "failed": 0
+ },
+ "per_question": [
+  {
+   "id": "holdout-001",
+   "type": "One-hop",
+   "answer_correctness": 0.732913775710921,
+   "rouge": 0.6363636363636364
+  },
+  {
+   "id": "holdout-002",
+   "type": "One-hop",
+   "answer_correctness": 0.835417374375331,
+   "rouge": 0.6857142857142856
+  },
+  {
+   "id": "holdout-003",
+   "type": "One-hop",
+   "answer_correctness": 0.6031559476674879,
+   "rouge": 0.4
+  },
+  {
+   "id": "holdout-004",
+   "type": "One-hop",
+   "answer_correctness": 0.6450698736786196,
+   "rouge": 0.5116279069767442
+  },
+  {
+   "id": "holdout-005",
+   "type": "One-hop",
+   "answer_correctness": 0.4485622182719282,
+   "rouge": 0.5070422535211268
+  },
+  {
+   "id": "holdout-006",
+   "type": "One-hop",
+   "answer_correctness": 0.8437495958906085,
+   "rouge": 0.7659574468085107
+  },
+  {
+   "id": "holdout-007",
+   "type": "One-hop",
+   "answer_correctness": 0.8815417374234216,
+   "rouge": 0.6829268292682926
+  },
+  {
+   "id": "holdout-008",
+   "type": "One-hop",
+   "answer_correctness": 0.6619796751744002,
+   "rouge": 0.4745762711864407
+  },
+  {
+   "id": "holdout-009",
+   "type": "One-hop",
+   "answer_correctness": 0.8826537372832084,
+   "rouge": 0.7719298245614035
+  },
+  {
+   "id": "holdout-010",
+   "type": "One-hop",
+   "answer_correctness": 0.7326866865822019,
+   "rouge": 0.7017543859649124
+  },
+  {
+   "id": "holdout-011",
+   "type": "One-hop",
+   "answer_correctness": 0.8380140906004583,
+   "rouge": 0.6976744186046512
+  },
+  {
+   "id": "holdout-012",
+   "type": "One-hop",
+   "answer_correctness": 0.4396835650339718,
+   "rouge": 0.41269841269841273
+  },
+  {
+   "id": "holdout-013",
+   "type": "One-hop",
+   "answer_correctness": 0.8377207954406343,
+   "rouge": 0.7547169811320755
+  },
+  {
+   "id": "holdout-014",
+   "type": "One-hop",
+   "answer_correctness": 0.8779699849751872,
+   "rouge": 0.631578947368421
+  },
+  {
+   "id": "holdout-015",
+   "type": "One-hop",
+   "answer_correctness": 0.5261259258128723,
+   "rouge": 0.3611111111111111
+  },
+  {
+   "id": "holdout-016",
+   "type": "One-hop",
+   "answer_correctness": 0.8739052873118363,
+   "rouge": 0.5853658536585366
+  },
+  {
+   "id": "holdout-017",
+   "type": "One-hop",
+   "answer_correctness": 0.7257853590542074,
+   "rouge": 0.5106382978723404
+  },
+  {
+   "id": "holdout-018",
+   "type": "One-hop",
+   "answer_correctness": 0.7250939147571647,
+   "rouge": 0.4444444444444445
+  },
+  {
+   "id": "holdout-019",
+   "type": "One-hop",
+   "answer_correctness": 0.7256656983618691,
+   "rouge": 0.47619047619047616
+  },
+  {
+   "id": "holdout-020",
+   "type": "One-hop",
+   "answer_correctness": 0.6668604434330989,
+   "rouge": 0.5352112676056338
+  },
+  {
+   "id": "holdout-021",
+   "type": "One-hop",
+   "answer_correctness": 0.4480748638359055,
+   "rouge": 0.44117647058823534
+  },
+  {
+   "id": "holdout-022",
+   "type": "One-hop",
+   "answer_correctness": 0.9856941969120334,
+   "rouge": 0.5454545454545455
+  },
+  {
+   "id": "holdout-023",
+   "type": "One-hop",
+   "answer_correctness": 0.732930987830267,
+   "rouge": 0.5454545454545455
+  },
+  {
+   "id": "holdout-024",
+   "type": "One-hop",
+   "answer_correctness": 0.9891907056509113,
+   "rouge": 0.5454545454545455
+  },
+  {
+   "id": "holdout-025",
+   "type": "One-hop",
+   "answer_correctness": 0.736032516525309,
+   "rouge": 0.5217391304347826
+  },
+  {
+   "id": "holdout-026",
+   "type": "One-hop",
+   "answer_correctness": 0.984147930227413,
+   "rouge": 0.5925925925925926
+  },
+  {
+   "id": "holdout-027",
+   "type": "One-hop",
+   "answer_correctness": 0.9891065339505665,
+   "rouge": 0.5925925925925926
+  },
+  {
+   "id": "holdout-028",
+   "type": "One-hop",
+   "answer_correctness": 0.7331428146377379,
+   "rouge": 0.5833333333333334
+  },
+  {
+   "id": "holdout-029",
+   "type": "One-hop",
+   "answer_correctness": 0.9909084608912337,
+   "rouge": 0.5833333333333334
+  },
+  {
+   "id": "holdout-030",
+   "type": "One-hop",
+   "answer_correctness": 0.736050450672572,
+   "rouge": 0.6875000000000001
+  },
+  {
+   "id": "holdout-031",
+   "type": "One-hop",
+   "answer_correctness": 0.735147196773758,
+   "rouge": 0.7058823529411765
+  },
+  {
+   "id": "holdout-032",
+   "type": "One-hop",
+   "answer_correctness": 0.9913701168184484,
+   "rouge": 0.5454545454545455
+  },
+  {
+   "id": "holdout-033",
+   "type": "One-hop",
+   "answer_correctness": 0.9870532190474144,
+   "rouge": 0.5454545454545455
+  },
+  {
+   "id": "holdout-034",
+   "type": "One-hop",
+   "answer_correctness": 0.988058064754002,
+   "rouge": 0.6206896551724139
+  },
+  {
+   "id": "holdout-035",
+   "type": "One-hop",
+   "answer_correctness": 0.9872590130861462,
+   "rouge": 0.5454545454545455
+  },
+  {
+   "id": "holdout-036",
+   "type": "One-hop",
+   "answer_correctness": 0.984376027004731,
+   "rouge": 0.5925925925925926
+  },
+  {
+   "id": "holdout-037",
+   "type": "One-hop",
+   "answer_correctness": 0.986156567545168,
+   "rouge": 0.4761904761904762
+  },
+  {
+   "id": "holdout-038",
+   "type": "One-hop",
+   "answer_correctness": 0.7358047808920235,
+   "rouge": 0.5
+  },
+  {
+   "id": "holdout-039",
+   "type": "One-hop",
+   "answer_correctness": 0.9848499995944595,
+   "rouge": 0.5217391304347826
+  },
+  {
+   "id": "holdout-040",
+   "type": "One-hop",
+   "answer_correctness": 0.6142242852512094,
+   "rouge": 0.7111111111111111
+  },
+  {
+   "id": "holdout-041",
+   "type": "One-hop",
+   "answer_correctness": 0.5426082254987972,
+   "rouge": 0.742857142857143
+  },
+  {
+   "id": "holdout-042",
+   "type": "One-hop",
+   "answer_correctness": 0.992677485055677,
+   "rouge": 0.7058823529411764
+  },
+  {
+   "id": "holdout-043",
+   "type": "One-hop",
+   "answer_correctness": 0.8371703697054924,
+   "rouge": 0.7894736842105262
+  },
+  {
+   "id": "holdout-044",
+   "type": "One-hop",
+   "answer_correctness": 0.9864396238656717,
+   "rouge": 0.75
+  },
+  {
+   "id": "holdout-045",
+   "type": "One-hop",
+   "answer_correctness": 0.8431299185984854,
+   "rouge": 0.6666666666666667
+  },
+  {
+   "id": "holdout-046",
+   "type": "One-hop",
+   "answer_correctness": 0.6151970466598604,
+   "rouge": 0.7777777777777777
+  },
+  {
+   "id": "holdout-047",
+   "type": "One-hop",
+   "answer_correctness": 0.844082113497891,
+   "rouge": 0.8205128205128205
+  },
+  {
+   "id": "holdout-048",
+   "type": "One-hop",
+   "answer_correctness": 0.8384661511488808,
+   "rouge": 0.7878787878787877
+  },
+  {
+   "id": "holdout-049",
+   "type": "One-hop",
+   "answer_correctness": 0.6155292473982218,
+   "rouge": 0.7999999999999999
+  },
+  {
+   "id": "holdout-050",
+   "type": "One-hop",
+   "answer_correctness": 0.8406230303370625,
+   "rouge": 0.7272727272727274
+  },
+  {
+   "id": "holdout-051",
+   "type": "One-hop",
+   "answer_correctness": 0.9940553279426292,
+   "rouge": 0.7727272727272727
+  },
+  {
+   "id": "holdout-052",
+   "type": "One-hop",
+   "answer_correctness": 0.6130974556359359,
+   "rouge": 0.7222222222222222
+  },
+  {
+   "id": "holdout-053",
+   "type": "One-hop",
+   "answer_correctness": 0.997515658865582,
+   "rouge": 0.7692307692307693
+  },
+  {
+   "id": "holdout-054",
+   "type": "One-hop",
+   "answer_correctness": 0.7396954023999629,
+   "rouge": 0.72
+  },
+  {
+   "id": "holdout-055",
+   "type": "One-hop",
+   "answer_correctness": 0.5386052602047686,
+   "rouge": 0.6666666666666666
+  },
+  {
+   "id": "holdout-056",
+   "type": "One-hop",
+   "answer_correctness": 0.8313355641265001,
+   "rouge": 0.6857142857142857
+  },
+  {
+   "id": "holdout-057",
+   "type": "One-hop",
+   "answer_correctness": 0.5409085331854369,
+   "rouge": 0.6842105263157896
+  },
+  {
+   "id": "holdout-058",
+   "type": "One-hop",
+   "answer_correctness": 0.8373091943413715,
+   "rouge": 0.7878787878787877
+  },
+  {
+   "id": "holdout-059",
+   "type": "One-hop",
+   "answer_correctness": 0.6139921475405865,
+   "rouge": 0.6875000000000001
+  },
+  {
+   "id": "holdout-060",
+   "type": "One-hop",
+   "answer_correctness": 0.8439181593505782,
+   "rouge": 0.7450980392156864
+  },
+  {
+   "id": "holdout-061",
+   "type": "One-hop",
+   "answer_correctness": 0.6125150635437092,
+   "rouge": 0.6976744186046512
+  },
+  {
+   "id": "holdout-062",
+   "type": "Multi-hop",
+   "answer_correctness": 0.6547109352562338,
+   "rouge": 0.4482758620689656
+  },
+  {
+   "id": "holdout-063",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9792758151486254,
+   "rouge": 0.6111111111111112
+  },
+  {
+   "id": "holdout-064",
+   "type": "Multi-hop",
+   "answer_correctness": 0.8738112602456126,
+   "rouge": 0.5
+  },
+  {
+   "id": "holdout-065",
+   "type": "Multi-hop",
+   "answer_correctness": 0.7329145893000414,
+   "rouge": 0.7096774193548387
+  },
+  {
+   "id": "holdout-066",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9863512429021215,
+   "rouge": 0.5904761904761905
+  },
+  {
+   "id": "holdout-067",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9767823663939649,
+   "rouge": 0.5405405405405405
+  },
+  {
+   "id": "holdout-068",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9775630862465978,
+   "rouge": 0.5625000000000001
+  },
+  {
+   "id": "holdout-069",
+   "type": "Multi-hop",
+   "answer_correctness": 0.977518768694613,
+   "rouge": 0.5238095238095238
+  },
+  {
+   "id": "holdout-070",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9798829189094203,
+   "rouge": 0.5365853658536586
+  },
+  {
+   "id": "holdout-071",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9725274630078514,
+   "rouge": 0.6206896551724138
+  },
+  {
+   "id": "holdout-072",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9770738142134686,
+   "rouge": 0.5483870967741935
+  },
+  {
+   "id": "holdout-073",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9797535180750093,
+   "rouge": 0.6666666666666666
+  },
+  {
+   "id": "holdout-074",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9836508558912098,
+   "rouge": 0.6
+  },
+  {
+   "id": "holdout-075",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9850919374984475,
+   "rouge": 0.7169811320754719
+  },
+  {
+   "id": "holdout-076",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9825136562354967,
+   "rouge": 0.7142857142857142
+  },
+  {
+   "id": "holdout-077",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9821727683224721,
+   "rouge": 0.7843137254901961
+  },
+  {
+   "id": "holdout-078",
+   "type": "Multi-hop",
+   "answer_correctness": 0.981036797390355,
+   "rouge": 0.7843137254901961
+  },
+  {
+   "id": "holdout-079",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9807784541484824,
+   "rouge": 0.7999999999999999
+  },
+  {
+   "id": "holdout-080",
+   "type": "Multi-hop",
+   "answer_correctness": 0.991655002981962,
+   "rouge": 0.45454545454545453
+  },
+  {
+   "id": "holdout-081",
+   "type": "Multi-hop",
+   "answer_correctness": 0.992170604993226,
+   "rouge": 0.5
+  },
+  {
+   "id": "holdout-082",
+   "type": "Multi-hop",
+   "answer_correctness": 0.6648058681189053,
+   "rouge": 0.456140350877193
+  },
+  {
+   "id": "holdout-083",
+   "type": "Multi-hop",
+   "answer_correctness": 0.7391377613141711,
+   "rouge": 0.4444444444444445
+  },
+  {
+   "id": "holdout-084",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9925949027365195,
+   "rouge": 0.6176470588235294
+  },
+  {
+   "id": "holdout-085",
+   "type": "Multi-hop",
+   "answer_correctness": 0.74073807248897,
+   "rouge": 0.5161290322580646
+  },
+  {
+   "id": "holdout-086",
+   "type": "Multi-hop",
+   "answer_correctness": 0.997664914829231,
+   "rouge": 0.619047619047619
+  },
+  {
+   "id": "holdout-087",
+   "type": "Multi-hop",
+   "answer_correctness": 0.8793748591745933,
+   "rouge": 0.4719101123595506
+  },
+  {
+   "id": "holdout-088",
+   "type": "Multi-hop",
+   "answer_correctness": 0.8256334809409085,
+   "rouge": 0.3980582524271845
+  },
+  {
+   "id": "holdout-089",
+   "type": "Multi-hop",
+   "answer_correctness": 0.22017607453725907,
+   "rouge": 0.14285714285714285
+  },
+  {
+   "id": "holdout-090",
+   "type": "Multi-hop",
+   "answer_correctness": 0.5658002487689122,
+   "rouge": 0.17391304347826086
+  },
+  {
+   "id": "holdout-091",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9930800683572973,
+   "rouge": 0.6666666666666665
+  },
+  {
+   "id": "holdout-092",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9923998510229972,
+   "rouge": 0.6153846153846153
+  },
+  {
+   "id": "holdout-093",
+   "type": "Multi-hop",
+   "answer_correctness": 0.23174212803949856,
+   "rouge": 0.20512820512820515
+  },
+  {
+   "id": "holdout-094",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9934264873741263,
+   "rouge": 0.4444444444444445
+  },
+  {
+   "id": "holdout-095",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9902111516552947,
+   "rouge": 0.5625
+  },
+  {
+   "id": "holdout-096",
+   "type": "Multi-hop",
+   "answer_correctness": 0.9944101995159844,
+   "rouge": 0.606060606060606
+  },
+  {
+   "id": "holdout-097",
+   "type": "Multi-hop",
+   "answer_correctness": 0.6085289709312256,
+   "rouge": 0.4864864864864865
+  }
+ ]
+}

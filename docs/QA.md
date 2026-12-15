@@ -11,10 +11,11 @@ engine code then runs on stroke data in the app. We never claim a stroke accurac
 carries over, we also ran a self-made stroke check on the app's own data, and we label it as self-made.
 
 **And on stroke data?**
-94 questions generated from the rehab knowledge base by fixed templates. Where the answer needs links between cards
-(multi-hop, 33 questions) the graph is ahead: +6.5 (CI [+0.5, +13.1]). Where the answer is on one card it ties.
-Overall +1.7, not significant. Our first run lost (−2.5): cutting short cards into sentences broke them. We fixed
-that (short documents stay whole) and reran on the same questions, and we say so: the fix came after the result.
+A tie. On a held-out set (97 questions from templates written and committed before the run, run once) the graph
+scores 83.1 vs 81.8 for vector RAG, +1.3 with a CI that crosses 0. Our first, smaller set showed a multi-hop lead of
++6.5, but only after a fix we made on seeing its first run (−2.5: cutting short cards into sentences broke them), and
+that lead did not replicate. So: the graph engine is as accurate as vector RAG on stroke data; the app relies on the
+graph for what similarity search cannot give, namely the safety blocks, the evidence paths and the answer check.
 
 **Is the comparison fair?**
 Both arms get the same documents, questions, answer model (gpt-4o-mini, temperature 0), prompt, 2,000-token context
