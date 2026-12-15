@@ -7,12 +7,19 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="static/style.css">
+<!-- under /evidence/ this page is one screen of the NeuroSense app: its own intro goes, the app's links come in -->
+<script>if (location.pathname.startsWith("/evidence/")) document.documentElement.classList.add("in-app");</script>
 </head>
 <body>
 <header class="bar">
   <a class="brand" href="#top">NeuroSense</a>
-  <nav class="cells" aria-label="Page">
+  <nav class="cells app-nav" aria-label="NeuroSense">
+    <a href="/dashboard">Progress</a>
+    <a href="/rehab">My plan</a>
+    <a href="/session" class="cell-cta">Back to exercises</a>
+  </nav>
+  <nav class="cells page-nav" aria-label="Page">
     <a href="#how">How it works</a>
     <a href="#app" class="cell-cta">Open the app <span aria-hidden="true">+</span></a>
   </nav>
@@ -177,7 +184,7 @@
   <p>A draft for a physiotherapist to review. Not a diagnosis, not medical advice, not clinically validated.</p>
   <p class="foot-mark" aria-hidden="true">NeuroSense</p>
 </footer>
-<script src="/static/vendor/lenis.min.js"></script>
-<script type="module" src="/static/app.js"></script>
+<script src="static/vendor/lenis.min.js"></script>
+<script type="module" src="static/app.js"></script>
 </body>
 </html>

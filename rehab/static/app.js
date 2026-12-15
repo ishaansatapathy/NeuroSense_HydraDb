@@ -4,8 +4,9 @@ import { FilesetResolver, FaceLandmarker, HandLandmarker } from "https://cdn.jsd
 
 const $ = (s) => document.querySelector(s);
 const state = { pid: "demo", baseline: {}, answers: {}, face: null, hand: null, stream: null };
+// relative to the page, so the app works at / on its own and at /evidence/ inside the NeuroSense app
 const api = async (path, opts = {}) => {
-  const r = await fetch(path, { headers: { "Content-Type": "application/json" }, ...opts });
+  const r = await fetch(path.slice(1), { headers: { "Content-Type": "application/json" }, ...opts });
   if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
   return r.json();
 };
@@ -15,6 +16,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- scrolling: Lenis smooth scroll, a light drift on the hero frames, reveals as sections arrive ----------
 document.documentElement.classList.add("js");
+const inApp = document.documentElement.classList.contains("in-app");
+if (inApp) $(".brand").setAttribute("href", "/");
 const calmMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const lenis = !calmMotion && globalThis.Lenis ? new globalThis.Lenis({ lerp: 0.11, wheelMultiplier: 0.9 }) : null;
 if (lenis) {
@@ -91,7 +94,7 @@ $("#ocrBtn").onclick = async () => {
   if (!$("#ocrOk").checked) return alert("Tick the consent box first: the photo is sent to the OpenAI API.");
   const fd = new FormData(); fd.append("file", f);
   $("#ocrBtn").disabled = true;
-  const r = await fetch("/api/ocr", { method: "POST", body: fd }).then((x) => x.json());
+  const r = await fetch("api/ocr", { method: "POST", body: fd }).then((x) => x.json());
   $("#rText").value = r.draft || ""; $("#ocrBtn").disabled = false;
 };
 $("#saveReport").onclick = async () => {
@@ -316,6 +319,7 @@ async function makePlan() {
           <button id="askBtn" class="btn primary">Ask</button></div><div id="askOut" aria-live="polite"></div></section>
       </div>
     </div>
+    ${inApp && p.plan.length ? '<a class="btn solid big" href="/session">Start the exercises <span aria-hidden="true">+</span></a>' : ""}
     <p class="note">${esc(p.disclaimer)}</p>`;
   $("#askBtn").onclick = askWhy;
   $("#q").onkeydown = (e) => { if (e.key === "Enter") askWhy(); };

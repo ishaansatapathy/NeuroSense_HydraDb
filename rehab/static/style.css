@@ -30,6 +30,8 @@ a { color: inherit; }
   height: var(--tap); background: var(--bg); border-bottom: 1px solid var(--line); }
 .brand { display: flex; align-items: center; padding: 0 var(--pad); font: 800 1.15rem var(--display); letter-spacing: -0.03em; text-decoration: none; }
 .cells { display: flex; }
+.app-nav, .in-app .page-nav, .in-app .hero, .in-app .how { display: none; }
+.in-app .app-nav { display: flex; }
 .cells a { display: flex; align-items: center; gap: 18px; padding: 0 22px; border-left: 1px solid var(--line); text-decoration: none;
   font-size: .95rem; transition: background-color .35s var(--ease), color .35s var(--ease); }
 .cells .cell-cta { background: var(--fg); color: #000; font-weight: 700; }
@@ -168,7 +170,7 @@ input[type=checkbox] { width: 28px; height: 28px; min-height: 0; accent-color: v
 /* why the first exercise: a row of frames, report to study */
 .why { margin: 0 0 56px; }
 .why h3 { font-size: clamp(1.5rem, 2.8vw, 2.3rem); letter-spacing: -0.035em; max-width: 28ch; margin-bottom: 20px; }
-.path-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); gap: 14px; overflow-x: auto; padding-bottom: 6px; }
+.path-row { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(200px, 1fr); gap: 14px; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; }
 .node { position: relative; padding: 16px 16px 40px; background: var(--panel); border: 1px solid var(--line-2); }
 .node small { display: block; color: var(--mute); font-size: .82rem; margin-bottom: 8px; }
 .node strong { display: block; font: 700 1.2rem/1.15 var(--display); letter-spacing: -0.02em; color: var(--fg); }
