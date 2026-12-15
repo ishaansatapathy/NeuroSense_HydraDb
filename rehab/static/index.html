@@ -6,28 +6,79 @@
 <title>NeuroSense: a stroke rehab plan with the reason behind every exercise</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Schibsted+Grotesk:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-<header class="hero">
-  <div class="hero-in">
-    <p class="brand">NeuroSense</p>
-    <h1>Your rehab plan, with the reason behind every exercise.</h1>
-    <p class="lede">Your reports and a short webcam test become a plan for your hand, arm and face. Each exercise shows the
-      line in your report and the study that put it there.</p>
-    <ol class="chain" aria-label="An example of the reason behind one exercise">
-      <li><small>From the MRI report</small>Infarct in the right internal capsule</li>
-      <li><small>Which weakens</small>Opening the left hand</li>
-      <li><small>So the plan has</small>Open hand wide, 2 × 5</li>
-      <li><small>Because of</small>The GRASP trial, 2009</li>
-    </ol>
-    <a class="btn light" href="#app">Start with the reports</a>
-  </div>
+<header class="bar">
+  <a class="brand" href="#top">NeuroSense</a>
+  <nav class="cells" aria-label="Page">
+    <a href="#how">How it works</a>
+    <a href="#app" class="cell-cta">Open the app <span aria-hidden="true">+</span></a>
+  </nav>
 </header>
 
+<section class="hero" id="top">
+  <!-- the frames are real pieces of one plan: a report line, the webcam test, a measurement, a study, a rule, the graph -->
+  <div class="frames" aria-hidden="true">
+    <figure class="frame f1" data-speed="0.10" style="--d:0">
+      <blockquote>“Restricted diffusion in the right fronto-parietal region and right internal capsule.”</blockquote>
+      <figcaption class="tag">MRI brain report, day 0</figcaption>
+    </figure>
+    <figure class="frame f2 scan" data-speed="-0.06" style="--d:1">
+      <svg viewBox="0 0 120 140" class="hand">
+        <g class="bones"><path d="M60 128 L40 104 L30 84 L24 66 L20 50 M60 128 L52 90 L50 62 L49 42 L48 26 M60 128 L64 88 L66 58 L67 36 L68 18 M60 128 L74 92 L80 66 L84 48 L87 34 M60 128 L82 100 L92 82 L98 70 L103 60"/></g>
+        <g class="joints"><circle cx="60" cy="128" r="3"/><circle cx="40" cy="104" r="2.4"/><circle cx="30" cy="84" r="2.4"/><circle cx="24" cy="66" r="2.4"/><circle cx="20" cy="50" r="2.4"/><circle cx="52" cy="90" r="2.4"/><circle cx="50" cy="62" r="2.4"/><circle cx="49" cy="42" r="2.4"/><circle cx="48" cy="26" r="2.4"/><circle cx="64" cy="88" r="2.4"/><circle cx="66" cy="58" r="2.4"/><circle cx="67" cy="36" r="2.4"/><circle cx="68" cy="18" r="2.4"/><circle cx="74" cy="92" r="2.4"/><circle cx="80" cy="66" r="2.4"/><circle cx="84" cy="48" r="2.4"/><circle cx="87" cy="34" r="2.4"/><circle cx="82" cy="100" r="2.4"/><circle cx="92" cy="82" r="2.4"/><circle cx="98" cy="70" r="2.4"/><circle cx="103" cy="60" r="2.4"/></g>
+      </svg>
+      <figcaption class="tag">Hand test, webcam</figcaption>
+    </figure>
+    <figure class="frame f3" data-speed="0.16" style="--d:2">
+      <b class="num">0.62</b><span class="meter"><i style="width:62%"></i></span>
+      <p>Hand opening, weaker side against the stronger side. 1.0 is equal.</p>
+      <figcaption class="tag">Example measurement</figcaption>
+    </figure>
+    <figure class="frame f4" data-speed="-0.12" style="--d:3">
+      <p class="study">GRASP programme, Harris et al., <i>Stroke</i> 2009</p>
+      <p>Randomised trial, 103 people. A graded arm programme added to inpatient care improved arm function.</p>
+      <figcaption class="tag">Evidence</figcaption>
+    </figure>
+    <figure class="frame f5" data-speed="0.08" style="--d:4">
+      <p><span class="stop-dot"></span>Fall risk. Seated exercises only.</p>
+      <figcaption class="tag">Safety rule</figcaption>
+    </figure>
+    <figure class="frame f6" data-speed="-0.09" style="--d:5">
+      <svg viewBox="0 0 220 96" class="mini-graph">
+        <path d="M30 48 H80 M110 48 H160 M175 40 L200 18 M175 56 L200 78"/>
+        <rect x="6" y="36" width="48" height="24"/><rect x="80" y="36" width="30" height="24"/><rect x="160" y="36" width="24" height="24"/>
+        <circle cx="204" cy="14" r="9"/><circle cx="204" cy="82" r="9"/>
+      </svg>
+      <figcaption class="tag">Patient graph in HydraDB</figcaption>
+    </figure>
+  </div>
+
+  <div class="hero-text">
+    <h1>Your rehab plan, with the reason behind every exercise.</h1>
+    <p class="lede">Your reports and a short webcam test become a plan for your hand, arm and face. Each exercise shows
+      the line in your report and the study that put it there.</p>
+    <a class="btn solid big" href="#app">Start with the reports <span aria-hidden="true">+</span></a>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <p class="statement" data-reveal>Every exercise in the plan traces back to <mark class="hl lilac">a line in your report</mark>,
+    <mark class="hl sand">a number from the camera</mark> or <mark class="hl paper">a published study</mark>.</p>
+  <div class="cols">
+    <div data-reveal style="--d:0"><h3>Read from the reports</h3><p>MRI, discharge and physio notes go into the
+      patient's own space in HydraDB. Names and phone numbers are masked first.</p></div>
+    <div data-reveal style="--d:1"><h3>Measured by the webcam</h3><p>A 15-second face test and a 20-second hand test
+      compare the weaker side with the stronger one. The video never leaves the device.</p></div>
+    <div data-reveal style="--d:2"><h3>Checked before it is shown</h3><p>Safety rules run before any suggestion. When
+      you ask why, every sentence of the answer is checked against the source it cites.</p></div>
+  </div>
+</section>
+
 <nav class="steps" id="app" aria-label="Steps">
-  <button data-step="1" class="on"><b>1</b> Reports</button>
+  <button data-step="1" class="on" aria-current="step"><b>1</b> Reports</button>
   <button data-step="2"><b>2</b> Safety check</button>
   <button data-step="3"><b>3</b> Camera test</button>
   <button data-step="4"><b>4</b> Plan</button>
@@ -45,7 +96,7 @@
     <p id="ingestOut" class="status" aria-live="polite"></p>
     <p class="note">Each report is stored in this patient's own space in HydraDB, dated, with phone and ID numbers masked
       first. Deleting the patient deletes that space.</p>
-    <div id="reports" class="reports"></div>
+    <div id="reports" class="timeline"></div>
     <details class="upload">
       <summary>Add a report</summary>
       <div class="row"><input id="newPid" placeholder="New patient id, e.g. p001" aria-label="patient id">
@@ -57,9 +108,9 @@
         <button id="ocrBtn" class="btn">Read the photo</button>
       </div>
       <textarea id="rText" rows="6" placeholder="Report text. Remove names and ID numbers before saving."></textarea>
-      <button id="saveReport" class="btn primary">Save report</button>
+      <button id="saveReport" class="btn solid">Save report</button>
     </details>
-    <button class="btn primary big next" data-go="2">Next: safety check</button>
+    <button class="btn solid big next" data-go="2">Next: safety check <span aria-hidden="true">+</span></button>
   </section>
 
   <!-- 2 safety -->
@@ -78,7 +129,7 @@
       <label><input type="checkbox" id="qShoulder"> My shoulder hurts</label>
       <label><input type="checkbox" id="qDizzy"> I feel dizzy</label>
     </div>
-    <button id="safetyNext" class="btn primary big">Continue</button>
+    <button id="safetyNext" class="btn solid big">Continue <span aria-hidden="true">+</span></button>
     <div id="emergency" class="emergency" hidden role="alert">
       <h2>Stop. This may be a new stroke.</h2>
       <p>Call 108 now (India's emergency number). Note the time the signs started.</p>
@@ -86,7 +137,7 @@
     </div>
   </section>
 
-  <!-- 3 camera -->
+  <!-- 3 camera: nothing on this step moves except the person -->
   <section id="step3" class="step calm">
     <h2>Camera test</h2>
     <div class="cam-wrap">
@@ -95,8 +146,8 @@
       <div id="prompt" class="prompt">The camera is off</div>
     </div>
     <div class="row">
-      <button id="faceTest" class="btn primary big">Face test, 15 s</button>
-      <button id="handTest" class="btn primary big">Hand test, 2 × 10 s</button>
+      <button id="faceTest" class="btn solid big">Face test, 15 s</button>
+      <button id="handTest" class="btn solid big">Hand test, 2 × 10 s</button>
       <button id="skipCam" class="btn big">Skip, use the reports only</button>
     </div>
     <p id="camStatus" class="status" aria-live="polite"></p>
@@ -104,7 +155,7 @@
     <p class="note">Each number compares the weaker side with the stronger side: 1.0 means equal. Below 0.8 counts as a
       measured weakness. That threshold is ours and needs a clinician's review; the face numbers measure symmetry, they
       are not a clinical grade. Only the numbers leave this device, never the video.</p>
-    <button id="toPlan" class="btn primary big">Make the plan</button>
+    <button id="toPlan" class="btn solid big">Make the plan <span aria-hidden="true">+</span></button>
   </section>
 
   <!-- 4 plan -->
@@ -118,11 +169,15 @@
     <div class="cam-wrap small"><video id="pvideo" playsinline muted></video><canvas id="poverlay"></canvas></div>
     <div class="bars"><div><span>Right side</span><i id="barR"></i></div><div><span>Left side</span><i id="barL"></i></div></div>
     <p id="ptext" class="big"></p>
-    <button id="pclose" class="btn primary big">Done</button>
+    <button id="pclose" class="btn solid big">Done</button>
   </div>
 </div>
 
-<footer>A draft for a physiotherapist to review. Not a diagnosis, not medical advice, not clinically validated.</footer>
+<footer>
+  <p>A draft for a physiotherapist to review. Not a diagnosis, not medical advice, not clinically validated.</p>
+  <p class="foot-mark" aria-hidden="true">NeuroSense</p>
+</footer>
+<script src="/static/vendor/lenis.min.js"></script>
 <script type="module" src="/static/app.js"></script>
 </body>
 </html>
