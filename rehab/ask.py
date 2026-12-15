@@ -6,7 +6,9 @@ walk over both HydraDB namespaces answers instead.
 
 Guards, all deterministic:
   * medication-change and emergency questions are refused before any retrieval (fixed text, no LLM);
-  * the answer must cite [n] that exist in the context; unknown numbers are an error, uncited sentences are counted;
+  * the answer must cite [n] that exist in the context; unknown numbers are an error;
+  * every exercise, study, precaution or impairment a sentence names must be named by an item it cites
+    (rehab/verify.py); otherwise one repair call, and whatever still fails comes back marked per sentence;
   * the answer is never shown without the context it cites.
 """
 from __future__ import annotations
@@ -132,15 +134,34 @@ async def ask(pid: str, question: str, reports: list[dict] | None = None, budget
             reply = llm.chat(SYSTEM, prompt(items), max_tokens=350)
             reply.cost_usd += first.cost_usd
 
+    # verification (rehab/verify.py): every KB thing a sentence names must be named by an item it cites. If not,
+    # one repair call drops or fixes those claims, and the result is checked again; what still fails is returned
+    # marked, never silently shown as backed by a source.
+    from . import verify
+
+    checks = verify.check(reply.text, items)
+    bad = [r for r in checks if r["status"] in ("unsupported", "uncited")]
+    repaired = False
+    if bad:
+        notes = "\n".join(f"- \"{r['sentence']}\": " + (f"the cited items do not mention {', '.join(r['missing'])}"
+                          if r["status"] == "unsupported" else "names something without citing an item")
+                          for r in bad)
+        fix = llm.chat(SYSTEM, prompt(items) + f" {reply.text}\n\nThese sentences are not backed by the items they cite:\n"
+                       f"{notes}\nRewrite the answer so that every claim is backed by the item it cites; drop a claim "
+                       f"no item makes. Answer in {lang}:", max_tokens=350)
+        fix_checks = verify.check(fix.text, items)
+        if sum(r["status"] in ("unsupported", "uncited") for r in fix_checks) < len(bad):
+            fix.cost_usd += reply.cost_usd
+            reply, checks, repaired = fix, fix_checks, True
+        else:
+            reply.cost_usd += fix.cost_usd
+
     cited = {int(n) for n in re.findall(r"\[(\d+)\]", reply.text)}
     unknown = sorted(n for n in cited if n < 1 or n > len(items))
-    sentences = [s for s in re.split(r"(?<=[.!?।])\s+", reply.text.strip()) if len(s.split()) > 3]
-    # an uncited sentence is where a wrong combination slips in ("X is supported by Y" with no item saying so):
-    # returned by text so the UI can mark it as not backed by a source
-    uncited = [s for s in sentences if not re.search(r"\[\d+\]", s)]
+    unsupported = [r for r in checks if r["status"] in ("unsupported", "uncited")]
     return {"refused": False, "answer": reply.text, "context": items, "search_query": query, "second_pass": second_pass,
             "retriever": retriever, "language": lang.split(" (")[0],
-            "citations": {"cited": sorted(cited), "unknown": unknown, "uncited_sentences": len(uncited),
-                          "uncited": uncited, "ok": not unknown},
+            "citations": {"cited": sorted(cited), "unknown": unknown, "sentences": checks, "repaired": repaired,
+                          "unsupported": len(unsupported), "ok": not unknown and not unsupported},
             "latency_ms": round(1000 * (time.perf_counter() - t0)), "retrieval_ms": round(1000 * t_ret),
             "usd": round(reply.cost_usd, 6)}

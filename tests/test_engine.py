@@ -46,6 +46,18 @@ def test_engine_end_to_end_on_the_knowledge_base():
     assert "exercise:word-finding" in got
 
 
+def test_verifier_flags_a_claim_the_cited_item_does_not_make():
+    from rehab import verify
+
+    cards = {d.id: d.text for d in kb_docs()}
+    items = [{"n": 7, "text": cards["exercise:word-finding"]}, {"n": 10, "text": cards["exercise:mirror"]}]
+    rows = verify.check("The Big CACTUS trial supports picture naming practice and mirror practice [7]. "
+                        "Mirror practice targets weak hand opening [10]. Ask your therapist which words to use.", items)
+    assert [r["status"] for r in rows] == ["unsupported", "supported", "plain"]
+    assert rows[0]["missing"] == ["Mirror practice"]
+    assert verify.check("Mirror practice helps weak grasp.", items)[0]["status"] == "uncited"
+
+
 def test_report_text_is_masked_before_it_reaches_the_engine():
     docs, labels = report_docs([{"name": "MRI brain", "day": 2, "text": "UHID 99812 call +91 98765 43210. Infarct."}])
     assert "98765" not in docs[0].text and "99812" not in docs[0].text
